@@ -1,0 +1,24 @@
+name: daily
+on:
+  schedule: [{cron: "29 4 * * *"}]   # 05:29 Madrid: después del catálogo nocturno
+  workflow_dispatch:
+permissions: {contents: read, actions: write, issues: write, pull-requests: write}
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: livecheck diario (workflow checks)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run checks.yml -f tool=livecheck -R "$GITHUB_REPOSITORY" || true
+      - name: velocidad (PageSpeed Insights, gratis)
+        run: mkdir -p snap out && python3 tools/psi.py snap out; cat out/psi.md >> "$GITHUB_STEP_SUMMARY"
+      - name: problemas -> canal de alertas
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          n=$(grep -c '^- P' out/psi.md || true)
+          [ "$n" = "0" ] && exit 0
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open" --jq '[.[]|select(.title|startswith("Canal de alertas"))][0].number')
+          [ -n "$pr" ] && gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="🟠 **Velocidad (diario)**
+          $(grep '^- P' out/psi.md)"
