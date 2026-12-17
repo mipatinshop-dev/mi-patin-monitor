@@ -6,7 +6,9 @@
 # Output: /mnt/project-files/mi-patin/audit/gate/<id>-<UTC time>/summary.md (+ reports, screenshots *_cmp.png).
 # Problems = errors of: check.py, structure.py (livecheck), layout.mjs, align.mjs, layout_qa.js, verstka/check.js,
 #   visual.mjs (load errors, «SCRIPT CIEGO», height jumps), console.mjs (JS errors, all page types), i18n.mjs (20 languages
-#   390 px: raw keys, Spanish UI, overflow; screenshots i18n/*.jpg), speed.mjs (Lighthouse mobile copy vs live, −10 pts = stop). Visual differences are NOT errors: list «Cambios a revisar»,
+#   390 px: raw keys, Spanish UI, overflow; screenshots i18n/*.jpg), speed.mjs (Lighthouse mobile copy vs live, −10 pts = stop),
+#   seo.py (title, description, canonical, hreflang, JSON-LD Product/Offer, H1; Spanish product names = notes),
+#   journey.mjs (add to cart in 6 languages, 4 checkouts: countries + shipping price, EU scooter in Spain, minimum order, forms unsent). Visual differences are NOT errors: list «Cambios a revisar»,
 #   the publishing thread looks at those *_cmp.png and confirms every change is intended.
 set -u
 ID="${1:?uso: gate.sh <preview_theme_id> [fast]}"; MODE="${2:-full}"
@@ -16,7 +18,7 @@ W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/node_modules" "$W/livecheck-out"
 G=$(npm root -g)
 (cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 lighthouse@12 >/dev/null 2>&1)
 ln -sfn "$G/playwright" "$W/node_modules/playwright"   # after npm i (npm removes unknown links)
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$W/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; else unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
 cd "$W"
@@ -24,7 +26,8 @@ echo "GATE copia $ID ($MODE) → $OUT"
 # lane 1: HTTP checks (python)  |  lane 2: browser checks (one browser at a time: Shopify answers 429 to parallel loads)
 ( python3 check.py > "$OUT/check.txt" 2>&1; echo $? > "$OUT/check.rc"
   python3 structure.py > "$OUT/structure.txt" 2>&1; echo $? > "$OUT/structure.rc"
-  cp livecheck-out/structure.md "$OUT/" 2>/dev/null ) &
+  cp livecheck-out/structure.md "$OUT/" 2>/dev/null
+  python3 seo.py "$OUT" > "$OUT/seo.txt" 2>&1; echo $? > "$OUT/seo.rc" ) &
 ( while [ ! -f livecheck-out/issues.json ]; do sleep 10; done   # layout.mjs needs the locale list from check.py
   ALIGN_LANGS=$VL node align.mjs > "$OUT/align.txt" 2>&1; echo $? > "$OUT/align.rc"
   node "$TOOLS/monitor/layout_qa.js" "$OUT/layout_qa" "$QL" > "$OUT/layout_qa.txt" 2>&1; echo $? > "$OUT/layout_qa.rc"
@@ -32,7 +35,8 @@ echo "GATE copia $ID ($MODE) → $OUT"
   node "$TOOLS/verstka/check.js" "$OUT/verstka" "$QL" 390,1280 > "$OUT/verstka.txt" 2>&1; echo $? > "$OUT/verstka.rc"
   node layout.mjs > "$OUT/layout.txt" 2>&1; echo $? > "$OUT/layout.rc"
   node console.mjs "$OUT" > "$OUT/console.txt" 2>&1; echo $? > "$OUT/console.rc"
-  node i18n.mjs "$OUT" > "$OUT/i18n.txt" 2>&1; echo $? > "$OUT/i18n.rc" ) &
+  node i18n.mjs "$OUT" > "$OUT/i18n.txt" 2>&1; echo $? > "$OUT/i18n.rc"
+  node journey.mjs "$OUT" > "$OUT/journey.txt" 2>&1; echo $? > "$OUT/journey.rc" ) &   # 4 checkouts max (Cloudflare)
 wait
 node speed.mjs "$OUT" > "$OUT/speed.txt" 2>&1; echo $? > "$OUT/speed.rc"   # alone: Lighthouse needs a quiet line
 cp livecheck-out/report.md "$OUT/check-report.md" 2>/dev/null
@@ -57,6 +61,11 @@ probs += [f"visual: {x}" for x in section("visual.txt")]
 probs += [f"consola: {x}" for x in section("console.txt", "## Consola")]
 probs += [f"idiomas: {x}" for x in section("i18n.txt", "## 20 idiomas")]
 probs += [f"velocidad: {x}" for x in section("speed.txt", "### Errores")]
+probs += [f"seo: {x}" for x in section("seo.txt", "## SEO")]
+notes += [f"seo: {x}" for x in section("seo.txt", "### Avisos")]
+notes += [f"textos: {x}" for x in section("seo.txt", "### Nombres")]
+probs += [f"compra: {x}" for x in section("journey.txt", "## Compra")]
+notes += [f"compra: {x}" for x in section("journey.txt", "## Notas")]
 notes += [f"velocidad: {x}" for x in section("speed.txt", "### Medidas")]
 probs += [f"layout_qa: {l}" for l in lines("layout_qa.txt", None) if re.match(r"^P[0-2] ", l)]
 rj = os.path.join(out, "verstka", "results.json")
@@ -79,7 +88,7 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 else:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed"):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey"):
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó")
 chg = section("visual.txt", "## Cambios")

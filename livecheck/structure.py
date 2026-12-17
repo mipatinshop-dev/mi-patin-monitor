@@ -303,7 +303,13 @@ def set_country(o, cc, lang):
     get(o, "/localization", data=body)
 
 
+NOHOM = []
+
+
 def check_dgt(locs):
+    if not COLS:
+        COLS.update({c["handle"]: c for c in all_collections()})
+    NOHOM[:] = sorted({c["title"] for h, c in COLS.items() if "homologad" in h}, key=len, reverse=True)
     jobs = [(cc, lang) for cc, ls in DGT_COUNTRIES.items() for lang in ls if lang in locs]
 
     def one(job):
@@ -315,7 +321,12 @@ def check_dgt(locs):
             st, html = get(o, locs[lang] + p)
             if st != 200:
                 out.append(("err", f"[país {cc} · {lang}] {locs[lang] + p}: HTTP {st}")); continue
+            # model names are not claims: «SmartGyro Rockway (no homologado)» is a separate eWheel model with its own parts
+            # (shop thread 17.12) -> ignore links to *-no-homologado collections and those model titles; body texts still count
+            html = re.sub(r'(?s)<a\b[^>]*href="[^"]*no-homologad[^"]*"[^>]*>.*?</a>', ' ', html)
             txt = visible(html)
+            for t in NOHOM:
+                txt = txt.replace(t, " ")
             hits = {}
             for m in WORDS.finditer(txt):
                 hits.setdefault(m.group(1), txt[max(0, m.start() - 60): m.end() + 40])
