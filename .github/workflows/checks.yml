@@ -58,6 +58,9 @@ jobs:
           npm i --no-save playwright@1 pixelmatch@6 pngjs@7 && npx playwright install --with-deps chromium
           node livecheck/layout.mjs || b=$?
           node livecheck/align.mjs || c=$?
+          # R30: constructor de kits en navegador real + reglas (regress.py --scope kit). Necesita los 4 hubs con constructor.
+          PREVIEW=$P node livecheck/kit.mjs livecheck-out > livecheck-out/kit.txt || r=$?
+          PREVIEW=$P python3 livecheck/regress.py livecheck-out/kit-regress --scope kit --kit livecheck-out/kit.json > livecheck-out/kitreg.txt || r=$?
           mkdir -p out && cp -r livecheck-out/* out/
           if [ -n "$P" ]; then node livecheck/visual.mjs out/visual 390,1280 es || v=$?; rm -f out/visual/*_live.png out/visual/*_copy.png; fi
           echo "check=$a structure=$s seo=$q pais=$p regress=$r layout=$b align=$c visual=$v preview=${P:-live}" | tee out/RESULT.txt

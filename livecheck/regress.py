@@ -19,7 +19,7 @@ solo puede encoger.
 El teléfono y el correo prohibidos no están escritos aquí (repositorio público):
 se comparan por su huella SHA-256.
 """
-import sys, os, re, json, time, html, hashlib, collections, urllib.request, urllib.error, http.cookiejar
+import sys, os, re, json, time, html, hashlib, collections, urllib.request, urllib.error, urllib.parse, http.cookiejar
 
 STORE = os.environ.get("STORE", "https://tienda.mi-patin.es").rstrip("/")
 PREVIEW = os.environ.get("PREVIEW", "").strip()
@@ -512,7 +512,7 @@ def volt_class(title):
     NOM = (24, 36, 48, 52, 60, 72)
 
     def from_out(v):
-        for lo, hi, n in ((24.1, 30, 24), (40, 43.9, 36), (50, 55.5, 48), (57.5, 59.5, 52), (66, 68.5, 60), (82, 85, 72)):
+        for lo, hi, n in ((24.1, 30, 24), (40, 43.9, 36), (50, 55.5, 48), (57.5, 59.5, 52), (61.5, 64.5, 54), (66, 68.5, 60), (82, 85, 72)):
             if lo <= v <= hi:
                 return n
         return None
@@ -557,7 +557,8 @@ def tyre_inch(title):
     """Diámetro en pulgadas de un neumático/cámara según su título, o None (medidas métricas 90/65-6,5: None)."""
     t = title.replace(",", ".")
     if re.search(r"\d{2,3}\s?/\s?\d{2,3}", t):
-        return None
+        m = re.search(r"(?i)(?<![\d./])(\d{1,2}(?:\.\d{1,2})?)\s?(?:x|×)\s?\d(?:\.\d+)?(?![\d/])", t)
+        return float(m.group(1)) if m and 6 <= float(m.group(1)) <= 16 else None
     m = re.search(r"(?<![\d.])(\d{1,2})\s+1/2\s?(?:x|×|\"|”|pulgadas)", t, re.I)
     if m and 4 <= int(m.group(1)) <= 16:
         return int(m.group(1)) + 0.5
@@ -766,6 +767,196 @@ def b_prioridad(entry, lang, es_entry=None):
 
 BLOG_IDS = ["articulo-enlaces", "articulo-seguridad", "articulo-estructura", "articulo-ley-es", "articulo-menu", "articulo-24h"]
 
+# ───────────────────────── reglas con varias peticiones (tarjetas, país, recomendaciones, kit) ─────────────────────────
+
+def soldout_cards(raw):
+    """Direcciones de los productos cuya tarjeta dice «Agotado» en una página."""
+    out = []
+    for chunk in re.split(r"(?i)<product-card\b", re.sub(r"(?s)<!--.*?-->", " ", raw))[1:]:
+        chunk = chunk.split("</product-card>")[0]
+        if re.search(r"class\s*=\s*[\"'][^\"']*\bmp-stk--out\b", chunk):
+            hs = handles_in(chunk)
+            if hs and hs[0] not in out:
+                out.append(hs[0])
+    return out
+
+
+def r_agotado(url, raw, available):
+    """visual 2: tarjeta «Agotado · Avísame» de un producto que sí está disponible. available = {handle: True/False}."""
+    return [(h, "tarjeta «Agotado» pero /products/%s está disponible" % h) for h in soldout_cards(raw) if available.get(h) is True]
+
+
+SOLO_ES = r"(?i)(?<![\w/.,])24(?:\s?[-–/]\s?48)?\s?h(?:oras|rs?)?\b|\bpen[ií]nsula(?:r)?\b|\bbaleares\b|\bma[ñn]ana\b"
+ENVIO_X = r"(?i)(entrega|env[ií]o|enviamos|recib[ei]|llega|sale|pedidos?|express|urgente|ma[ñn]ana)"
+NO_ENVIO_X = r"(?i)(respond|escr[ií]b|contest|autonom[ií]a|atenci[oó]n|soporte|bater[ií]a\s+dura|en\s+espa[ñn]a\b[^.]{0,30}$)"
+
+
+def r_pais_24h(url, cc, raw):
+    """lógica 6, seo S7: con país de envío ≠ ES/PT la página no promete entrega en «24 h» ni habla de «Península»."""
+    if cc.upper() in ("ES", "PT"):
+        return []
+    h = re.sub(r"(?is)<[^>]+\bhidden\b[^>]*>.*?</\w+>", " ", raw)
+    t = visible(h) + " ¦ " + attr_texts(h)
+    out, seen = [], set()
+    for m in re.finditer(SOLO_ES, t):
+        w = t[max(0, m.start() - 45): m.end() + 45]
+        if re.match(r"(?i)ma", m.group(0)) and not re.search(ENVIO_X, w.replace(m.group(0), " ")):
+            continue
+        if re.match(r"(?i)24|ma", m.group(0)) and (re.search(NO_ENVIO_X, t[max(0, m.start() - 45): m.start()]) or re.search(r"(?i)^\W*(de\s+)?(autonom|uso|luz|bater)", t[m.end(): m.end() + 20])):
+            continue                                        # «respondemos en 24 h», «24 h de autonomía», «En España: 24 h»
+        k = cc.upper() + "-" + sha(re.sub(r"\d+", "#", re.sub(r"\s+", " ", ctx(t, m, 22).lower())))[:6]
+        if k not in seen:
+            seen.add(k)
+            out.append((k, "país %s: promesa solo válida en España: «%s»" % (cc.upper(), ctx(t, m, 40))))
+    return out
+
+
+HANDLE_RX = r"href\s*=\s*[\"'](?:https?://[^/\"']+)?(?:/[a-z]{2}(?:-[a-z]{2})?)?/products/([^\"'?#/\s]+)"
+
+
+def handles_in(html_):
+    return list(dict.fromkeys(urllib.parse.unquote(x) for x in re.findall(HANDLE_RX, html_, re.I)))
+
+
+def recs_of(raw):
+    """Direcciones de los productos del bloque «También te puede interesar» de una ficha."""
+    h = re.sub(r"(?s)<!--.*?-->", " ", raw)
+    best = []
+    for blk in re.findall(r"(?is)<product-recommendations\b.*?</product-recommendations>", h):
+        hs = handles_in(blk)
+        if len(hs) > len(best):
+            best = hs
+    return best
+
+
+ALIAS = {"kugoo": "kukirin", "segway": "ninebot", "smg": "smartgyro", "minimotors": "dualtron", "mi": "xiaomi"}
+
+
+def brands(p):
+    return {ALIAS.get(m.split()[0].lower(), m.split()[0].lower()) for m in models(p) if m.split()}
+
+
+def is_tyre(p):
+    return bool({"sub:neumatico", "sub:camara", "sub:rueda-maciza"} & ltags(p))
+
+
+def is_charger(p):
+    return "tipo:cargadores" in ltags(p) and bool(re.search(r"(?i)\bcargador", p.get("title", "")))
+
+
+def reco_issues(p, recs):
+    """independiente M4, analista M6, lógica 8: recomendaciones incompatibles con el producto (p y recs = productos del catálogo)."""
+    out = []
+    pv = volt_class(p.get("title", "")) if is_charger(p) else None
+    pd = tyre_inch(p.get("title", "")) if is_tyre(p) else None
+    drum = bool(re.search(r"(?i)\btambor\b", p.get("title", ""))) or "sub:frenos-de-tambor" in ltags(p)
+    pb = brands(p)
+    for r in recs:
+        why = []
+        if pv and is_charger(r):
+            rv = volt_class(r.get("title", ""))
+            if rv and rv != pv:
+                why.append("cargador de %d V junto a uno de %d V" % (rv, pv))
+        if pd and is_tyre(r):
+            rd = tyre_inch(r.get("title", ""))
+            if rd and abs(rd - pd) >= 1:
+                why.append("rueda de %g\" junto a una de %g\"" % (rd, pd))
+        if drum and ({"sub:disco", "sub:pinza-y-soporte", "sub:pastilla"} & ltags(r) or re.search(r"(?i)hidr[aá]ulic|\bdiscos?\s+de\s+freno|\bpinza\s+de\s+freno", r.get("title", ""))) \
+                and not re.search(r"(?i)tambor", r.get("title", "") + " " + r.get("handle", "")):
+            why.append("pieza de freno de disco para un freno de tambor")
+        rb = brands(r)
+        if pb and rb and not (pb & rb):
+            why.append("solo para otra marca (%s)" % ", ".join(sorted(rb))[:40])
+        if is_vehicle(r) and re.match(r"patinete-.*-eu-", r.get("handle", "")):
+            why.append("patinete versión EU")
+        for w in why:
+            code = "volt" if w.startswith("cargador") else "medida" if w.startswith("rueda") else "freno" if w.startswith("pieza") else "marca" if w.startswith("solo") else "eu"
+            out.append(("%s>%s|%s" % (p["handle"], r["handle"], code), "/products/%s recomienda /products/%s: %s" % (p["handle"], r["handle"], w)))
+    return out
+
+
+def reco_sample(ps):
+    """Muestra fija de fichas para mirar sus recomendaciones: cargadores, tambor, ruedas, pastillas, una sola marca."""
+    ps = sorted(ps, key=lambda p: p["handle"])                # sin mirar el stock: la muestra no cambia de un día a otro
+    pick = []
+
+    def take(cond, n):
+        k = 0
+        for p in ps:
+            if k < n and p not in pick and cond(p):
+                pick.append(p)
+                k += 1
+    take(lambda p: is_charger(p) and volt_class(p["title"]) == 36, 2)
+    take(lambda p: is_charger(p) and volt_class(p["title"]) == 48, 2)
+    take(lambda p: is_charger(p) and volt_class(p["title"]) in (24, 72), 2)
+    take(lambda p: re.search(r"(?i)\btambor\b", p["title"]) and any("g30" in m.lower() for m in models(p)), 1)
+    take(lambda p: re.search(r"(?i)\btambor\b", p["title"]), 2)
+    take(lambda p: is_tyre(p) and tyre_inch(p["title"]) == 8.5, 2)
+    take(lambda p: is_tyre(p) and tyre_inch(p["title"]) == 10, 2)
+    take(lambda p: "sub:pastilla" in ltags(p) and len(models(p)) < 12, 2)
+    take(lambda p: len(brands(p)) == 1 and not is_charger(p) and not is_tyre(p), 3)
+    return pick
+
+
+COSTE_X = r"(recargo|suplemento|cost[eo]\s+adicional|cargo\s+adicional|gastos?\s+de\s+gesti[oó]n|se\s+a[ñn]ade[n]?|\+\s?\d+[.,]\d\d\s?€)"
+PEQUE_X = r"(pedidos?\s+peque[ñn]os?|(?:pedidos?|compras?|importe|valor)\b[^.]{0,40}\b(?:inferior(?:es)?\s+a|menos\s+de|por\s+debajo\s+de|no\s+llegu?[ae]n?\s+a|menor(?:es)?\s+(?:de|a))\s*\d+[.,]\d\d\s?€)"
+
+
+def r_recargo(url, lang, raw):
+    """lógica 1: el recargo por pedido pequeño que cobra la caja está explicado (con su límite) en la página de envíos."""
+    if lang != "es" or not url.split("?")[0].rstrip("/").endswith("/pages/envios"):
+        return []
+    foot = re.search(r"(?is)<footer\b.*?</footer>", raw)
+    t = visible(raw.replace(foot.group(0), " ") if foot else raw)
+    for m in re.finditer("(?i)" + PEQUE_X, t):
+        w = t[max(0, m.start() - 110): m.end() + 110]
+        if re.search("(?i)" + COSTE_X, w) and not re.search(r"(?i)\bsin\s+(recargo|suplemento|gastos)", w):
+            return []
+    return [("recargo", "la página de envíos no explica el recargo por pedido pequeño que aparece en la caja")]
+
+
+PAGE_RULES["recargo-visible"] = r_recargo
+
+
+def kit_issues(e):
+    """independiente M1/M4/M5, m9: resultado del constructor de kits para un modelo.
+    e = {"hub","model","modelText","slots":[{"l","c"}],"rows":[{"label","checked","options":[títulos]}], "none":bool}"""
+    out = []
+    key = "%s|%s" % (e.get("hub"), e.get("model"))
+    rows = e.get("rows") or []
+    if not rows:
+        return [(key + "|vacio", "kit %s, %s: el modelo está en la lista del kit y no sale ninguna pieza" % (e.get("hub"), e.get("modelText")))]
+    lab = lambda r: (r.get("label") or "").lower()
+    for r in rows:                                           # cargadores de varias clases de voltaje
+        if re.search(r"cargador", lab(r)):
+            cl = sorted({c for c in (volt_class(t) for t in r.get("options") or []) if c})
+            if len(cl) > 1:
+                out.append((key + "|volt", "kit %s, %s: cargadores de %s V en la misma lista" % (e.get("hub"), e.get("modelText"), "/".join(map(str, cl)))))
+    tops = []                                                # medidas mezcladas en las primeras opciones de ruedas
+    for r in rows:
+        if re.search(r"neum[aá]tic|c[aá]mara|rueda", lab(r)):
+            tops += [d for d in (tyre_inch(" ".join(t.split(" · ")[:-1]) or t) for t in (r.get("options") or [])[:3]) if d]
+    if tops and max(tops) - min(tops) >= 1:
+        out.append((key + "|medida", "kit %s, %s: las primeras opciones mezclan ruedas de %s pulgadas" % (
+            e.get("hub"), e.get("modelText"), " / ".join("%g" % x for x in sorted(set(tops))))))
+    drum = [r for r in rows if re.search(r"tambor", lab(r)) and r.get("options")]
+    disc = [r for r in rows if re.search(r"\bdiscos?\b", lab(r)) and r.get("options")]
+    for r in rows:                                           # pastillas de disco para un modelo de tambor / lista al por mayor
+        if re.search(r"pastilla", lab(r)):
+            o = r.get("options") or []
+            if drum and not disc and any(not re.search(r"(?i)tambor", t) for t in o):
+                out.append((key + "|freno", "kit %s, %s: modelo con freno de tambor y pastillas de disco en la lista" % (e.get("hub"), e.get("modelText"))))
+            if len(o) >= 30:
+                out.append((key + "|lista", "kit %s, %s: %d pastillas «compatibles» (lista al por mayor)" % (e.get("hub"), e.get("modelText"), len(o))))
+    have = " ¦ ".join(lab(r) for r in rows if r.get("options"))
+    for s_ in e.get("slots") or []:                          # pieza principal del kit sin ninguna opción para el modelo
+        if drum and not disc and re.search(r"(?i)\bdiscos?\b", s_.get("l") or ""):
+            continue                                         # modelo sin piezas (aviso propio del kit) o de tambor: no lleva disco
+        if s_.get("c") and (s_.get("l") or "").lower() not in have:
+            out.append((key + "|falta-" + sha((s_.get("l") or "").lower())[:4], "kit %s, %s: sin opciones para «%s»" % (e.get("hub"), e.get("modelText"), s_.get("l"))))
+    return out
+
+
 # ───────────────────────── tabla de comprobaciones ─────────────────────────
 CHECKS = {  # id: (ámbito, origen)
     "telefono": ("tema", "independiente M2 · seo P0-1 · R27"),
@@ -782,6 +973,11 @@ CHECKS = {  # id: (ámbito, origen)
     "contacto": ("tema", "seo L10"),
     "menu-texto": ("tema", "lógica 4 · visual 17"),
     "cookies-enlace": ("tema", "visual 4"),
+    "recargo-visible": ("tema", "lógica 1"),
+    "tarjeta-agotado": ("tema", "visual 2"),
+    "pais-24h": ("tema", "lógica 6 · seo S7"),
+    "recomendaciones": ("tema", "independiente M4 · analista M6 · lógica 8"),
+    "kit": ("kit", "independiente M1/M4/M5, m9"),
     "g1": ("datos", "contenido 4 · G1"),
     "vehiculo-accesorio": ("datos", "contenido 5 · lógica 12"),
     "descripcion": ("datos", "contenido 6"),
@@ -816,11 +1012,11 @@ NET_ERRORS = []
 CACHE_HITS = [0]
 
 
-def fetch(path, cache_ok=True):
+def fetch(path, cache_ok=True, any_status=False, opener=None):
     """GET con pausa, reintento en 429/5xx y caché opcional. Devuelve (status, texto)."""
     url = path if path.startswith("http") else STORE + path
     key = None
-    if CACHE and cache_ok:
+    if CACHE and cache_ok and opener is None:
         key = os.path.join(CACHE, sha(url + "|" + PREVIEW)[:24])
         if os.path.exists(key) and time.time() - os.path.getmtime(key) < 6 * 3600:
             CACHE_HITS[0] += 1
@@ -831,7 +1027,7 @@ def fetch(path, cache_ok=True):
             time.sleep(w)
         _last[0] = time.time()
         try:
-            r = _op.open(urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es"}), timeout=40)
+            r = (opener or _op).open(urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es"}), timeout=40)
             body = r.read().decode("utf-8", "replace")
             if key:
                 open(key, "w", encoding="utf-8").write(body)
@@ -840,6 +1036,8 @@ def fetch(path, cache_ok=True):
             if e.code in (429, 500, 502, 503, 504) and att < 3:
                 time.sleep(8 * (att + 1))
                 continue
+            if any_status:
+                return e.code, e.read().decode("utf-8", "replace")
             return e.code, ""
         except Exception:
             if att < 3:
@@ -905,7 +1103,103 @@ def run_tema(langs, found):
     return n
 
 
+def run_extra(found):
+    """Comprobaciones de tema que necesitan varias peticiones: tarjetas agotadas, país ≠ ES, recomendaciones."""
+    n = 0
+    for path in ("/pagina-que-no-existe-regress", "/", "/collections/cargadores"):       # tarjetas «Agotado»
+        st, body = fetch(path, any_status=True)
+        if st not in (200, 404) or not theme_seen(body) or (PREVIEW and theme_seen(body) != PREVIEW):
+            NET_ERRORS.append("%s: HTTP %s (tarjetas)" % (path, st))
+            continue
+        n += 1
+        avail = {}
+        for h in soldout_cards(body)[:12]:
+            s2, js = fetch("/products/%s.js" % h)
+            try:
+                avail[h] = bool(json.loads(js).get("available")) if s2 == 200 else None
+            except Exception:
+                avail[h] = None
+            if avail[h] is None:
+                NET_ERRORS.append("/products/%s.js: HTTP %s (tarjetas)" % (h, s2))
+        for key, msg in r_agotado(path, body, avail):
+            found["tarjeta-agotado"].append(("%s|%s" % ("/404" if "no-existe" in path else path, key), "%s: %s" % (path, msg)))
+    for cc in ("DE", "IT"):                                                                # país de envío ≠ ES
+        jar = http.cookiejar.CookieJar()
+        op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+        try:
+            if PREVIEW:
+                fetch("/?preview_theme_id=" + PREVIEW, cache_ok=False, opener=op)
+            time.sleep(PAUSE)
+            op.open(urllib.request.Request(STORE + "/localization", data=("_method=put&country_code=%s&return_to=/" % cc).encode(),
+                                           headers={"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded"}), timeout=40).read()
+        except Exception as e:
+            NET_ERRORS.append("país %s: no se pudo cambiar el país (%s)" % (cc, str(e)[:60]))
+            continue
+        for path in ("/", "/collections/cargadores"):
+            st, body = fetch(path, cache_ok=False, opener=op)
+            m = re.search(r"Shopify\.country\s*=\s*\"([A-Z]{2})\"", body)
+            if st != 200 or not m or m.group(1) != cc or (PREVIEW and theme_seen(body) != PREVIEW):
+                NET_ERRORS.append("país %s %s: SCRIPT CIEGO (HTTP %s, país %s, tema %s)" % (cc, path, st, m.group(1) if m else "?", theme_seen(body) or "?"))
+                continue
+            n += 1
+            for key, msg in r_pais_24h(path, cc, body):
+                found["pais-24h"].append(("%s|%s" % (path, key), "%s: %s" % (path, msg)))
+    ps = catalog("es")                                                                     # recomendaciones de la ficha
+    if ps is None or len(ps) < 500:
+        NET_ERRORS.append("recomendaciones: catálogo español incompleto")
+        return n
+    by = {p["handle"]: p for p in ps}
+    seen_recs = 0
+    for p in reco_sample(ps):
+        st, body = fetch("/products/" + p["handle"])
+        if st != 200 or (PREVIEW and theme_seen(body) != PREVIEW):
+            NET_ERRORS.append("/products/%s: HTTP %s (recomendaciones)" % (p["handle"], st))
+            continue
+        n += 1
+        recs = [by[h] for h in recs_of(body) if h in by and h != p["handle"]]
+        seen_recs += len(recs)
+        for key, msg in reco_issues(p, recs):
+            found["recomendaciones"].append((key, msg))
+    if not seen_recs:
+        NET_ERRORS.append("recomendaciones: SCRIPT CIEGO (ninguna ficha de la muestra tiene bloque de recomendaciones)")
+    return n
+
+
+KIT_HUBS = {"frenos", "ruedas", "cargadores", "baterias-bms"}
+
+
+def run_kit(path, found):
+    """Lee kit.json (lo escribe kit.mjs en un navegador real) y aplica kit_issues a cada modelo de cada kit."""
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except Exception as e:
+        NET_ERRORS.append("kit: no se puede leer %s (%s)" % (path, str(e)[:60]))
+        return 0
+    sims = data.get("sims") or []
+    hubs = {e.get("hub") for e in sims}
+    bad = data.get("error") or ("pocas simulaciones" if len(sims) < 6 else "") or \
+        ("kit.json de «%s» y se pide «%s»" % (data.get("preview"), PREVIEW or "live") if str(data.get("preview")) != (PREVIEW or "live") else "") or \
+        ("kit.json de hace más de 3 horas" if time.time() - float(data.get("at") or 0) > 3 * 3600 else "") or \
+        ("%d modelos no cargaron" % sum(1 for e in sims if not e.get("loaded")) if any(not e.get("loaded") for e in sims) else "") or \
+        ("faltan kits: %s" % ",".join(sorted(KIT_HUBS - hubs)) if KIT_HUBS - hubs else "") or \
+        ("configuración del kit ilegible" if any(not e.get("slots") for e in sims) else "")
+    if bad:
+        NET_ERRORS.append("kit: SCRIPT CIEGO (%s; %d simulaciones)" % (bad, len(sims)))
+        return 0
+    if not any(e.get("rows") for e in data["sims"]):
+        NET_ERRORS.append("kit: SCRIPT CIEGO (ningún modelo devolvió piezas)")
+    for e in data["sims"]:
+        for key, msg in kit_issues(e):
+            found["kit"].append((key, msg))
+    return len(data["sims"])
+
+
+_CAT = {}
+
+
 def catalog(lang):
+    if lang in _CAT:
+        return _CAT[lang]
     out, page = [], 1
     while page <= 40:
         st, body = fetch("%s/products.json?limit=250&page=%d" % (pref(lang), page))
@@ -921,6 +1215,7 @@ def catalog(lang):
         if len(ps) < 250:
             break
         page += 1
+    _CAT[lang] = out
     return out
 
 
@@ -1083,6 +1378,28 @@ def selftest():
         ("articulo-menu", b_menu(E("<p>Usa el menú Compatibles</p>"), "es", False), b_menu(E("<p>Usa el menú Compatibles</p>"), "es", True) + b_menu(E("<p>Usa el buscador</p>"), "es", False)),
         ("articulo-24h", b_prioridad(E("<p>Los cargadores son lo que enviamos más rápido</p>"), "es"), b_prioridad(E("<p>Todo sale en 24 h</p>"), "es")),
     ]
+    card = lambda h, cls: '<product-card><a href="/products/%s">x</a><span class="mp-stk %s">s</span></product-card>' % (h, cls)
+    ch36 = P("Cargador 36v (salida 42v) 2A", "c36", tags_=["tipo:cargadores", "modelo:Xiaomi M365"])
+    ch48 = P("Cargador 48v (salida 54,6v) 2A", "c48", tags_=["tipo:cargadores", "modelo:Xiaomi M365"])
+    drum = P("Pastilla de freno de tambor Ninebot G30", "tambor", tags_=["sub:pastilla", "modelo:Ninebot MAX G30"])
+    cal = P("Pinza de freno hidráulica", "pinza", tags_=["sub:pinza-y-soporte", "modelo:Ninebot MAX G30"])
+    cable = P("Cable de freno Ninebot", "cable", tags_=["modelo:Ninebot MAX G30"])
+    otra = P("Guardabarros Kukirin G2", "kuk", tags_=["modelo:Kukirin G2"])
+    kit = lambda rows, slots=(): {"hub": "frenos", "model": "ninebot-max-g30", "modelText": "Ninebot MAX G30", "rows": rows, "slots": list(slots)}
+    X += [
+        ("recargo-visible", r_recargo("/pages/envios", "es", "<p>Envío 24 h. Gratis desde 60 €.</p>"), r_recargo("/pages/envios", "es", "<p>En compras por valor inferior a 6,05 € el transportista añade un coste adicional de 2,12 €.</p>") + r_recargo("/pages/envios", "es", "<p>Pedidos pequeños: recargo de 2,12 €.</p>")),
+        ("tarjeta-agotado", r_agotado("/404", card("a", "mp-stk--out") + card("b", "mp-stk--in"), {"a": True, "b": True}), r_agotado("/404", card("a", "mp-stk--out") + card("b", "mp-stk--in"), {"a": False, "b": True})),
+        ("pais-24h", r_pais_24h("/", "DE", "<p>Cargadores en 24 h</p>"), r_pais_24h("/", "DE", "<p>Entrega en 3-5 días. Ref 240 h24. Te respondemos en 24 h.</p>") + r_pais_24h("/", "ES", "<p>Cargadores en 24 h en la Península</p>")),
+        ("recomendaciones", reco_issues(ch36, [ch48]), reco_issues(ch36, [ch36, P("Cable Xiaomi", "cx", tags_=["modelo:Xiaomi M365"]), P("Casco Urban", "casco")])),
+        ("recomendaciones", reco_issues(drum, [cal]), reco_issues(drum, [cable])),
+        ("recomendaciones", reco_issues(cable, [otra]), reco_issues(cable, [drum])),
+        ("kit", kit_issues(kit([{"label": "Cargadores", "options": ["Cargador 36v (salida 42v) 2A · 17,95 €", "Cargador 48v (salida 54,6v) · 29,95 €"]}])), kit_issues(kit([{"label": "Cargadores", "options": ["Cargador 36v (salida 42v) 2A · 17,95 €", "Cargador Xiaomi 36V (salida 41,7V) · 19,95 €"]}]))),
+        ("kit", kit_issues(kit([{"label": "Neumáticos", "options": ["Kit neumáticos de 10 pulgadas · 30 €", "Neumático 8,5x2 · 12 €"]}])), kit_issues(kit([{"label": "Neumáticos", "options": ["Neumático 8,5x2 · 12 €", "Neumático 8 1/2x2 CST · 15 €"]}]))),
+        ("kit", kit_issues(kit([{"label": "Frenos de tambor", "options": ["Freno de tambor G30"]}, {"label": "Pastillas", "options": ["Pastilla RT004-R", "Pastilla de freno de tambor"]}])), kit_issues(kit([{"label": "Frenos de tambor", "options": ["Freno de tambor G30"]}, {"label": "Pastillas", "options": ["Pastilla de freno de tambor"]}]))),
+        ("kit", kit_issues(kit([{"label": "Discos de freno", "options": ["Disco 120"]}], [{"l": "Pastillas", "c": 1}, {"l": "Discos de freno", "c": 1}])), kit_issues(kit([{"label": "Discos de freno", "options": ["Disco 120"]}, {"label": "Pastillas", "options": ["Pastilla Xiaomi"]}], [{"l": "Pastillas", "c": 1}, {"l": "Discos de freno", "c": 1}]))),
+    ]
+    assert soldout_cards(card("a", "mp-stk--out") + card("b", "mp-stk--in")) == ["a"]
+    assert recs_of('<product-recommendations><a href="/products/x1">a</a><a href="/en/products/x2">b</a></product-recommendations>') == ["x1", "x2"]
     fails, seen = [], set()
     for cid, fn, bad, good in T + C:
         seen.add(cid)
@@ -1124,8 +1441,11 @@ def main():
     scope = opt("--scope", "all")
     langs = [x for x in opt("--langs", ",".join(LANGS20)).split(",") if x]
     tlangs = [x for x in opt("--tlangs", "en,de").split(",") if x]
-    if scope not in ("tema", "datos", "all") or not langs or [x for x in langs + tlangs if x not in LANGS20]:
-        raise SystemExit("uso: --scope tema|datos|all ; --langs/--tlangs solo de: " + ",".join(LANGS20))
+    kit_file = opt("--kit")
+    if (scope == "kit" or "--kit" in a) and not kit_file:
+        raise SystemExit("falta el archivo: --kit OUTDIR/kit.json")
+    if scope not in ("tema", "datos", "all", "kit") or not langs or [x for x in langs + tlangs if x not in LANGS20]:
+        raise SystemExit("uso: --scope tema|datos|all|kit [--kit kit.json] ; --langs/--tlangs solo de: " + ",".join(LANGS20))
     full = langs == LANGS20
     CACHE = opt("--cache")
     if CACHE:
@@ -1136,18 +1456,24 @@ def main():
     info = []
     start_preview()
     if scope in ("tema", "all"):
-        info.append("páginas: %d" % run_tema(langs, found))
+        info.append("páginas: %d" % (run_tema(langs, found) + (run_extra(found) if "es" in langs else 0)))
     if scope in ("datos", "all"):
         info.append("productos: %d" % run_datos(langs, found, tlangs))
     if CACHE_HITS[0]:
         info.append("ATENCIÓN: %d respuestas salieron de la caché (<6 h), no del sitio" % CACHE_HITS[0])
-    ran = [c for c, (sc, _) in CHECKS.items() if scope == "all" or sc == scope]
+    if kit_file:
+        info.append("kits simulados: %d" % run_kit(kit_file, found))
+    ran = [c for c, (sc, _) in CHECKS.items() if (sc == "kit" and kit_file) or (sc != "kit" and scope in ("all", sc))]
     base = json.load(open(bl_path, encoding="utf-8")) if os.path.exists(bl_path) else {}
 
     def covered(c, k):
         """¿Esta pasada miró el sitio donde estaba el pendiente k? (solo entonces se puede dar por arreglado)"""
         if c in ("titulo-traduccion", "tipo-traduccion"):
             return k.split("|")[0] in tlangs
+        if c == "kit":
+            return bool(kit_file)
+        if c in ("tarjeta-agotado", "pais-24h", "recomendaciones"):
+            return "es" in langs
         return full
 
     if "--init-baseline" in a:
@@ -1158,6 +1484,16 @@ def main():
             base[c] = sorted(set(keep) | {k for k, _ in found[c]})
         json.dump(base, open(bl_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
         print("baseline creada: %s (%d elementos)" % (bl_path, sum(len(v) for v in base.values())))
+    if "--add-known" in a:      # aceptar como pendientes conocidos los hallazgos actuales (p. ej. de la copia); nunca quita nada
+        if NET_ERRORS:
+            raise SystemExit("--add-known: hay errores de red: " + "; ".join(NET_ERRORS[:3]))
+        add = 0
+        for c in ran:
+            cur = set(base.get(c, []))
+            add += len({k for k, _ in found[c]} - cur)
+            base[c] = sorted(cur | {k for k, _ in found[c]})
+        json.dump(base, open(bl_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+        print("pendientes conocidos añadidos: %d" % add)
     new, known, fixed = [], collections.Counter(), collections.Counter()
     shrink = "--shrink" in a and not NET_ERRORS and not PREVIEW and "--init-baseline" not in a
     for c in ran:

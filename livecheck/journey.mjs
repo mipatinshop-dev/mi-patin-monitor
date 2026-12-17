@@ -24,6 +24,41 @@ const PV = (process.env.PREVIEW_THEME_ID || '').trim();
 const OUT = process.argv[2] || 'livecheck-out';
 const pv = (path) => PV ? path + (path.includes('?') ? '&' : '?') + 'preview_theme_id=' + PV : path;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+// R30 (auditoría lógica 2): la caja dice «24 h» y debajo muestra una fecha de entrega. Si la fecha queda a más de
+// 2 días hábiles de hoy, la promesa «24 h» y la fecha se contradicen. Función pura: JOURNEY_SELFTEST=1 node journey.mjs la prueba sin red.
+const MESES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
+// hoy según Madrid (de noche la fecha UTC va un día por detrás)
+const hoyMadrid = (now) => { const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now).split('-').map(Number); return Date.UTC(y, m - 1, d); };
+export function promesaIssue(ship, now) {
+  ship = ship.split(/Pago\b/)[0];                            // solo los métodos de envío, no el bloque de pago
+  if (!/(?<![\d.,\-–])24\s?h(?:oras|rs?|s)?\b(?!\s?[-–])/i.test(ship) || /abiert[oa]\s+24\s?h/i.test(ship)) return '';
+  const rx = /(?<![\d\/])(\d{1,2})\s*(?:de\s+|-)?(ene(?:ro)?|feb(?:rero)?|mar(?:zo)?|abr(?:il)?|may(?:o)?|jun(?:io)?|jul(?:io)?|ago(?:sto)?|sep(?:t|tiembre)?|oct(?:ubre)?|nov(?:iembre)?|dic(?:iembre)?)\.?(?![a-záéíóúñ])/gi;
+  let m, worst = 0, txt = '';
+  while ((m = rx.exec(ship))) {
+    const t0 = hoyMadrid(now);
+    const d = new Date(Date.UTC(new Date(t0).getUTCFullYear(), MESES[m[2].toLowerCase().slice(0, 3)], parseInt(m[1], 10)));
+    if (d.getTime() < t0 - 180 * 864e5) d.setUTCFullYear(d.getUTCFullYear() + 1);   // «3 ene» visto en diciembre
+    let bd = 0;
+    for (let t = t0 + 864e5; t <= d.getTime(); t += 864e5) { const wd = new Date(t).getUTCDay(); if (wd !== 0 && wd !== 6) bd++; }
+    if (bd > worst) { worst = bd; txt = m[0]; }
+  }
+  return worst > 2 ? `la caja promete «24 h» pero la fecha de entrega es «${txt}» (${worst} días hábiles)` : '';
+}
+if (process.env.JOURNEY_SELFTEST) {
+  const thu = new Date(Date.UTC(2026, 11, 17, 15, 0)), fri = new Date(Date.UTC(2026, 11, 18, 15, 0)), dec30 = new Date(Date.UTC(2026, 11, 30, 10, 0));
+  const T = [
+    ['Envío estándar · 24 h mar, 22 dic 3,95 €', thu, true], ['Envío estándar · 24 h vie, 18 dic 3,95 €', thu, false],
+    ['Envío estándar · 24 h lun, 21 dic 3,95 €', thu, false], ['Envío estándar 3,95 € mar, 22 dic', thu, false],
+    ['Envío 24 horas · 23 de diciembre – 28 de diciembre Gratis', fri, true], ['Envío estándar · 24 h lun, 21 dic Gratis', fri, false],
+    ['Envío estándar · 24 h 8 ene 3,95 €', dec30, true], ['Envío estándar · 24 h 31 dic 3,95 €', dec30, false],
+    ['Envío 4,24 h 22 dic', thu, false], ['Envío estándar · 24 h 3,95 €', thu, false],
+    ['Envío estándar · 24 h vie, 18 dic 3,95 € Pago Cargo previsto el 28 dic', thu, false], ['Envío · 24 h 18 martes 1 mayorista', thu, false],
+    ['Envío estándar · 24 h 22 de diciembre 3,95 €', thu, true], ['Recogida (abierto 24 h) mié, 23 dic', thu, false], ['Envío 24-48 h mar, 22 dic', thu, false],
+  ];
+  let bad = 0;
+  for (const [s, now, want] of T) { const got = !!promesaIssue(s, now); if (got !== want) { bad++; console.log('FALLO', s, '→', got); } }
+  console.log(`promesaIssue: ${T.length} casos, ${bad} fallos`); process.exit(bad ? 1 : 0);
+}
 const browser = await chromium.launch();
 async function ctx(locale = 'es-ES') {
   const c = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, locale });
@@ -87,6 +122,7 @@ for (const [cc, zip, city, prov, expect] of ADDRESSES) {
     const offered = /\d,\d\d\s*€|Gratis/i.test(ship.split(/Pago\b/)[0]);
     if (expect && !ship.includes(expect)) issues.push(`[checkout ${cc} ${city}] envío esperado ${expect} €, se ve: «${ship.slice(0, 90)}»`);
     if (!expect && offered) issues.push(`[checkout ${cc} ${city}] destino cerrado pero se ofrece envío: «${ship.slice(0, 90)}»`);
+    const pi = offered ? promesaIssue(ship, new Date()) : ''; if (pi) issues.push(`[checkout ${cc} ${city}] ${pi}: «${ship.slice(0, 90)}»`);
     notes.push(`checkout ${cc} ${city}: ${ship.slice(0, 80)}`);
     await p.goto(BASE + '/cart/clear', { waitUntil: 'domcontentloaded' });
   } catch (e) { issues.push(`[checkout ${cc}] ${String(e).slice(0, 120)}`); }

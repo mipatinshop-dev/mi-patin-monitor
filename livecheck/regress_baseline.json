@@ -451,7 +451,9 @@
 "/uk/pages/contact|sin-mail",
 "/uk/pages/contact|sin-tel"
 ],
-"cookies-enlace": [],
+"cookies-enlace": [
+"/pages/politica-de-cookies|cookies"
+],
 "correo": [
 "/de/policies/contact-information|mail",
 "/de/policies/legal-notice|mail",
@@ -1272,6 +1274,12 @@
 "/|17-344c1b",
 "/|17-c45305"
 ],
+"kit": [
+"frenos|cecotec-bongo-serie-a|falta-d722",
+"frenos|kukirin-m4|vacio",
+"frenos|xiaomi-pro-2|falta-d722",
+"ruedas|xiaomi-mi-3|medida"
+],
 "liquid": [],
 "menu-texto": [
 "/collections/baterias-bms|menu",
@@ -1793,6 +1801,38 @@
 "page-2": [
 "/collections/frenos?page=2|page"
 ],
+"pais-24h": [
+"/collections/cargadores|DE-2f247d",
+"/collections/cargadores|DE-50fffb",
+"/collections/cargadores|DE-85d216",
+"/collections/cargadores|DE-acd8d0",
+"/collections/cargadores|DE-ad8fff",
+"/collections/cargadores|DE-d84a18",
+"/collections/cargadores|IT-2f247d",
+"/collections/cargadores|IT-50fffb",
+"/collections/cargadores|IT-85d216",
+"/collections/cargadores|IT-acd8d0",
+"/collections/cargadores|IT-ad8fff",
+"/collections/cargadores|IT-d84a18",
+"/|DE-3527fc",
+"/|DE-3d2f77",
+"/|DE-3d36d6",
+"/|DE-6ab333",
+"/|DE-7b201f",
+"/|DE-81f4fe",
+"/|DE-8a6c82",
+"/|DE-b5992a",
+"/|DE-c698fa",
+"/|IT-3527fc",
+"/|IT-3d2f77",
+"/|IT-3d36d6",
+"/|IT-6ab333",
+"/|IT-7b201f",
+"/|IT-81f4fe",
+"/|IT-8a6c82",
+"/|IT-b5992a",
+"/|IT-c698fa"
+],
 "pastilla-generica": [
 "ct001-r-pastilla-resina-para-niu-2-juegos",
 "ct001-s-pastilla-sinterizada-para-niu-2-juegos",
@@ -1865,7 +1905,22 @@
 "sombrero-urho|precio",
 "tope-manillar-speedway-rockwayy-crossover|precio"
 ],
+"recargo-visible": [
+"/pages/envios|recargo"
+],
+"recomendaciones": [
+"camara-10x2-125-vc-0x90>neumatico-9x3-6-tuovt|medida",
+"cargador-36v-2a-salida-42v2a-dc-5-5x2-1>cargador-72v-salida-83v-5a-conector-gx16|volt",
+"cargador-36v-2a-salida-42v2a-dc-5-5x2-1>cargador-inteligente-premium-24-2v-1-5a-dc-5-5x2-1mm|volt",
+"cargador-36v-3a-original-ninebot-g65>cargador-inteligente-premium-24-2v-1-5a-dc-5-5x2-1mm|volt",
+"cargador-48v-2a-salida-54-6v-conector-dc8mm>cargador-72v-salida-83v-5a-conector-gx16|volt",
+"cargador-48v-2a-salida-54-6v-conector-dc8mm>cargador-dc5525-41-96v-3a|volt",
+"cargador-48v-2a-salida-54-6v-conector-dc8mm>cargador-dc5525-42v-1-5a|volt",
+"cargador-48v-2a-salida-54-6v-conector-dc8mm>cargador-inteligente-premium-24-2v-1-5a-dc-5-5x2-1mm|volt",
+"cargador-6s-salida-24-2v-xiaomi-mi4-go-original>cargador-dc5525-42v-1-5a|volt"
+],
 "talleres": [],
+"tarjeta-agotado": [],
 "telefono": [
 "/de/policies/contact-information|tel",
 "/de/policies/legal-notice|tel",
