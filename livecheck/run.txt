@@ -1,2 +1,1 @@
-run 2026-12-17T15:45 live tras revisión Fable de los scripts
-fast
+livecheck
