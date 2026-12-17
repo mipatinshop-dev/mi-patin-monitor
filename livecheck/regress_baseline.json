@@ -451,6 +451,7 @@
 "/uk/pages/contact|sin-mail",
 "/uk/pages/contact|sin-tel"
 ],
+"cookies-enlace": [],
 "correo": [
 "/de/policies/contact-information|mail",
 "/de/policies/legal-notice|mail",
@@ -1272,6 +1273,14 @@
 "/|17-c45305"
 ],
 "liquid": [],
+"menu-texto": [
+"/collections/baterias-bms|menu",
+"/collections/cargadores|menu",
+"/collections/cascos-chalecos|menu",
+"/collections/frenos?page=2|menu",
+"/collections/frenos|menu",
+"/collections/ruedas|menu"
+],
 "modelos-duplicados": [
 "cecotecbongoseriaa+~cecotecbongoseriea",
 "dualtronachilles~dualtronachilleus",
