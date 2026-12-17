@@ -306,11 +306,35 @@ def r_contacto(url, lang, raw):
     return out
 
 
+def r_menu_texto(url, lang, raw):
+    """lógica 4, visual 17: el texto remite al menú «Compatibles» y la cabecera ya no tiene ese punto."""
+    if lang != "es":
+        return []
+    head = re.search(r"(?is)<header\b.*?</header>", raw)
+    if head and re.search(r">\s*Compatibles\s*<", head.group(0)):
+        return []
+    body = raw.replace(head.group(0), " ") if head else raw
+    t = visible(body) + " ¦ " + " ¦ ".join(re.findall(r"(?is)<script[^>]*application/ld\+json[^>]*>(.*?)</script>", raw))
+    m = re.search(MENU_RX, t)
+    return [("menu", "remite al menú «Compatibles», que no está en la cabecera: «%s»" % ctx(t, m, 40))] if m else []
+
+
+def r_cookies(url, lang, raw):
+    """visual 4: la política de cookies remite al enlace «Configurar cookies» del pie; el enlace tiene que existir."""
+    if "/pages/politica-de-cookies" not in url:
+        return []
+    foot = re.search(r"(?is)<footer\b.*?</footer>", raw)
+    main = raw.replace(foot.group(0), " ") if foot else raw
+    if re.search(r"(?i)configurar\s+cookies", visible(main)) and not (foot and re.search(r"(?is)<(a|button)\b[^>]*>(?:(?!</\1>).)*configurar\s+cookies", foot.group(0))):
+        return [("cookies", "la política remite a «Configurar cookies» del pie y ese enlace no existe")]
+    return []
+
+
 PAGE_RULES = collections.OrderedDict([
     ("telefono", r_telefono), ("correo", r_correo), ("hora-corte", r_hora_corte), ("liquid", r_liquid),
     ("talleres", r_talleres), ("noindex", r_noindex), ("og-https", r_og_https), ("page-2", r_page2),
     ("descuento", r_descuento), ("garantia-legal", r_garantia_legal), ("destinos", r_destinos),
-    ("contacto", r_contacto),
+    ("contacto", r_contacto), ("menu-texto", r_menu_texto), ("cookies-enlace", r_cookies),
 ])
 
 # ───────────────────────── reglas de PRODUCTO (catálogo ES) ─────────────────────────
@@ -756,6 +780,8 @@ CHECKS = {  # id: (ámbito, origen)
     "garantia-legal": ("tema", "seo L5"),
     "destinos": ("tema", "independiente m10 · seo L8"),
     "contacto": ("tema", "seo L10"),
+    "menu-texto": ("tema", "lógica 4 · visual 17"),
+    "cookies-enlace": ("tema", "visual 4"),
     "g1": ("datos", "contenido 4 · G1"),
     "vehiculo-accesorio": ("datos", "contenido 5 · lógica 12"),
     "descripcion": ("datos", "contenido 6"),
@@ -1009,6 +1035,8 @@ def selftest():
         ("descuento", r_descuento, ("/", "es", "<label>Código de descuento</label>"), ("/", "es", "<p>Precio solo online</p>")),
         ("garantia-legal", r_garantia_legal, ("/de/x", "de", '<meta name="description" content="Bremsen mit 3 Jahre Garantie">'), ("/de/x", "de", '<meta name="description" content="3 Jahre gesetzliche Gewährleistung">')),
         ("destinos", r_destinos, ("/pages/envios", "es", "<table><tr><td>Canarias</td><td>12,00 €</td></tr></table>"), ("/pages/envios", "es", "<table><tr><td>Baleares</td><td>8 €</td></tr></table><p>Canarias: no disponible</p>")),
+        ("menu-texto", r_menu_texto, ("/", "es", "<header><a>Mi patinete</a></header><p>Búscalo en el menú Compatibles</p>"), ("/", "es", "<header><a>Compatibles</a></header><p>Búscalo en el menú Compatibles</p>")),
+        ("cookies-enlace", r_cookies, ("/pages/politica-de-cookies", "es", "<main>Pulsa Configurar cookies en el pie</main><footer><a>Aviso legal</a></footer>"), ("/pages/politica-de-cookies", "es", "<main>Pulsa Configurar cookies en el pie</main><footer><button>Configurar cookies</button></footer>")),
         ("contacto", r_contacto, ("/pages/contact", "es", "<form></form>"), ("/pages/contact", "es", '<a href="mailto:a@b.es">a</a> +34 644 04 08 88')),
         ("g1", p_g1, (P(body="mando para activar o desactivar la limitación al instante " * 5),), (P(body="respeta el límite de 25 km/h de tu país " * 8),)),
         ("g1", p_g1, (P(title="Controladora F40", body="velocidad máxima configurada 30 km/h " * 8),), (P(title="Patinete NIU KQi 300X", handle="patinete-niu", body="autonomía 60 km, 25 km/h " * 9),)),
