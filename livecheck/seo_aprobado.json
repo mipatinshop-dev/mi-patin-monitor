@@ -32,6 +32,54 @@
    "motivo": "Subpáginas de los 19 hubs (/collections/<hub>/sub-…): H1 y title «<subtipo> para patinete eléctrico», description propia, miga Categoría > Subcategoría, og (estándar acordado con el hilo SEO 17.12)",
    "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw1iV8s1azXEY6EjHF5nvV96",
    "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "home",
+   "campo": "title",
+   "idiomas": "*",
+   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "home",
+   "campo": "description",
+   "idiomas": "*",
+   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "home",
+   "campo": "og:title",
+   "idiomas": "*",
+   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "home",
+   "campo": "og:description",
+   "idiomas": "*",
+   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "home",
+   "campo": "twitter:title",
+   "idiomas": "*",
+   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "home",
+   "campo": "twitter:description",
+   "idiomas": "*",
+   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+   "fecha": "2026-12-17"
   }
  ]
 }
