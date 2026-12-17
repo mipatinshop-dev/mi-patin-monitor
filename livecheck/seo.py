@@ -78,6 +78,11 @@ def main():
     if len(locs) < 2 and not os.environ.get("LANGS"):
         errors.append(f"SCRIPT CIEGO: solo {len(locs)} idiomas en hreflang de la portada")
     all_langs = {l.lower() for l, _ in alts}
+    need = int(os.environ.get("EXPECT_LANGS", "20"))  # project rule: 20 languages; the home page itself may be the broken one
+    if len(all_langs - {"x-default"}) < need:
+        errors.append(f"[es] /: hreflang con {len(all_langs - {'x-default'})} idiomas, deben ser {need}")
+    if "x-default" not in all_langs:
+        errors.append("[es] /: hreflang sin x-default")
     for loc, pre in sorted(locs.items()):
         for name, p in PAGES.items():
             path = pre + (p if p != "/" or not pre else "")
@@ -87,6 +92,8 @@ def main():
                 errors.append(f"{where}: HTTP {st}"); continue
             if PV:
                 m = re.search(r'Shopify\.theme = \{[^}]*"id":(\d+)', html)
+                if not m:
+                    errors.append(f"{where}: SCRIPT CIEGO: la página no declara Shopify.theme")
                 if m and m.group(1) != PV:
                     errors.append(f"{where}: SCRIPT CIEGO: tema {m.group(1)} en vez de la copia {PV}")
             head = html[: html.find("</head>")] if "</head>" in html else html[:200000]
@@ -109,10 +116,17 @@ def main():
                 if "preview_theme_id" in cu:
                     errors.append(f"{where}: canonical con preview_theme_id")
                 cp = urllib.parse.urlparse(cu).path
+                # article handles are translated (/de/blogs/blog/<es handle> -> canonical with the German handle): same blog is enough
+                same = cp.startswith(pre + "/blogs/blog/") if name == "articulo" and pre else cp.rstrip("/") == path.rstrip("/")
+                if not same:
+                    errors.append(f"{where}: canonical a otra página {cp}")
                 if pre and not (cp == pre or cp.startswith(pre + "/")):
                     errors.append(f"{where}: canonical a otro idioma {cp}")
                 if not pre and re.match(r"^/[a-z]{2}(-[a-z]{2})?(/|$)", cp) and cp.split("/")[1] in all_langs:
                     errors.append(f"{where}: canonical a otro idioma {cp}")
+            rb = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', head)
+            if rb and "noindex" in rb.group(1).lower():
+                errors.append(f"{where}: <meta robots> «{rb.group(1)}» en una página que debe indexarse")
             hl = {l.lower(): h for l, h in (re.findall(r'<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"', head) or
                                             [(l, h) for h, l in re.findall(r'<link\s+rel="alternate"\s+href="([^"]+)"\s+hreflang="([^"]+)"', head)])}
             miss = sorted(all_langs - set(hl))

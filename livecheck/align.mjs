@@ -14,7 +14,7 @@ async function guard(page, label, path, push) {
   const g = await page.evaluate(() => ({ id: String((window.Shopify && Shopify.theme && Shopify.theme.id) || ''),
     cards: document.querySelectorAll('product-card, .product-card').length,
     ctrls: document.querySelectorAll('main button, main input:not([type=hidden])').length }));
-  if (PREVIEW && g.id && g.id !== PREVIEW) push(`${label}: tema ${g.id} en vez de la copia ${PREVIEW}`);
+  if (PREVIEW && g.id !== PREVIEW) push(`${label}: SCRIPT CIEGO: tema ${g.id || '(sin Shopify.theme)'} en vez de la copia ${PREVIEW}`);
   if (/^\/(collections\/[a-z-]+|search\?)/.test(path) && !/blogs/.test(path) && g.cards < 8) push(`${label}: SCRIPT CIEGO: ${g.cards} tarjetas de producto (<8)`);
   if (/^\/products\//.test(path) && g.ctrls < 2) push(`${label}: SCRIPT CIEGO: ${g.ctrls} botones/campos en la ficha (<2)`);
 }
@@ -22,7 +22,7 @@ const LANGS = (process.env.ALIGN_LANGS || 'es,en,ru,de,ar').split(',');
 const PAGES = ['/', '/collections/cargadores', '/collections/bicicletas-electricas', '/collections/xiaomi-m365/tipo-ruedas',
   '/products/cargador-xiaomi-m365-42v-1-5a', '/products/cargador-xiaomi-mi3-36v-1-3a-salida-41v-original',
   '/search?q=casco', '/cart', '/blogs/blog/casco-luces-chaleco-patinete-electrico', '/pages/envios'];
-const SKIP = /quantity|swatch|pagination|slideshow|slider|header|drawer|facets|menu|variant|localization|cookie|shopify-pc|mp-fam|visually-hidden|sticky|scroll|carousel/i;
+const SKIP = /quantity|swatch|pagination|slideshow|slider|header|drawer|facets|menu|variant|localization|cookie|shopify-pc|mp-fam|visually-hidden|sticky(?!-content)|scroll|carousel/i;
 const issues = [];
 const browser = await chromium.launch();
 
@@ -93,6 +93,42 @@ function audit(SKIPSRC) {
       break;
     }
   }
+  // 4 (Fable 17.12): buttons without visible text. A wide button with only an icon, or any button with no text, no
+  //    aria-label and no icon, is broken (planted «empty Añadir al carrito / Avísame» was not caught by any script).
+  for (const c of main.querySelectorAll('button, a.button, a.mp-notify, [role=button], input[type=submit]')) {
+    if (!vis(c) || c.closest('[class*="slideshow"], [class*="swatch"], [class*="pagination"], [class*="facets"], [class*="localization"], [aria-hidden="true"], [inert]')) continue;
+    const r = c.getBoundingClientRect(); if (r.width < 24 || r.height < 16) continue;
+    const txt = (c.innerText || c.value || '').trim();
+    const pic = !!c.querySelector('svg, img, picture') || getComputedStyle(c).backgroundImage !== 'none';
+    const lab = c.getAttribute('aria-label') || c.title;
+    if (!txt && ((!pic && !lab) || r.width >= 100)) out.push(`botón sin texto (${Math.round(r.width)}×${Math.round(r.height)}px): ${name(c)}`);
+  }
+  // 5 (Fable 17.12): text cut by the screen edge. html/body clip sideways overflow, so there is no scrollbar: the visitor just
+  //    cannot read the end of the line. Text inside sideways scrollers or inside a clipping box that is itself on screen
+  //    (carousel, card) is by design / other checks.
+  {
+    const W = document.documentElement.clientWidth; let cut = 0;
+    const tw = document.createTreeWalker(main, NodeFilter.SHOW_TEXT); let tn;
+    while ((tn = tw.nextNode()) && cut < 3) {
+      if (tn.textContent.trim().length < 3) continue;
+      const pe = tn.parentElement; if (!pe || !vis(pe) || skip(pe)) continue;
+      if (pe.closest('[aria-hidden="true"], [inert], dialog:not([open]), details:not([open]) > :not(summary), .visually-hidden, .sr-only')) continue;
+      let byDesign = false;
+      for (let e = pe; e && e !== document.body; e = e.parentElement) {
+        const cs = getComputedStyle(e);
+        if (cs.visibility === 'hidden' || +cs.opacity < 0.05) { byDesign = true; break; }
+        if (cs.position === 'fixed' || /auto|scroll/.test(cs.overflowX)) { byDesign = true; break; }
+        const er = e.getBoundingClientRect();
+        if (/hidden|clip/.test(cs.overflowX) && er.right <= W + 1 && er.left >= -1 && er.width < W - 1) { byDesign = true; break; }
+      }
+      if (byDesign) continue;
+      const rg = document.createRange(); rg.selectNodeContents(tn);
+      for (const r of rg.getClientRects()) {
+        if (r.width < 2 || r.height < 2) continue;
+        if (r.right > W + 2 || r.left < -2) { cut++; out.push(`texto cortado por el borde de la pantalla (${Math.round(r.right > W + 2 ? r.right - W : -r.left)}px fuera): ${name(pe)}`); break; }
+      }
+    }
+  }
   return [...new Set(out)].slice(0, 8);
 }
 
@@ -104,12 +140,37 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     for (const p of PAGES) {
       const url = BASE + prefix + p;
       try {
-        await page.goto(U(prefix + p), { waitUntil: 'load', timeout: 45000 });
+        const resp = await page.goto(U(prefix + p), { waitUntil: 'load', timeout: 45000 });
+        if (resp && resp.status() >= 400) { issues.push(`[${loc} ${w}px] ${prefix + p}: HTTP ${resp.status()}`); continue; }
         const rej = page.locator('button:has-text("Rechazar")');
         if (await rej.count()) await rej.first().click().catch(() => {});
         await page.waitForTimeout(700);
         for (const f of await page.evaluate(audit, SKIP.source)) issues.push(`[${loc} ${w}px] ${prefix + p}: ${f}`);
         await guard(page, `[${loc} ${w}px] ${prefix + p}`, p, m => issues.push(m));
+        // 6 (Fable 17.12): after scrolling one screen down nothing fixed / sticky may sit in the middle of the screen, and the
+        //    bars stuck to the top must not cover more than 40 % of the screen (desktop scrolls inside .page-wrapper).
+        for (const f of await page.evaluate(async () => {
+          const sc = [...document.querySelectorAll('.page-wrapper')].find(e => e.scrollHeight > e.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+          const max = sc ? sc.scrollHeight - sc.clientHeight : document.documentElement.scrollHeight - innerHeight;
+          const y = Math.min(900, Math.max(0, max - 50)); if (y < 200) return [];
+          if (sc) sc.scrollTop = y; else window.scrollTo(0, y);
+          await new Promise(r => setTimeout(r, 450));
+          const out = []; let top = 0;
+          for (const e of document.querySelectorAll('body *')) {
+            const cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+            if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.05 || cs.pointerEvents === 'none') continue;
+            if (/shopify-pc|preview-bar|PBar/i.test(e.id + ' ' + e.className) || e.closest('#shopify-pc__banner, dialog, [role=dialog], [aria-modal=true], [aria-hidden=true], [inert]')) continue;
+            const b = e.getBoundingClientRect(); if (b.height < 20 || b.width < 200 || b.bottom <= 0 || b.top >= innerHeight) continue;
+            const nm = `${e.tagName.toLowerCase()}.${String(e.className).split(' ').filter(Boolean).slice(0, 2).join('.')}`;
+            // sticky that is simply in the normal flow (not stuck) moves with the page: only bars (wide, low) count
+            const bar = b.width >= innerWidth * 0.85 && b.height <= 220;
+            if ((cs.position === 'fixed' || bar) && b.top > 120 && b.bottom < innerHeight - 90) out.push(`elemento fijo en medio de la pantalla tras bajar ${y}px: ${nm} (y=${Math.round(b.top)}–${Math.round(b.bottom)})`);
+            if (b.top <= 4 && b.width >= innerWidth * 0.85 && (cs.position === 'fixed' || Math.abs(b.top - (parseFloat(cs.top) || 0)) < 2)) top = Math.max(top, b.bottom);
+          }
+          if (top > innerHeight * 0.4) out.push(`las barras fijas de arriba tapan ${Math.round(100 * top / innerHeight)} % de la pantalla tras bajar ${y}px`);
+          if (sc) sc.scrollTop = 0; else window.scrollTo(0, 0);
+          return out.slice(0, 3);
+        })) issues.push(`[${loc} ${w}px] ${prefix + p}: ${f}`);
       } catch (e) { issues.push(`[${loc} ${w}px] ${prefix + p}: ${String(e).slice(0, 80)}`); }
     }
   }

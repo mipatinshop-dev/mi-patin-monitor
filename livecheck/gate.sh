@@ -94,7 +94,16 @@ else:
     probs.append("verstka: no se ejecutó")
 for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais"):
     rc = os.path.join(out, f + ".rc")
-    if not os.path.exists(rc): probs.append(f"{f}: no terminó")
+    if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
+    # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
+    # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
+    code = open(rc).read().strip()
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra"}.get(f, f) + ":"
+    if code != "0" and not any(x.startswith(pref) for x in probs):
+        probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
+    end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done "}.get(f)
+    if end and not any(l.startswith(end) for l in lines(f + ".txt", None)):
+        probs.append(f"{f}: no llegó al final (falta «{end.strip()}» en {f}.txt): resultado incompleto")
 chg = section("visual.txt", "## Cambios")
 ok = not probs
 s = [f"# GATE copia {pid}: {'GATE OK — 0 problemas' if ok else f'NO PASA — {len(probs)} problemas'}",

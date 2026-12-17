@@ -30,7 +30,8 @@ html,body,.page-wrapper{height:auto!important;overflow:visible!important}
 
 async function shot(ctx, url, file, wantTheme) {
   const page = await ctx.newPage();
-  await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+  const resp = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+  if (resp && resp.status() >= 400) { await page.close(); throw new Error('HTTP ' + resp.status() + ' ' + url.replace(BASE, '')); }
   const rej = page.locator('button:has-text("Rechazar")');
   if (await rej.count()) await rej.first().click().catch(() => {});
   await page.addStyleTag({ content: CSS });
