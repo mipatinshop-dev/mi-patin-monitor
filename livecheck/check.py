@@ -13,8 +13,14 @@ Errors (exit code 1):
   - broken internal links (4xx/5xx)
   - shipping block / announcement without the country's delivery data
 Warnings: Spanish product titles on other languages (missing translations).
+
+Links (17.12 speed-up, measured: 13-16 min of every gate were this loop): status by HEAD (no 0.5-1 MB body),
+LINK_WORKERS threads (default 1: Shopify's 429 limit is shared by every crawler of the project); anything that is not 200 is confirmed with a normal GET before
+it is reported. LINK_CACHE=<file> (the gate sets it in FAST mode only): links that answered 200 less than LINK_TTL_H
+hours ago (default 4) are not asked again; broken links are never cached.
 """
-import json, os, re, sys, time, urllib.parse, urllib.request, http.cookiejar
+import json, os, re, sys, threading, time, urllib.parse, urllib.request, http.cookiejar
+from concurrent.futures import ThreadPoolExecutor
 
 BASE = os.environ.get("STORE", "https://tienda.mi-patin.es")
 UA = "Mozilla/5.0 (compatible; mp-livecheck/1.0)"
@@ -43,6 +49,11 @@ issues, warns = [], []
 N_LINKS = [0]
 
 PREVIEW = os.environ.get("PREVIEW_THEME_ID", "").strip()
+PAUSE = float(os.environ.get("CHECK_PAUSE", "0.4"))
+LINK_WORKERS = max(1, int(os.environ.get("LINK_WORKERS", "1")))
+LINK_CACHE = os.environ.get("LINK_CACHE", "").strip()
+LINK_TTL = float(os.environ.get("LINK_TTL_H", "4")) * 3600
+N_CACHED = [0]
 _THEME_BAD = []
 
 
@@ -88,7 +99,52 @@ def get(o, path, data=None, tries=3):
                 time.sleep(3); continue
             return 0, str(e), url
         finally:
-            time.sleep(0.4)
+            time.sleep(PAUSE)
+
+
+def link_status(o, h):
+    """Status of an internal link. HEAD first (no 0.5-1 MB body); not 200 -> the old full GET decides."""
+    url = with_preview(BASE + h)
+    for i in range(3):
+        try:
+            r = o.open(urllib.request.Request(url, method="HEAD"), timeout=40)
+            r.read()
+            if r.status == 200:
+                time.sleep(PAUSE / 2)
+                return 200
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 502, 503) and i < 2:
+                time.sleep(6 * (i + 1)); continue
+            break
+        except Exception:
+            break
+    st, _, _ = get(o, h)
+    if st == 429:
+        time.sleep(20); st, _, _ = get(o, h)
+    return st
+
+
+def cache_load():
+    try:
+        d = json.load(open(LINK_CACHE)) if LINK_CACHE else {}
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def cache_save(ok):
+    """Merge with what other runs wrote meanwhile; drop entries older than a day."""
+    if not LINK_CACHE:
+        return
+    try:
+        d = cache_load(); d.update(ok)
+        now = time.time()
+        d = {k: v for k, v in d.items() if isinstance(v, (int, float)) and now - v < 86400}
+        os.makedirs(os.path.dirname(LINK_CACHE) or ".", exist_ok=True)
+        json.dump(d, open(LINK_CACHE, "w"))
+    except OSError as e:
+        print("caché de enlaces: no se pudo guardar:", e)
 
 
 def visible(html):
@@ -195,17 +251,31 @@ def main():
     if len(todo) > MAXL:
         issues.append(f"enlaces: {len(todo)} enlaces únicos, solo se comprobaron {MAXL} (subir MAXLINKS): comprobación INCOMPLETA")
     N_LINKS[0] = min(len(todo), MAXL)
-    for h in todo[:MAXL]:
-        st, _, _ = get(o, h)
-        if st == 429:
-            time.sleep(20); st, _, _ = get(o, h)
-        if st >= 400 or st == 0:
-            bad.append(f"{h}: HTTP {st}")
+    todo = todo[:MAXL]
+    now = time.time()
+    cached = cache_load()
+    fresh = {h for h in todo if now - float(cached.get(h) or 0) < LINK_TTL}
+    N_CACHED[0] = len(fresh)
+    ask = [h for h in todo if h not in fresh]
+    tl = threading.local()
+
+    def one(h):
+        if not hasattr(tl, "o"):
+            tl.o = opener()
+        return h, link_status(tl.o, h)
+    ok = {}
+    with ThreadPoolExecutor(LINK_WORKERS) as ex:
+        for h, st in ex.map(one, ask):
+            if st >= 400 or st == 0:
+                bad.append(f"{h}: HTTP {st}")
+            elif st == 200:
+                ok[h] = time.time()
+    cache_save(ok)
     issues.extend(f"enlace roto {b}" for b in bad)
     issues.extend(_THEME_BAD)
     os.makedirs("livecheck-out", exist_ok=True)
     rep = [f"# Live check{' COPIA ' + PREVIEW if PREVIEW else ''} {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}",
-           f"Idiomas: {len(locs)} · páginas: {len(locs) * len(PAGES)} · países: {len(COUNTRIES)} · enlaces: {N_LINKS[0]} comprobados de {len(links)} encontrados",
+           f"Idiomas: {len(locs)} · páginas: {len(locs) * len(PAGES)} · países: {len(COUNTRIES)} · enlaces: {N_LINKS[0]} comprobados de {len(links)} encontrados" + (f" ({N_CACHED[0]} con respuesta 200 hace menos de {LINK_TTL / 3600:g} h, no repetidos)" if N_CACHED[0] else ""),
            f"## Errores ({len(issues)})"] + [f"- {i}" for i in issues] + [f"## Avisos ({len(warns)})"] + [f"- {w}" for w in warns]
     open("livecheck-out/report.md", "w").write("\n".join(rep) + "\n")
     json.dump({"issues": issues, "warnings": warns, "locales": locs}, open("livecheck-out/issues.json", "w"), ensure_ascii=False, indent=1)

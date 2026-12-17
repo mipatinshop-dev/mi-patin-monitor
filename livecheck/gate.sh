@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 # GATE «0 problemas en la copia» (17.12.2026): run ALL scripted checks against an UNPUBLISHED theme copy
 # before any «publicar» card to Alex. Read-only.  Rule: card only if this prints «GATE OK».
-#   bash gate.sh <preview_theme_id> [fast]
-#   fast = languages es,en,ru,ar + 10 model+type pages (≈15 min); default = all 20 languages (≈45 min).
+#   bash gate.sh <preview_theme_id> [fast] [only=step,step]
+#   fast = languages es,en,ru,ar + 10 model+type pages; default = all 20 languages.
+#   only=align,layout_qa = re-run just these steps while fixing (summary says PARCIAL: never enough for a publish card).
+# Speed (17.12): the browser lane starts at once (it used to wait 13-16 min for check.py, only layout.mjs needs it),
+#   link check by HEAD + 4 h cache of good links in fast mode (fewer requests, not faster ones), node packages installed
+#   once per container, time of every step in summary.md.
+# Shopify's 429 limit is SHARED by all threads (17.12: six crawlers at ~1 request/s each + one burst = 429 for minutes,
+#   blog pages first). So the default stays 1 HTTP lane + 1 browser. GATE_LANES=2 (two browsers) only when the queue
+#   shows nobody else is crawling, e.g. at night. Never load-test the live shop: buyers get the 429 too.
+# Queue: tools/lock/crawl_lock.py, one heavy crawl at a time for ALL project threads (waits for its turn, CRAWL_LOCK=0 to skip).
 # Output: /mnt/project-files/mi-patin/audit/gate/<id>-<UTC time>/summary.md (+ reports, screenshots *_cmp.png).
 # Problems = errors of: check.py, structure.py (livecheck), layout.mjs, align.mjs, layout_qa.js, verstka/check.js,
 #   visual.mjs (load errors, «SCRIPT CIEGO», height jumps), console.mjs (JS errors, all page types), i18n.mjs (20 languages
@@ -12,44 +20,79 @@
 #   journey.mjs (add to cart in 6 languages, 4 checkouts: countries + shipping price, EU scooter in Spain, minimum order, forms unsent). Visual differences are NOT errors: list «Cambios a revisar»,
 #   the publishing thread looks at those *_cmp.png and confirms every change is intended.
 set -u
-ID="${1:?uso: gate.sh <preview_theme_id> [fast]}"; MODE="${2:-full}"
-HERE="$(cd "$(dirname "$0")" && pwd)"; TOOLS=/mnt/project-files/mi-patin/tools
-OUT=/mnt/project-files/mi-patin/audit/gate/$ID-$(date -u +%m%d-%H%M); mkdir -p "$OUT"
-W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/node_modules" "$W/livecheck-out"
-G=$(npm root -g)
-(cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 lighthouse@12 >/dev/null 2>&1)
-ln -sfn "$G/playwright" "$W/node_modules/playwright"   # after npm i (npm removes unknown links)
+ID="${1:?uso: gate.sh <preview_theme_id> [fast] [only=paso,paso]}"; MODE=full; ONLY=""
+for a in "${@:2}"; do case "$a" in fast|full) MODE=$a;; only=*) ONLY="${a#only=}";; *) echo "argumento desconocido: $a"; exit 2;; esac; done
+case ",$ONLY," in *,layout,*) case ",$ONLY," in *,check,*) ;; *) ONLY="$ONLY,check";; esac;; esac   # layout.mjs reads check.py's language list
+case ",$ONLY," in *,kitreg,*) case ",$ONLY," in *,kit,*) ;; *) ONLY="$ONLY,kit";; esac;; esac
+HERE="$(cd "$(dirname "$0")" && pwd)"; TOOLS="${GATE_TOOLS:-/mnt/project-files/mi-patin/tools}"
+OUT="${GATE_OUT_ROOT:-/mnt/project-files/mi-patin/audit/gate}/$ID-$(date -u +%m%d-%H%M)"; mkdir -p "$OUT"
+T_START=$(date +%s)
+W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/livecheck-out"
+# node packages: once per container (was: npm install of lighthouse & co. on every run)
+G=$(npm root -g); NM=/tmp/gate-node
+if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch" ] || [ ! -d "$NM/node_modules/pngjs" ]; then
+  mkdir -p "$NM/node_modules"; (cd "$NM" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 lighthouse@12 >/dev/null 2>&1)
+fi
+ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
+ln -sfn "$NM/node_modules" "$W/node_modules"
 cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/kit.mjs "$W/"
-export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$W/node_modules:$G"
-if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"; else RL=""; unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
+export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
+if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"
+  export LINK_CACHE=/mnt/project-files/mi-patin/audit/gate/.cache/links-ok.json   # full mode asks every link again
+else RL=""; unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
 cd "$W"
-echo "GATE copia $ID ($MODE) → $OUT"
-# lane 1: HTTP checks (python)  |  lane 2: browser checks (one browser at a time: Shopify answers 429 to parallel loads)
-( python3 check.py > "$OUT/check.txt" 2>&1; echo $? > "$OUT/check.rc"
-  python3 structure.py > "$OUT/structure.txt" 2>&1; echo $? > "$OUT/structure.rc"
-  cp livecheck-out/structure.md "$OUT/" 2>/dev/null
-  python3 seo.py "$OUT" > "$OUT/seo.txt" 2>&1; echo $? > "$OUT/seo.rc"
-  python3 pais.py > "$OUT/pais.txt" 2>&1; echo $? > "$OUT/pais.rc"
+# one heavy crawl at a time for all threads (containers share Shopify's limit, not a filesystem lock)
+LOCK="$HERE/crawl_lock.py"; [ -f "$LOCK" ] || LOCK="$TOOLS/lock/crawl_lock.py"; LOCKPID=""
+if [ "${CRAWL_LOCK:-1}" != 0 ] && [ -f "$LOCK" ]; then
+  rm -f "$W.turno"; python3 "$LOCK" hold "gate $ID $MODE${ONLY:+ only=$ONLY}" $$ "$W.turno" & LOCKPID=$!
+  trap '[ -n "$LOCKPID" ] && kill "$LOCKPID" 2>/dev/null' EXIT
+  while [ ! -f "$W.turno" ] && kill -0 "$LOCKPID" 2>/dev/null; do sleep 3; done
+  echo "cola: $(cat "$W.turno" 2>/dev/null) (segundos de espera, estado)" > "$OUT/lock.txt"
+fi
+T_RUN=$(date +%s)
+echo "GATE copia $ID ($MODE${ONLY:+, solo $ONLY}) → $OUT"
+step() {   # step <name> <command...>: output -> <name>.txt, exit code -> <name>.rc, seconds -> timing.txt
+  local n=$1; shift
+  if [ -n "$ONLY" ]; then case ",$ONLY," in *,"$n",*) ;; *) return 0;; esac; fi
+  local t; t=$(date +%s)
+  "$@" > "$OUT/$n.txt" 2>&1; echo $? > "$OUT/$n.rc"
+  echo "$n $(( $(date +%s) - t ))" >> "$OUT/timing.txt"
+}
+want() { [ -z "$ONLY" ] && return 0; case ",$ONLY," in *,"$1",*) return 0;; esac; return 1; }
+# HTTP lane (python, one script at a time, ≤2 requests/s as before)
+( step check python3 check.py
+  step structure python3 structure.py; cp livecheck-out/structure.md "$OUT/" 2>/dev/null
+  step seo python3 seo.py "$OUT"
+  step pais python3 pais.py   # T17: country drives content, language only translates
   # R30: regresiones de auditorías en las páginas de la copia (teléfono, correo, 17:00, noindex…); pendientes conocidos = notas
-  python3 regress.py "$OUT" --scope tema $RL --baseline "$HERE/regress_baseline.json" > "$OUT/regress.txt" 2>&1; echo $? > "$OUT/regress.rc" ) &   # T17: country drives content, language only translates
-( while [ ! -f livecheck-out/issues.json ]; do sleep 10; done   # layout.mjs needs the locale list from check.py
-  ALIGN_LANGS=$VL node align.mjs > "$OUT/align.txt" 2>&1; echo $? > "$OUT/align.rc"
-  node "$TOOLS/monitor/layout_qa.js" "$OUT/layout_qa" "$QL" > "$OUT/layout_qa.txt" 2>&1; echo $? > "$OUT/layout_qa.rc"
-  node visual.mjs "$OUT/visual" 390,1280,1920 es > "$OUT/visual.txt" 2>&1; echo $? > "$OUT/visual.rc"
-  node "$TOOLS/verstka/check.js" "$OUT/verstka" "$QL" 390,1280 > "$OUT/verstka.txt" 2>&1; echo $? > "$OUT/verstka.rc"
-  node layout.mjs > "$OUT/layout.txt" 2>&1; echo $? > "$OUT/layout.rc"
-  node console.mjs "$OUT" > "$OUT/console.txt" 2>&1; echo $? > "$OUT/console.rc"
-  node i18n.mjs "$OUT" > "$OUT/i18n.txt" 2>&1; echo $? > "$OUT/i18n.rc"
-  node journey.mjs "$OUT" > "$OUT/journey.txt" 2>&1; echo $? > "$OUT/journey.rc" ) &   # 4 checkouts max (Cloudflare)
-wait
-# R30: constructor de kits en un navegador real (voltaje, medidas, tambor/disco, piezas que faltan) + reglas en regress.py
-node kit.mjs "$OUT" > "$OUT/kit.txt" 2>&1; echo $? > "$OUT/kit.rc"
-python3 regress.py "$OUT/kit-regress" --scope kit --kit "$OUT/kit.json" --baseline "$HERE/regress_baseline.json" > "$OUT/kitreg.txt" 2>&1; echo $? > "$OUT/kitreg.rc"
-node speed.mjs "$OUT" > "$OUT/speed.txt" 2>&1; echo $? > "$OUT/speed.rc"   # alone: Lighthouse needs a quiet line
+  step regress python3 regress.py "$OUT" --scope tema $RL --baseline "$HERE/regress_baseline.json" ) &
+# browser lane(s): starts at once; one browser at a time unless GATE_LANES=2
+lane_a() {
+  step visual node visual.mjs "$OUT/visual" 390,1280,1920 es
+  step console node console.mjs "$OUT"
+  step i18n node i18n.mjs "$OUT"
+  # R30: constructor de kits en un navegador real (voltaje, medidas, tambor/disco, piezas que faltan) + reglas en regress.py
+  step kit node kit.mjs "$OUT"
+  step kitreg python3 regress.py "$OUT/kit-regress" --scope kit --kit "$OUT/kit.json" --baseline "$HERE/regress_baseline.json"
+}
+lane_b() {
+  step align env ALIGN_LANGS=$VL node align.mjs
+  step layout_qa node "$TOOLS/monitor/layout_qa.js" "$OUT/layout_qa" "$QL"
+  step verstka node "$TOOLS/verstka/check.js" "$OUT/verstka" "$QL" 390,1280
+  if want layout; then while [ ! -f "$OUT/check.rc" ]; do sleep 5; done; fi   # layout.mjs needs the locale list from check.py
+  step layout node layout.mjs
+  step journey node journey.mjs "$OUT"   # 4 checkouts max (Cloudflare)
+}
+if [ "${GATE_LANES:-1}" = 2 ]; then lane_a & lane_b & else ( lane_b; lane_a ) & fi
+wait $(jobs -p | grep -vx "${LOCKPID:-x}")
+step speed node speed.mjs "$OUT"   # alone: Lighthouse needs a quiet line
 cp livecheck-out/report.md "$OUT/check-report.md" 2>/dev/null
+echo "TOTAL $(( $(date +%s) - T_RUN ))" >> "$OUT/timing.txt"; echo "COLA $(( T_RUN - T_START ))" >> "$OUT/timing.txt"
+export GATE_ONLY="$ONLY" GATE_MODE="$MODE"
 python3 - "$OUT" "$ID" <<'PY'
 import json, os, re, sys
 out, pid = sys.argv[1], sys.argv[2]
+only = [x for x in os.environ.get("GATE_ONLY", "").split(",") if x]
 probs, notes = [], []
 def lines(f, pat):
     p = os.path.join(out, f)
@@ -99,9 +142,10 @@ if os.path.exists(rj):
                 g = grp.setdefault(key, [0, f"{r['lang']}: {str(e.get('text') or e.get('at') or e.get('src') or '')[:60]}"]); g[0] += 1
     for (hard, k, t, w, sel), (n, ex) in sorted(grp.items()):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
-else:
+elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
 for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "kit", "kitreg"):
+    if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
@@ -115,11 +159,21 @@ for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layo
         probs.append(f"{f}: no llegó al final (falta «{end.strip()}» en {f}.txt): resultado incompleto")
 chg = section("visual.txt", "## Cambios")
 ok = not probs
-s = [f"# GATE copia {pid}: {'GATE OK — 0 problemas' if ok else f'NO PASA — {len(probs)} problemas'}",
+tm = dict(l.split() for l in lines("timing.txt", None) if len(l.split()) == 2 and l.split()[1].isdigit())
+mins = lambda k: f"{int(tm.get(k, 0)) // 60}:{int(tm.get(k, 0)) % 60:02d}"
+# 429 seen by any script (they retry; many of them = another crawl ran at the same time, or use GATE_LANES=1)
+n429 = {f[:-4]: sum(l.count("429") for l in lines(f, None)) for f in sorted(os.listdir(out)) if f.endswith(".txt") and f not in ("timing.txt", "lock.txt")}
+n429 = {k: v for k, v in n429.items() if v}
+verdict = ('GATE OK — 0 problemas' if ok else f'NO PASA — {len(probs)} problemas')
+if only:  # partial re-run while fixing: never a reason for a publish card
+    verdict = f"PARCIAL (solo {', '.join(only)}; NO vale para publicar, falta el gate completo) — " + ('0 problemas en estos pasos' if ok else f'{len(probs)} problemas')
+notes.insert(0, f"tiempos ({os.environ.get('GATE_MODE', '')}): total {mins('TOTAL')} + cola {mins('COLA')} · " + ", ".join(f"{k} {mins(k)}" for k in tm if k not in ("TOTAL", "COLA")))
+if n429: notes.append("menciones de 429 en las salidas: " + ", ".join(f"{k} {v}" for k, v in n429.items()))
+s = [f"# GATE copia {pid}: {verdict}",
      f"Cambios visuales a revisar (no son errores, confirmar que son intencionados): {len(chg)} → visual/<página>_cmp.png", ""]
 s += ["## Problemas"] + [f"- {p}" for p in probs[:300]] + ["", "## Cambios visuales"] + [f"- {c}" for c in chg]
 s += ["", f"## Notas (no bloquean, {len(notes)})"] + [f"- {n}" for n in notes[:150]]
 open(os.path.join(out, "summary.md"), "w").write("\n".join(s) + "\n")
 print("\n".join(s[:2] + s[3:40]))
-sys.exit(0 if ok else 1)
+sys.exit((0 if ok else 1) if not only else (3 if ok else 1))
 PY

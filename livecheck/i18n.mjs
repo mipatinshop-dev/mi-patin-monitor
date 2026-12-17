@@ -38,7 +38,7 @@ for (const l of LANGS) for (const [name, p] of Object.entries(PAGES)) {
       return out;
     }, ES_UI);
     const id = await page.evaluate(() => String((window.Shopify && Shopify.theme && Shopify.theme.id) || ''));
-    if (PV && id && id !== PV) r.push(`SCRIPT CIEGO: tema ${id} en vez de la copia ${PV}`);
+    if (PV && id !== PV) r.push(`SCRIPT CIEGO: tema ${id || '(sin Shopify.theme)'} en vez de la copia ${PV}`);
     await page.addStyleTag({ content: 'html,body,.page-wrapper{height:auto!important;overflow:visible!important}#preview-bar-iframe,#PBarNextFrameWrapper,[id*="PBar"],[id*="preview-bar"],#shopify-pc__banner{display:none!important}' });
     await page.screenshot({ path: `${OUT}/i18n/${l}_${name}.jpg`, type: 'jpeg', quality: 45, fullPage: true, clip: { x: 0, y: 0, width: 390, height: 2600 } }).catch(() => {});
     for (const x of r) errors.push(`[${l}] ${path}: ${x}`);
