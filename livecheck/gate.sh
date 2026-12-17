@@ -19,7 +19,7 @@ W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/node_modules" "$W/livecheck-out"
 G=$(npm root -g)
 (cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 lighthouse@12 >/dev/null 2>&1)
 ln -sfn "$G/playwright" "$W/node_modules/playwright"   # after npm i (npm removes unknown links)
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/kit.mjs "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$W/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"; else RL=""; unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
 cd "$W"
@@ -42,6 +42,9 @@ echo "GATE copia $ID ($MODE) → $OUT"
   node i18n.mjs "$OUT" > "$OUT/i18n.txt" 2>&1; echo $? > "$OUT/i18n.rc"
   node journey.mjs "$OUT" > "$OUT/journey.txt" 2>&1; echo $? > "$OUT/journey.rc" ) &   # 4 checkouts max (Cloudflare)
 wait
+# R30: constructor de kits en un navegador real (voltaje, medidas, tambor/disco, piezas que faltan) + reglas en regress.py
+node kit.mjs "$OUT" > "$OUT/kit.txt" 2>&1; echo $? > "$OUT/kit.rc"
+python3 regress.py "$OUT/kit-regress" --scope kit --kit "$OUT/kit.json" --baseline "$HERE/regress_baseline.json" > "$OUT/kitreg.txt" 2>&1; echo $? > "$OUT/kitreg.rc"
 node speed.mjs "$OUT" > "$OUT/speed.txt" 2>&1; echo $? > "$OUT/speed.rc"   # alone: Lighthouse needs a quiet line
 cp livecheck-out/report.md "$OUT/check-report.md" 2>/dev/null
 python3 - "$OUT" "$ID" <<'PY'
@@ -71,6 +74,8 @@ notes += [f"textos: {x}" for x in section("seo.txt", "### Nombres")]
 probs += [f"país: {x}" for x in section("pais.txt")]
 probs += [f"regresión: {x}" for x in section("regress.txt", "## Regresiones")]
 notes += [f"regresión: {x}" for x in section("regress.txt", "### Pendientes")]
+probs += [f"kit: {x}" for x in section("kitreg.txt", "## Regresiones")]
+notes += [f"kit: {x}" for x in section("kitreg.txt", "### Pendientes")]
 notes += [f"país: {x}" for x in section("pais.txt", "## Avisos")]
 probs += [f"compra: {x}" for x in section("journey.txt", "## Compra")]
 notes += [f"compra: {x}" for x in section("journey.txt", "## Notas")]
@@ -96,13 +101,13 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 else:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress"):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "kit", "kitreg"):
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "kitreg": "kit"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
     end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done "}.get(f)
