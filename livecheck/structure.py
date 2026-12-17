@@ -53,11 +53,13 @@ def with_preview(url):
 
 def theme_ok(html, where):
     """Error if the page was rendered by another theme than PREVIEW_THEME_ID (script would check the wrong theme)."""
-    if not PREVIEW or "Shopify.theme" not in html:
+    if not PREVIEW or not html or "<html" not in html[:3000]:
         return
     m = re.search(r'Shopify\.theme = \{[^}]*"id":(\d+)', html)
+    if not m and len(_THEME_BAD) < 3:
+        _THEME_BAD.append(f"{where}: SCRIPT CIEGO: la página no declara Shopify.theme (no se sabe qué tema se comprobó)")
     if m and m.group(1) != PREVIEW and len(_THEME_BAD) < 3:
-        _THEME_BAD.append(f"{where}: tema {m.group(1)} en vez de la copia {PREVIEW}")
+        _THEME_BAD.append(f"{where}: SCRIPT CIEGO: tema {m.group(1)} en vez de la copia {PREVIEW}")
 T0 = time.time()
 STATS = {"req": 0, "429": 0}
 
@@ -325,6 +327,9 @@ def check_dgt(locs):
             # (shop thread 17.12) -> ignore links to *-no-homologado collections and those model titles; body texts still count
             html = re.sub(r'(?s)<a\b[^>]*href="[^"]*no-homologad[^"]*"[^>]*>.*?</a>', ' ', html)
             txt = visible(html)
+            # words in alt / title / aria-label are read by Google and screen readers too (Fable 17.12)
+            body = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1>", " ", html)
+            txt += " · " + " · ".join(clean(x) for x in re.findall(r'\b(?:alt|title|aria-label)="([^"]{3,200})"', body))
             for t in NOHOM:
                 txt = txt.replace(t, " ")
             hits = {}

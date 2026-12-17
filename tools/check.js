@@ -349,6 +349,10 @@ async function run() {
         });
         await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
         await page.waitForTimeout(500);
+        // desktop: the theme scrolls inside .page-wrapper (height 100vh, overflow auto). ANALYZE clips every text rect by its
+        // clipping ancestors, so without this only the FIRST SCREEN was analysed at >=990 px (Fable 17.12: planted overlap not seen).
+        await page.addStyleTag({ content: 'html,body,.page-wrapper{height:auto!important;max-height:none!important;overflow:visible!important}' }).catch(() => {});
+        await page.waitForTimeout(250);
         rec.res = await page.evaluate(ANALYZE);
         if (w >= 990) { await page.addStyleTag({ content: 'html,body{height:auto!important;overflow:visible!important}.page-wrapper{height:auto!important;overflow:visible!important}' }); await page.waitForTimeout(300); }
         const shot = `${p[0]}_${l}_${w}.jpg`;

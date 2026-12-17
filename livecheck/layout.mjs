@@ -10,7 +10,7 @@ async function guard(page, label, path, push) {
   const g = await page.evaluate(() => ({ id: String((window.Shopify && Shopify.theme && Shopify.theme.id) || ''),
     cards: document.querySelectorAll('product-card, .product-card').length,
     ctrls: document.querySelectorAll('main button, main input:not([type=hidden])').length }));
-  if (PREVIEW && g.id && g.id !== PREVIEW) push(`${label}: tema ${g.id} en vez de la copia ${PREVIEW}`);
+  if (PREVIEW && g.id !== PREVIEW) push(`${label}: SCRIPT CIEGO: tema ${g.id || '(sin Shopify.theme)'} en vez de la copia ${PREVIEW}`);
   if (/^\/(collections\/[a-z-]+|search\?)/.test(path) && !/blogs/.test(path) && g.cards < 8) push(`${label}: SCRIPT CIEGO: ${g.cards} tarjetas de producto (<8)`);
   if (/^\/products\//.test(path) && g.ctrls < 2) push(`${label}: SCRIPT CIEGO: ${g.ctrls} botones/campos en la ficha (<2)`);
 }
@@ -27,7 +27,8 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     for (const p of PAGES) {
       const url = BASE + prefix + p;
       try {
-        await page.goto(U(prefix + p), { waitUntil: 'load', timeout: 45000 });
+        const resp = await page.goto(U(prefix + p), { waitUntil: 'load', timeout: 45000 });
+        if (resp && resp.status() >= 400) { issues.push(`[${loc} ${w}px] ${prefix + p}: HTTP ${resp.status()}`); continue; }
         await page.waitForTimeout(800);
         const found = await page.evaluate((sel) => {
           const out = [];

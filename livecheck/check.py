@@ -40,6 +40,7 @@ ES_UI = [
 COUNTRIES = {"ES": "100 €", "PT": "1–2", "FR": "2–3", "DE": "2–3", "CH": "300 €", "TR": "600 €", "MA": "800 €", "SE": "6–12"}
 
 issues, warns = [], []
+N_LINKS = [0]
 
 PREVIEW = os.environ.get("PREVIEW_THEME_ID", "").strip()
 _THEME_BAD = []
@@ -54,11 +55,13 @@ def with_preview(url):
 
 def theme_ok(html, where):
     """Error if the page was rendered by another theme than PREVIEW_THEME_ID (script would check the wrong theme)."""
-    if not PREVIEW or "Shopify.theme" not in html:
+    if not PREVIEW or not html or "<html" not in html[:3000]:
         return
     m = re.search(r'Shopify\.theme = \{[^}]*"id":(\d+)', html)
+    if not m and len(_THEME_BAD) < 3:
+        _THEME_BAD.append(f"{where}: SCRIPT CIEGO: la página no declara Shopify.theme (no se sabe qué tema se comprobó)")
     if m and m.group(1) != PREVIEW and len(_THEME_BAD) < 3:
-        _THEME_BAD.append(f"{where}: tema {m.group(1)} en vez de la copia {PREVIEW}")
+        _THEME_BAD.append(f"{where}: SCRIPT CIEGO: tema {m.group(1)} en vez de la copia {PREVIEW}")
 
 
 def opener():
@@ -125,8 +128,10 @@ def check_page(o, loc, prefix, path, links):
     for cta in re.findall(r'(?s)<div class="mp-cta">(.*?)</div>\s*(?:<p|<h2|$)', html):
         if "mp-kit__card" not in cta and "<li" not in cta:
             issues.append(f"{where}: bloque de compra vacío")
-    for h in re.findall(r'href="(/[^/"#?][^"#?]*)', html):
-        if not h.startswith(("/cdn", "/checkout", "/account", "/services", "/apps", "/search", "/cart/", "/localization", "/policies/")):
+    hrefs = re.findall(r'href="(/[^/"#?][^"#?]*)', html)
+    hrefs += ["/" + x for x in re.findall(r'<a\b[^>]*href="https?://tienda\.mi-patin\.es/([^/"#?][^"#?]*)', html)]  # absolute links
+    for h in hrefs:
+        if not h.startswith(("/cdn", "/checkout", "/account", "/services", "/apps", "/search", "/cart/", "/localization", "/policies/", "/customer_authentication")):
             links.add(h)
     return txt
 
@@ -168,15 +173,39 @@ def main():
             issues.append(f"[país {cc}] dice «Aranceles e impuestos incluidos»")
     # links
     bad = []
-    for h in sorted(links)[:600]:
+    # every unique path once (same page in 20 languages = 1 check, Spanish URL preferred) + a sample per language
+    prefs = sorted((p for p in locs.values() if p), key=len, reverse=True)
+
+    def bare(h):
+        for p in prefs:
+            if h == p or h.startswith(p + "/"):
+                return h[len(p):] or "/"
+        return h
+    uniq = {}
+    for h in sorted(links):
+        b = bare(h)
+        if b not in uniq or h == b:
+            uniq[b] = h
+    todo = sorted(set(uniq.values()))
+    rnd = __import__("random").Random(int(os.environ.get("SEED") or time.time()))
+    for p in prefs:
+        mine = sorted(h for h in links if h.startswith(p + "/") and h not in todo)
+        todo += rnd.sample(mine, min(15, len(mine)))
+    MAXL = int(os.environ.get("MAXLINKS", "2500"))
+    if len(todo) > MAXL:
+        issues.append(f"enlaces: {len(todo)} enlaces únicos, solo se comprobaron {MAXL} (subir MAXLINKS): comprobación INCOMPLETA")
+    N_LINKS[0] = min(len(todo), MAXL)
+    for h in todo[:MAXL]:
         st, _, _ = get(o, h)
+        if st == 429:
+            time.sleep(20); st, _, _ = get(o, h)
         if st >= 400 or st == 0:
             bad.append(f"{h}: HTTP {st}")
     issues.extend(f"enlace roto {b}" for b in bad)
     issues.extend(_THEME_BAD)
     os.makedirs("livecheck-out", exist_ok=True)
     rep = [f"# Live check{' COPIA ' + PREVIEW if PREVIEW else ''} {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}",
-           f"Idiomas: {len(locs)} · páginas: {len(locs) * len(PAGES)} · países: {len(COUNTRIES)} · enlaces: {min(len(links), 600)}",
+           f"Idiomas: {len(locs)} · páginas: {len(locs) * len(PAGES)} · países: {len(COUNTRIES)} · enlaces: {N_LINKS[0]} comprobados de {len(links)} encontrados",
            f"## Errores ({len(issues)})"] + [f"- {i}" for i in issues] + [f"## Avisos ({len(warns)})"] + [f"- {w}" for w in warns]
     open("livecheck-out/report.md", "w").write("\n".join(rep) + "\n")
     json.dump({"issues": issues, "warnings": warns, "locales": locs}, open("livecheck-out/issues.json", "w"), ensure_ascii=False, indent=1)
