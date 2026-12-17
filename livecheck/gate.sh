@@ -19,7 +19,7 @@ W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/node_modules" "$W/livecheck-out"
 G=$(npm root -g)
 (cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 lighthouse@12 >/dev/null 2>&1)
 ln -sfn "$G/playwright" "$W/node_modules/playwright"   # after npm i (npm removes unknown links)
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/kit.mjs "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$W/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"; else RL=""; unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
 cd "$W"
@@ -31,7 +31,11 @@ echo "GATE copia $ID ($MODE) → $OUT"
   python3 seo.py "$OUT" > "$OUT/seo.txt" 2>&1; echo $? > "$OUT/seo.rc"
   python3 pais.py > "$OUT/pais.txt" 2>&1; echo $? > "$OUT/pais.rc"
   # R30: regresiones de auditorías en las páginas de la copia (teléfono, correo, 17:00, noindex…); pendientes conocidos = notas
-  python3 regress.py "$OUT" --scope tema $RL --baseline "$HERE/regress_baseline.json" > "$OUT/regress.txt" 2>&1; echo $? > "$OUT/regress.rc" ) &   # T17: country drives content, language only translates
+  python3 regress.py "$OUT" --scope tema $RL --baseline "$HERE/regress_baseline.json" > "$OUT/regress.txt" 2>&1; echo $? > "$OUT/regress.rc"
+  # GUARDIA SEO (17.12, Alex): la copia no puede perder ni cambiar nada de SEO respecto al vivo (cambios a propósito: seo_aprobado.json)
+  python3 -I seo_guard.py "$OUT/seo_guard" --aprobado "$HERE/seo_aprobado.json" > "$OUT/seo_guard.txt" 2>&1; echo $? > "$OUT/seo_guard.rc"
+  # estándar SEO (etalon-seo.md, A11): 0 errores E en 18 tipos de página
+  python3 -I "$TOOLS/seo_ref_audit.py" "$OUT/seo_ref" > "$OUT/seo_ref.txt" 2>&1; echo $? > "$OUT/seo_ref.rc" ) &   # T17: country drives content, language only translates
 ( while [ ! -f livecheck-out/issues.json ]; do sleep 10; done   # layout.mjs needs the locale list from check.py
   ALIGN_LANGS=$VL node align.mjs > "$OUT/align.txt" 2>&1; echo $? > "$OUT/align.rc"
   node "$TOOLS/monitor/layout_qa.js" "$OUT/layout_qa" "$QL" > "$OUT/layout_qa.txt" 2>&1; echo $? > "$OUT/layout_qa.rc"
@@ -73,6 +77,11 @@ notes += [f"seo: {x}" for x in section("seo.txt", "### Avisos")]
 notes += [f"textos: {x}" for x in section("seo.txt", "### Nombres")]
 probs += [f"país: {x}" for x in section("pais.txt")]
 probs += [f"regresión: {x}" for x in section("regress.txt", "## Regresiones")]
+probs += [f"guardia SEO: {x}" for x in section("seo_guard.txt", "## Guardia SEO")]
+notes += [f"guardia SEO (aprobado): {x}" for x in section("seo_guard.txt", "### Cambios aprobados")]
+notes += [f"guardia SEO (mejora): {x}" for x in section("seo_guard.txt", "### Mejoras")]
+_ref = os.path.join(out, "seo_ref", "seo-ref.md")
+probs += [f"estándar SEO: {l.strip()}" for l in (open(_ref, errors="replace") if os.path.exists(_ref) else []) if l.startswith("| E |")]
 notes += [f"regresión: {x}" for x in section("regress.txt", "### Pendientes")]
 probs += [f"kit: {x}" for x in section("kitreg.txt", "## Regresiones")]
 notes += [f"kit: {x}" for x in section("kitreg.txt", "### Pendientes")]
@@ -101,13 +110,13 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 else:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "kit", "kitreg"):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "kit", "kitreg"):
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "kitreg": "kit"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
     end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done "}.get(f)
