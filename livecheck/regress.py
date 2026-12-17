@@ -1079,12 +1079,12 @@ PAGES_LANG = ["/", "/pages/aviso-legal", "/pages/condiciones-de-venta", "/pages/
               "/policies/shipping-policy", "/policies/privacy-policy", "/policies/legal-notice",
               "/policies/contact-information", "/collections/cargadores", "/collections/frenos"]
 PAGES_ES = ["/apps/withdrawal", "/pages/politica-de-cookies", "/collections/all", "/collections/cascos-chalecos",
-            "/collections/xiaomi-m365", "/products/cargador-xiaomi-m365-42v-1-5a",
+            "/collections/xiaomi-m365", "/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi",
             "/blogs/blog/como-elegir-bateria-recambio-patinete-electrico", "/cart", "/collections/frenos?page=2", "/collections/patinetes-electricos", "/collections/baterias-bms",
             "/collections/ruedas", "/blogs/blog", "/search?q=cargador", "/collections"]
 OPTIONAL = ("/policies/legal-notice", "/policies/contact-information", "/collections/baterias-bms", "/collections/ruedas",
             "/pages/politica-de-cookies", "/collections/cascos-chalecos", "/collections/xiaomi-m365", "/apps/withdrawal",
-            "/products/cargador-xiaomi-m365-42v-1-5a", "/blogs/blog/como-elegir-bateria-recambio-patinete-electrico")
+            "/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi", "/blogs/blog/como-elegir-bateria-recambio-patinete-electrico")
 
 
 def run_tema(langs, found):

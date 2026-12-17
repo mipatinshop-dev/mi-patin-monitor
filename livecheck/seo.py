@@ -15,7 +15,7 @@ BASE = os.environ.get("STORE", "https://tienda.mi-patin.es")
 PV = os.environ.get("PREVIEW_THEME_ID", "").strip()
 OUT = sys.argv[1] if len(sys.argv) > 1 else "livecheck-out"
 PAGES = {"home": "/", "coleccion": "/collections/cargadores", "hub": "/collections/frenos", "modelo": "/collections/xiaomi-m365",
-         "modelo_tipo": "/collections/xiaomi-m365/tipo-ruedas", "producto": "/products/cargador-xiaomi-m365-42v-1-5a",
+         "modelo_tipo": "/collections/xiaomi-m365/tipo-ruedas", "producto": "/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi",
          "articulo": "/blogs/blog/casco-luces-chaleco-patinete-electrico", "pagina": "/pages/envios"}
 NEED_DESC = {"home", "coleccion", "hub", "producto", "articulo"}
 # Spanish words that do not exist in the other languages (pt shares «para», «de», so pt uses its own short list)
