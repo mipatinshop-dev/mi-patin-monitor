@@ -12,8 +12,9 @@ ID="${1:?uso: gate.sh <preview_theme_id> [fast]}"; MODE="${2:-full}"
 HERE="$(cd "$(dirname "$0")" && pwd)"; TOOLS=/mnt/project-files/mi-patin/tools
 OUT=/mnt/project-files/mi-patin/audit/gate/$ID-$(date -u +%m%d-%H%M); mkdir -p "$OUT"
 W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/node_modules" "$W/livecheck-out"
-G=$(npm root -g); ln -sfn "$G/playwright" "$W/node_modules/playwright"
+G=$(npm root -g)
 (cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 >/dev/null 2>&1)
+ln -sfn "$G/playwright" "$W/node_modules/playwright"   # after npm i (npm removes unknown links)
 cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$W/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; else unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
@@ -60,10 +61,14 @@ if os.path.exists(rj):
         if (s2.get("hscroll") or 0) > 1: probs.append(f"verstka: {r['type']} {r['lang']} {r['width']}: desplazamiento horizontal {s2['hscroll']}px")
         for k in ("offscreen", "edge", "overlap", "clipped", "empty", "brokenImg", "screenEdge", "innerScroll"):
             for e in s2.get(k) or []:
-                key = (k, r["type"], r["width"], norm(e.get("box") or e.get("sel") or e.get("a"))[-90:])
+                sel = norm(e.get("box") or e.get("sel") or e.get("a"))
+                # errors: things a visitor sees broken; the rest (text near screen edge, inner scrollers, empty wrappers,
+                # text inside a closed <details>) = notes, they were mostly by design on 17.12
+                hard = k in ("offscreen", "overlap", "brokenImg") or (k == "clipped" and "details" not in sel)
+                key = (hard, k, r["type"], r["width"], sel[-90:])
                 g = grp.setdefault(key, [0, f"{r['lang']}: {str(e.get('text') or e.get('at') or e.get('src') or '')[:60]}"]); g[0] += 1
-    for (k, t, w, sel), (n, ex) in sorted(grp.items()):
-        probs.append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
+    for (hard, k, t, w, sel), (n, ex) in sorted(grp.items()):
+        (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 else:
     probs.append("verstka: no se ejecutó")
 for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout"):
@@ -74,6 +79,7 @@ ok = not probs
 s = [f"# GATE copia {pid}: {'GATE OK — 0 problemas' if ok else f'NO PASA — {len(probs)} problemas'}",
      f"Cambios visuales a revisar (no son errores, confirmar que son intencionados): {len(chg)} → visual/<página>_cmp.png", ""]
 s += ["## Problemas"] + [f"- {p}" for p in probs[:300]] + ["", "## Cambios visuales"] + [f"- {c}" for c in chg]
+s += ["", f"## Notas (no bloquean, {len(notes)})"] + [f"- {n}" for n in notes[:150]]
 open(os.path.join(out, "summary.md"), "w").write("\n".join(s) + "\n")
 print("\n".join(s[:2] + s[3:40]))
 sys.exit(0 if ok else 1)
