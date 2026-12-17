@@ -1,0 +1,1 @@
+Mi Patín Tienda is open since 16.12.2026: check.mjs requires a link to the shop on every page.
