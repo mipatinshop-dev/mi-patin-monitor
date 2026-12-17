@@ -19,9 +19,9 @@ W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/node_modules" "$W/livecheck-out"
 G=$(npm root -g)
 (cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 lighthouse@12 >/dev/null 2>&1)
 ln -sfn "$G/playwright" "$W/node_modules/playwright"   # after npm i (npm removes unknown links)
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$W/node_modules:$G"
-if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; else unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
+if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"; else RL=""; unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
 cd "$W"
 echo "GATE copia $ID ($MODE) → $OUT"
 # lane 1: HTTP checks (python)  |  lane 2: browser checks (one browser at a time: Shopify answers 429 to parallel loads)
@@ -29,7 +29,9 @@ echo "GATE copia $ID ($MODE) → $OUT"
   python3 structure.py > "$OUT/structure.txt" 2>&1; echo $? > "$OUT/structure.rc"
   cp livecheck-out/structure.md "$OUT/" 2>/dev/null
   python3 seo.py "$OUT" > "$OUT/seo.txt" 2>&1; echo $? > "$OUT/seo.rc"
-  python3 pais.py > "$OUT/pais.txt" 2>&1; echo $? > "$OUT/pais.rc" ) &   # T17: country drives content, language only translates
+  python3 pais.py > "$OUT/pais.txt" 2>&1; echo $? > "$OUT/pais.rc"
+  # R30: regresiones de auditorías en las páginas de la copia (teléfono, correo, 17:00, noindex…); pendientes conocidos = notas
+  python3 regress.py "$OUT" --scope tema $RL --baseline "$HERE/regress_baseline.json" > "$OUT/regress.txt" 2>&1; echo $? > "$OUT/regress.rc" ) &   # T17: country drives content, language only translates
 ( while [ ! -f livecheck-out/issues.json ]; do sleep 10; done   # layout.mjs needs the locale list from check.py
   ALIGN_LANGS=$VL node align.mjs > "$OUT/align.txt" 2>&1; echo $? > "$OUT/align.rc"
   node "$TOOLS/monitor/layout_qa.js" "$OUT/layout_qa" "$QL" > "$OUT/layout_qa.txt" 2>&1; echo $? > "$OUT/layout_qa.rc"
@@ -67,6 +69,8 @@ probs += [f"seo: {x}" for x in section("seo.txt", "## SEO")]
 notes += [f"seo: {x}" for x in section("seo.txt", "### Avisos")]
 notes += [f"textos: {x}" for x in section("seo.txt", "### Nombres")]
 probs += [f"país: {x}" for x in section("pais.txt")]
+probs += [f"regresión: {x}" for x in section("regress.txt", "## Regresiones")]
+notes += [f"regresión: {x}" for x in section("regress.txt", "### Pendientes")]
 notes += [f"país: {x}" for x in section("pais.txt", "## Avisos")]
 probs += [f"compra: {x}" for x in section("journey.txt", "## Compra")]
 notes += [f"compra: {x}" for x in section("journey.txt", "## Notas")]
@@ -92,13 +96,13 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 else:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais"):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress"):
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
     end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done "}.get(f)
