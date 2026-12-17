@@ -41,6 +41,25 @@ COUNTRIES = {"ES": "100 €", "PT": "1–2", "FR": "2–3", "DE": "2–3", "CH":
 
 issues, warns = [], []
 
+PREVIEW = os.environ.get("PREVIEW_THEME_ID", "").strip()
+_THEME_BAD = []
+
+
+def with_preview(url):
+    """Open the unpublished theme copy: ?preview_theme_id=<id> on every HTML page (not .json / POST)."""
+    if not PREVIEW or ".json" in url.split("?")[0]:
+        return url
+    return url + ("&" if "?" in url else "?") + "preview_theme_id=" + PREVIEW
+
+
+def theme_ok(html, where):
+    """Error if the page was rendered by another theme than PREVIEW_THEME_ID (script would check the wrong theme)."""
+    if not PREVIEW or "Shopify.theme" not in html:
+        return
+    m = re.search(r'Shopify\.theme = \{[^}]*"id":(\d+)', html)
+    if m and m.group(1) != PREVIEW and len(_THEME_BAD) < 3:
+        _THEME_BAD.append(f"{where}: tema {m.group(1)} en vez de la copia {PREVIEW}")
+
 
 def opener():
     cj = http.cookiejar.CookieJar()
@@ -51,6 +70,8 @@ def opener():
 
 def get(o, path, data=None, tries=3):
     url = path if path.startswith("http") else BASE + path
+    if data is None:
+        url = with_preview(url)
     for i in range(tries):
         try:
             r = o.open(url, data=data, timeout=40)
@@ -79,7 +100,16 @@ def check_page(o, loc, prefix, path, links):
     where = f"[{loc}] {prefix + path}"
     if st != 200:
         issues.append(f"{where}: HTTP {st}"); return None
+    theme_ok(html, where)
+    # control minimums: if the theme changes its markup the script must say it is blind, not «0 problems»
+    if path == "/collections/cargadores" and len(re.findall(r"<product-card\b", html)) < 8:
+        issues.append(f"{where}: SCRIPT CIEGO: menos de 8 <product-card> en la colección")
+    if path == "/" and len(re.findall(r'href="/', html)) < 30:
+        issues.append(f"{where}: SCRIPT CIEGO: menos de 30 enlaces internos en la portada")
     txt = visible(html)
+    t = re.search(r"(?s)<title>(.*?)</title>", html)
+    if t and re.search(r"(?i)\btagged\b", t.group(1)):
+        issues.append(f"{where}: <title> con «tagged»")
     for bad in ("Liquid error", "translation missing", "Translation missing"):
         if bad in html:
             issues.append(f"{where}: «{bad}»")
@@ -116,6 +146,9 @@ def main():
         locs[l] = p
     if "es" not in locs:
         locs["es"] = ""
+    if os.environ.get("LANGS"):  # gate FAST mode: only some languages
+        keep = set(os.environ["LANGS"].split(","))
+        locs = {k: v for k, v in locs.items() if k in keep}
     links = set()
     for loc, prefix in sorted(locs.items()):
         lo = opener()
@@ -140,8 +173,9 @@ def main():
         if st >= 400 or st == 0:
             bad.append(f"{h}: HTTP {st}")
     issues.extend(f"enlace roto {b}" for b in bad)
+    issues.extend(_THEME_BAD)
     os.makedirs("livecheck-out", exist_ok=True)
-    rep = [f"# Live check {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}",
+    rep = [f"# Live check{' COPIA ' + PREVIEW if PREVIEW else ''} {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}",
            f"Idiomas: {len(locs)} · páginas: {len(locs) * len(PAGES)} · países: {len(COUNTRIES)} · enlaces: {min(len(links), 600)}",
            f"## Errores ({len(issues)})"] + [f"- {i}" for i in issues] + [f"## Avisos ({len(warns)})"] + [f"- {w}" for w in warns]
     open("livecheck-out/report.md", "w").write("\n".join(rep) + "\n")

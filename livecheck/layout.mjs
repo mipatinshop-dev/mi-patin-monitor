@@ -3,6 +3,17 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 const BASE = process.env.STORE || 'https://tienda.mi-patin.es';
+const PREVIEW = (process.env.PREVIEW_THEME_ID || '').trim();
+const U = p => BASE + p + (PREVIEW ? (p.includes('?') ? '&' : '?') + 'preview_theme_id=' + PREVIEW : '');
+// after each page: right theme? enough cards/controls? (otherwise the script is blind and would say «0 problems»)
+async function guard(page, label, path, push) {
+  const g = await page.evaluate(() => ({ id: String((window.Shopify && Shopify.theme && Shopify.theme.id) || ''),
+    cards: document.querySelectorAll('product-card, .product-card').length,
+    ctrls: document.querySelectorAll('main button, main input:not([type=hidden])').length }));
+  if (PREVIEW && g.id && g.id !== PREVIEW) push(`${label}: tema ${g.id} en vez de la copia ${PREVIEW}`);
+  if (/^\/(collections\/[a-z-]+|search\?)/.test(path) && !/blogs/.test(path) && g.cards < 8) push(`${label}: SCRIPT CIEGO: ${g.cards} tarjetas de producto (<8)`);
+  if (/^\/products\//.test(path) && g.ctrls < 2) push(`${label}: SCRIPT CIEGO: ${g.ctrls} botones/campos en la ficha (<2)`);
+}
 const locs = JSON.parse(fs.readFileSync('livecheck-out/issues.json', 'utf8')).locales;
 const PAGES = ['/', '/collections/cargadores', '/products/cargador-xiaomi-m365-42v-1-5a',
   '/blogs/blog/casco-luces-chaleco-patinete-electrico', '/blogs/blog/como-cambiar-camara-rueda-patinete-electrico'];
@@ -16,7 +27,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     for (const p of PAGES) {
       const url = BASE + prefix + p;
       try {
-        await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+        await page.goto(U(prefix + p), { waitUntil: 'load', timeout: 45000 });
         await page.waitForTimeout(800);
         const found = await page.evaluate((sel) => {
           const out = [];
@@ -46,13 +57,14 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
           return [...new Set(out)].slice(0, 5);
         }, CARDS);
         for (const f of found) issues.push(`[${loc} ${w}px] ${prefix + p}: ${f}`);
+        await guard(page, `[${loc} ${w}px] ${prefix + p}`, p, m => issues.push(m));
       } catch (e) { issues.push(`[${loc} ${w}px] ${prefix + p}: ${String(e).slice(0, 80)}`); }
     }
   }
   await ctx.close();
 }
 await browser.close();
-const rep = `## Maquetación (${issues.length})\n` + issues.map(i => `- ${i}`).join('\n') + '\n';
+const rep = `## Maquetación${PREVIEW ? ' COPIA ' + PREVIEW : ''} (${issues.length})\n` + issues.map(i => `- ${i}`).join('\n') + '\n';
 fs.appendFileSync('livecheck-out/report.md', rep);
 console.log(rep);
 process.exit(issues.length ? 1 : 0);
