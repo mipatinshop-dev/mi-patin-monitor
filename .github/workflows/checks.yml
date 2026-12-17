@@ -46,7 +46,7 @@ jobs:
         run: |
           P=$(grep -o 'preview=[0-9]*' livecheck/run.txt | head -1 | cut -d= -f2); [ -n "$P" ] && export PREVIEW_THEME_ID=$P
           grep -qx fast livecheck/run.txt && export LANGS=es,en,ru,ar SAMPLE=10
-          a=0; s=0; b=0; c=0; v=0; p=0; q=0; r=0
+          a=0; s=0; b=0; c=0; v=0; p=0; q=0; r=0; g=0
           python3 livecheck/check.py || a=$?
           python3 livecheck/structure.py || s=$?
           python3 livecheck/seo.py livecheck-out > livecheck-out/seo.txt || q=$?   # SEO tags (20 hreflang, canonical, noindex, JSON-LD)
@@ -55,6 +55,10 @@ jobs:
           python3 livecheck/regress.py --selftest || r=$?
           if [ -n "$P" ]; then PREVIEW=$P python3 livecheck/regress.py livecheck-out --scope tema ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt || r=$?
           else python3 livecheck/regress.py livecheck-out --scope all ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt || r=$?; fi
+          # GUARDIA SEO (17.12): en vivo = invariantes (verificación Google/Bing, canonical, hreflang, noindex, JSON-LD, robots.txt, sitemap);
+          # con preview = la copia no pierde ni cambia nada de SEO respecto al vivo (cambios a propósito: livecheck/seo_aprobado.json)
+          python3 -I livecheck/seo_guard.py --selftest || g=$?
+          python3 -I livecheck/seo_guard.py livecheck-out/seo_guard > livecheck-out/seo_guard.txt || g=$?
           npm i --no-save playwright@1 pixelmatch@6 pngjs@7 && npx playwright install --with-deps chromium
           node livecheck/layout.mjs || b=$?
           node livecheck/align.mjs || c=$?
@@ -63,8 +67,8 @@ jobs:
           PREVIEW=$P python3 livecheck/regress.py livecheck-out/kit-regress --scope kit --kit livecheck-out/kit.json > livecheck-out/kitreg.txt || r=$?
           mkdir -p out && cp -r livecheck-out/* out/
           if [ -n "$P" ]; then node livecheck/visual.mjs out/visual 390,1280 es || v=$?; rm -f out/visual/*_live.png out/visual/*_copy.png; fi
-          echo "check=$a structure=$s seo=$q pais=$p regress=$r layout=$b align=$c visual=$v preview=${P:-live}" | tee out/RESULT.txt
-          test $a = 0 && test $s = 0 && test $q = 0 && test $p = 0 && test $r = 0 && test $b = 0 && test $c = 0 && test $v = 0
+          echo "check=$a structure=$s seo=$q pais=$p regress=$r seo_guard=$g layout=$b align=$c visual=$v preview=${P:-live}" | tee out/RESULT.txt
+          test $a = 0 && test $s = 0 && test $q = 0 && test $p = 0 && test $r = 0 && test $g = 0 && test $b = 0 && test $c = 0 && test $v = 0
       - name: site-check
         if: matrix.tool == 'site-check'
         working-directory: site-check

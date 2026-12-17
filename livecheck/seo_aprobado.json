@@ -1,0 +1,29 @@
+{
+ "_": "Cambios de textos SEO hechos A PROPÓSITO en una copia del tema. seo_guard.py bloquea cualquier cambio de title / description / H1 / og / migas / canonical que no esté aquí. Añade una entrada ANTES de pasar el gate: tipo (clave de PAGES o *), campo (title, description, h1, og:title, og:description, migas, migas_url, canonical, links_tipo… o *), idiomas (* o es,en), contiene (texto que debe llevar el valor nuevo; opcional pero recomendado), motivo (punto de acciones.md / decisión de Alex), hilo, fecha. Las entradas viejas no molestan: cuando la copia se publica, vivo = copia. No borrar entradas de otros hilos.",
+ "cambios": [
+  {
+   "tipo": "home",
+   "campo": "h1",
+   "idiomas": "*",
+   "motivo": "Nueva portada v3 «tienda completa»: H1 «Recambios para patinete eléctrico · Todo para tu patinete y tu bicicleta eléctrica» (Alex 17.12 18:10 Madrid)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "home",
+   "campo": "links_prod",
+   "idiomas": "*",
+   "motivo": "Nueva portada v3: bloque Novedades fuera (Alex), productos de la portada cambian",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "home",
+   "campo": "links_col",
+   "idiomas": "*",
+   "motivo": "Nueva portada v3: enlaces a patinetes, bicicletas, accesorios y recambios en lugar del selector de modelo como bloque principal",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
+   "fecha": "2026-12-17"
+  }
+ ]
+}
