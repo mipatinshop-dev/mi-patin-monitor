@@ -1,0 +1,373 @@
+{
+ "_": "Fuente única de las normas por país de envío (T17). Generado de normativa-equipamiento.csv 17.12.2026; IE verificado en rsa.ie 17.12.2026. fiabilidad baja / sin_dato = NO afirmar obligatoriedad. Países sin fila fiable: no mostrar bloque de normas.",
+ "paises": {
+  "ES": {
+   "pais": "España",
+   "casco": "todos",
+   "reflectante": "noche",
+   "luces": "luces_del_tras",
+   "otros": "Edad mínima 15; seguro RC y registro DGT",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "alta",
+   "fuente": "https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-patinete/",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio siempre, homologado o certificado, abrochado (desde 1-10-2026)",
+    "reflectante": "Obligatoria de noche y con poca visibilidad (elemento luminoso o reflectante visible a 150 m); chaleco de alta visibilidad siempre para uso profesional",
+    "luces": "Luz delantera y trasera; encendidas siempre obligatorio desde 1-10-2027"
+   }
+  },
+  "PT": {
+   "pais": "Portugal",
+   "casco": "no",
+   "reflectante": "no",
+   "luces": "luces_reflectores",
+   "otros": "Sin seguro obligatorio",
+   "pack": "pack-reflectantes-luces",
+   "fiabilidad": "media",
+   "fuente": "https://www.evz.de/en/travelling-motor-vehicles/e-mobility/two-wheelers/e-scooter-regulations.html",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "No obligatorio, recomendado",
+    "reflectante": "No exigida",
+    "luces": "Luces y reflectores de noche"
+   }
+  },
+  "FR": {
+   "pais": "Francia",
+   "casco": "fuera_poblado",
+   "reflectante": "noche",
+   "luces": "luces_del_tras",
+   "otros": "Edad mínima 14; seguro RC obligatorio",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "alta",
+   "fuente": "https://www.service-public.gouv.fr/particuliers/actualites/A15451",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio fuera de poblado (vías a 80 km/h) y donde lo imponga una norma local; recomendado en el resto",
+    "reflectante": "Obligatoria de noche",
+    "luces": "Luces delantera y trasera, reflectores"
+   }
+  },
+  "BE": {
+   "pais": "Bélgica",
+   "casco": "mas_20kmh",
+   "reflectante": "no",
+   "luces": "luces_reflectores",
+   "otros": "Edad mínima 16",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "media",
+   "fuente": "https://road-safety-charter.ec.europa.eu/content/stricter-rules-safer-streets-europes-latest-e-scooter-reforms",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio desde 09-2026 para patinetes que superan 20 km/h (no compartidos)",
+    "reflectante": "No exigida",
+    "luces": "Luz blanca delantera y reflector rojo"
+   }
+  },
+  "DE": {
+   "pais": "Alemania",
+   "casco": "no",
+   "reflectante": "no",
+   "luces": "luces_del_tras",
+   "otros": "Edad mínima 14; seguro obligatorio con pegatina",
+   "pack": "pack-reflectantes-luces",
+   "fiabilidad": "media",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "No obligatorio",
+    "reflectante": "No exigida",
+    "luces": "Luz blanca delantera, roja trasera"
+   }
+  },
+  "LU": {
+   "pais": "Luxemburgo",
+   "casco": "no",
+   "reflectante": "no",
+   "luces": "luces_del_tras",
+   "otros": "",
+   "pack": "pack-reflectantes-luces",
+   "fiabilidad": "media",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "No obligatorio, muy recomendado",
+    "reflectante": "No exigida",
+    "luces": "Luz delantera y trasera día y noche"
+   }
+  },
+  "AT": {
+   "pais": "Austria",
+   "casco": "menores_16",
+   "reflectante": "no",
+   "luces": "luces_reflectores_intermitentes_timbre",
+   "otros": "Alcohol 0,5",
+   "pack": "pack-junior",
+   "fiabilidad": "alta",
+   "fuente": "https://www.oeamtc.at/thema/vorschriften-strafen/36-stvo-novelle-welche-neuerungen-gelten-ab-1-mai-2026-86402451",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio hasta 16 años (desde 05-2026)",
+    "reflectante": "No exigida",
+    "luces": "Luces delantera y trasera, reflectores, intermitentes y timbre (desde 1-5-2026)"
+   }
+  },
+  "IT": {
+   "pais": "Italia",
+   "casco": "todos",
+   "reflectante": "noche",
+   "luces": "luces_del_tras",
+   "otros": "Edad mínima 14; contrassegno (16-5-2026) y seguro RC (16-7-2026) obligatorios",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "alta",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio para todos",
+    "reflectante": "Obligatoria desde media hora después del atardecer",
+    "luces": "Luces delantera y trasera"
+   }
+  },
+  "NL": {
+   "pais": "Países Bajos",
+   "casco": "no",
+   "reflectante": "no",
+   "luces": "luces_reflectores",
+   "otros": "Edad mínima 16; seguro obligatorio",
+   "pack": "pack-reflectantes-luces",
+   "fiabilidad": "media",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "No obligatorio",
+    "reflectante": "No exigida",
+    "luces": "Luces y reflectores rojos y blancos/amarillos"
+   }
+  },
+  "IE": {
+   "pais": "Irlanda",
+   "casco": "todos",
+   "reflectante": "siempre",
+   "luces": "luces_reflectores",
+   "otros": "Edad mínima 18 (desde 2-10-2026); luces, reflectores y timbre",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "alta",
+   "fuente": "https://www.rsa.ie/road-safety/road-users/special-purpose-vehicles/e-scooters",
+   "verificado": "2026-12-17",
+   "texto": {
+    "casco": "Obligatorio desde 4-9-2026",
+    "reflectante": "Ropa de alta visibilidad obligatoria desde 4-9-2026",
+    "luces": "Luces y reflectores"
+   }
+  },
+  "MT": {
+   "pais": "Malta",
+   "casco": "sin_dato",
+   "reflectante": "sin_dato",
+   "luces": "sin_dato",
+   "otros": "Edad 16 y examen teórico o carnet AM",
+   "pack": "ninguno hasta verificar",
+   "fiabilidad": "baja",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Sin dato fiable",
+    "reflectante": "Sin dato fiable",
+    "luces": "Sin dato fiable"
+   }
+  },
+  "CY": {
+   "pais": "Chipre",
+   "casco": "todos",
+   "reflectante": "noche",
+   "luces": "luces_del_tras",
+   "otros": "Edad mínima 17 (desde 19-5-2026)",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "media",
+   "fuente": "cyprus-mail.com 19-5-2026",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio para todos",
+    "reflectante": "Obligatoria en la oscuridad",
+    "luces": "Luces delantera y trasera"
+   }
+  },
+  "GR": {
+   "pais": "Grecia",
+   "casco": "todos",
+   "reflectante": "no",
+   "luces": "luces_reflectores",
+   "otros": "Edad mínima 17 (ley 07-2026); seguro RC obligatorio",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "media",
+   "fuente": "gocar.gr 22-7-2026",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio",
+    "reflectante": "No exigida",
+    "luces": "Reflectores laterales y luces en la oscuridad"
+   }
+  },
+  "HR": {
+   "pais": "Croacia",
+   "casco": "todos",
+   "reflectante": "poca_visibilidad",
+   "luces": "",
+   "otros": "Edad mínima 14",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "media",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio para todos",
+    "reflectante": "Obligatoria con poca visibilidad",
+    "luces": ""
+   }
+  },
+  "BG": {
+   "pais": "Bulgaria",
+   "casco": "todos",
+   "reflectante": "no_aplica",
+   "luces": "luces_del_tras",
+   "otros": "Edad mínima 16; prohibido circular en horas de oscuridad; seguro RC obligatorio (registro aplazado a 2027)",
+   "pack": "pack-casco-chaleco",
+   "fiabilidad": "alta",
+   "fuente": "https://www.bta.bg/en/news/bulgaria/962274-new-traffic-rules-come-into-force-on-september-7",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio para todos, sin importar la edad (desde 7-9-2025)",
+    "reflectante": "No aplica: circular de noche está prohibido",
+    "luces": "Luces"
+   }
+  },
+  "PL": {
+   "pais": "Polonia",
+   "casco": "menores_16",
+   "reflectante": "no",
+   "luces": "luces_reflectores",
+   "otros": "Edad 10–18 con carnet de bici",
+   "pack": "pack-junior + pack-reflectantes-luces",
+   "fiabilidad": "alta",
+   "fuente": "https://www.gov.pl/web/infrastruktura/obowiazkowe-kaski-ochronne-dla-dzieci-do-16-roku-zycia",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio menores de 16 (desde 3-6-2026); recomendado para mayores",
+    "reflectante": "No exigida",
+    "luces": "Luces y al menos 2 reflectores"
+   }
+  },
+  "CZ": {
+   "pais": "Chequia",
+   "casco": "menores_18",
+   "reflectante": "no",
+   "luces": "luces_reflectores",
+   "otros": "Sin edad mínima general para patinetes ≤25 km/h (tratados como bicicleta)",
+   "pack": "pack-junior",
+   "fiabilidad": "media",
+   "fuente": "https://energozrouti.cz/clanek/kolobezky-prilba-bezpecnost-povinnost",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio menores de 18",
+    "reflectante": "No exigida",
+    "luces": "Luces y reflectores"
+   }
+  },
+  "HU": {
+   "pais": "Hungría",
+   "casco": "sin_dato",
+   "reflectante": "sin_dato",
+   "luces": "sin_dato",
+   "otros": "",
+   "pack": "ninguno hasta verificar",
+   "fiabilidad": "baja",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Sin dato fiable (nueva ley en preparación)",
+    "reflectante": "Sin dato fiable",
+    "luces": "Sin dato fiable"
+   }
+  },
+  "RO": {
+   "pais": "Rumanía",
+   "casco": "menores_16",
+   "reflectante": "no",
+   "luces": "luces_reflectores",
+   "otros": "Edad mínima 14",
+   "pack": "pack-junior",
+   "fiabilidad": "media",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio menores de 16",
+    "reflectante": "No exigida",
+    "luces": "Luces y reflectores de noche"
+   }
+  },
+  "SE": {
+   "pais": "Suecia",
+   "casco": "menores_15",
+   "reflectante": "no",
+   "luces": "luces_reflectores",
+   "otros": "",
+   "pack": "pack-junior",
+   "fiabilidad": "media",
+   "fuente": "evz.de",
+   "verificado": "2026-12-15",
+   "texto": {
+    "casco": "Obligatorio menores de 15",
+    "reflectante": "No exigida",
+    "luces": "Luces y reflectores en la oscuridad"
+   }
+  },
+  "CH": {
+   "pais": "Suiza",
+   "casco": "sin_dato",
+   "reflectante": "sin_dato",
+   "luces": "sin_dato",
+   "otros": "",
+   "pack": "",
+   "fiabilidad": "baja",
+   "fuente": "",
+   "verificado": "",
+   "texto": {}
+  },
+  "FI": {
+   "pais": "Finlandia",
+   "casco": "sin_dato",
+   "reflectante": "sin_dato",
+   "luces": "sin_dato",
+   "otros": "",
+   "pack": "",
+   "fiabilidad": "baja",
+   "fuente": "",
+   "verificado": "",
+   "texto": {}
+  },
+  "TR": {
+   "pais": "Turquía",
+   "casco": "sin_dato",
+   "reflectante": "sin_dato",
+   "luces": "sin_dato",
+   "otros": "",
+   "pack": "",
+   "fiabilidad": "baja",
+   "fuente": "",
+   "verificado": "",
+   "texto": {}
+  },
+  "MA": {
+   "pais": "Marruecos",
+   "casco": "sin_dato",
+   "reflectante": "sin_dato",
+   "luces": "sin_dato",
+   "otros": "",
+   "pack": "",
+   "fiabilidad": "baja",
+   "fuente": "",
+   "verificado": "",
+   "texto": {}
+  }
+ }
+}

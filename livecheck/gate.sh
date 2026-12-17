@@ -8,6 +8,7 @@
 #   visual.mjs (load errors, «SCRIPT CIEGO», height jumps), console.mjs (JS errors, all page types), i18n.mjs (20 languages
 #   390 px: raw keys, Spanish UI, overflow; screenshots i18n/*.jpg), speed.mjs (Lighthouse mobile copy vs live, −10 pts = stop),
 #   seo.py (title, description, canonical, hreflang, JSON-LD Product/Offer, H1; Spanish product names = notes),
+#   pais.py (T17: home law block of every shipping country = normativa.json, no Spain-bound words outside Spain, Spain keeps DGT in other languages, product/collection data),
 #   journey.mjs (add to cart in 6 languages, 4 checkouts: countries + shipping price, EU scooter in Spain, minimum order, forms unsent). Visual differences are NOT errors: list «Cambios a revisar»,
 #   the publishing thread looks at those *_cmp.png and confirms every change is intended.
 set -u
@@ -18,7 +19,7 @@ W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/node_modules" "$W/livecheck-out"
 G=$(npm root -g)
 (cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 lighthouse@12 >/dev/null 2>&1)
 ln -sfn "$G/playwright" "$W/node_modules/playwright"   # after npm i (npm removes unknown links)
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$W/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; else unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
 cd "$W"
@@ -27,7 +28,8 @@ echo "GATE copia $ID ($MODE) → $OUT"
 ( python3 check.py > "$OUT/check.txt" 2>&1; echo $? > "$OUT/check.rc"
   python3 structure.py > "$OUT/structure.txt" 2>&1; echo $? > "$OUT/structure.rc"
   cp livecheck-out/structure.md "$OUT/" 2>/dev/null
-  python3 seo.py "$OUT" > "$OUT/seo.txt" 2>&1; echo $? > "$OUT/seo.rc" ) &
+  python3 seo.py "$OUT" > "$OUT/seo.txt" 2>&1; echo $? > "$OUT/seo.rc"
+  python3 pais.py > "$OUT/pais.txt" 2>&1; echo $? > "$OUT/pais.rc" ) &   # T17: country drives content, language only translates
 ( while [ ! -f livecheck-out/issues.json ]; do sleep 10; done   # layout.mjs needs the locale list from check.py
   ALIGN_LANGS=$VL node align.mjs > "$OUT/align.txt" 2>&1; echo $? > "$OUT/align.rc"
   node "$TOOLS/monitor/layout_qa.js" "$OUT/layout_qa" "$QL" > "$OUT/layout_qa.txt" 2>&1; echo $? > "$OUT/layout_qa.rc"
@@ -64,6 +66,8 @@ probs += [f"velocidad: {x}" for x in section("speed.txt", "### Errores")]
 probs += [f"seo: {x}" for x in section("seo.txt", "## SEO")]
 notes += [f"seo: {x}" for x in section("seo.txt", "### Avisos")]
 notes += [f"textos: {x}" for x in section("seo.txt", "### Nombres")]
+probs += [f"país: {x}" for x in section("pais.txt")]
+notes += [f"país: {x}" for x in section("pais.txt", "## Avisos")]
 probs += [f"compra: {x}" for x in section("journey.txt", "## Compra")]
 notes += [f"compra: {x}" for x in section("journey.txt", "## Notas")]
 notes += [f"velocidad: {x}" for x in section("speed.txt", "### Medidas")]
@@ -88,7 +92,7 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 else:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey"):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais"):
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó")
 chg = section("visual.txt", "## Cambios")
