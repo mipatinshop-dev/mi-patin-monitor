@@ -1,0 +1,120 @@
+[
+ {
+  "page": "/",
+  "perf": 88,
+  "a11y": 95,
+  "bp": 100,
+  "seo": 92,
+  "LCP": "3.7 s",
+  "CLS": "0.018",
+  "TBT": "0 ms",
+  "FCP": "2.0 s",
+  "weight": "Total size was 599 KiB",
+  "lcpEl": "",
+  "opp": [],
+  "fails": [
+   "aria-prohibited-attr",
+   "landmark-one-main",
+   "link-text"
+  ],
+  "detail": [
+   "aria-prohibited-attr (): div#mph > header.bar > div.in > label.burger",
+   "landmark-one-main (): html",
+   "link-text (1 link found): {\"href\":\"https://mi-patin.es/oferta-publica#cookies\",\"text\":\"Más información\",\"textLang\":\"es\"}",
+   "cache-insight (Est savings of 457 KiB): https://static.tildacdn.net/tild3862-3766-4432-b033-303137313438/2024-08-23_153302.jpg ; https://static.tildacdn.net/fonts/tildasans/TildaSans-VF.woff2 ; https://static.tildacdn.net/tild6266-3563-4330-a462-373837646332/matricula-patinete-e.jpg ; https://static.tildacdn.net/js/jquery-1.10.2.min.js",
+   "font-display-insight (Est savings of 320 ms): https://static.tildacdn.com/fonts/tildasans/TildaSans-VF.woff2",
+   "image-delivery-insight (Est savings of 53 KiB): div.mpm-w > div.mpm-pic > div.mpm-card > img ; header.bar > div.in > a.logo > img ; div.mpx > div.pg > div.mph > section.hero",
+   "lcp-discovery-insight (): {\"type\":\"checklist\",\"items\":{\"priorityHinted\":{\"label\":\"fetchpriority=high should be applied\",\"value\":false},\" ; div.mpx > div.pg > div.mph > section.hero",
+   "network-dependency-tree-insight (): {\"type\":\"list-section\",\"value\":{\"type\":\"network-tree\",\"chains\":{\"4CEBBA5EF5C78B0157CB4794500B1C11\":{\"url\":\"htt ; {\"type\":\"list-section\",\"title\":\"Preconnected origins\",\"description\":\"[preconnect](https://developer.chrome.com ; {\"type\":\"list-section\",\"title\":\"Preconnect candidates\",\"description\":\"Add [preconnect](https://developer.chrom",
+   "render-blocking-insight (Est savings of 930 ms): https://static.tildacdn.net/js/jquery-1.10.2.min.js ; https://static.tildacdn.net/css/tilda-forms-1.0.min.css ; https://static.tildacdn.net/css/tilda-grid-3.0.min.css ; https://static.tildacdn.net/css/fonts-tildasans.css"
+  ],
+  "consoleErr": []
+ },
+ {
+  "page": "/fr",
+  "perf": 88,
+  "a11y": 95,
+  "bp": 100,
+  "seo": 100,
+  "LCP": "3.6 s",
+  "CLS": "0.028",
+  "TBT": "0 ms",
+  "FCP": "2.1 s",
+  "weight": "Total size was 599 KiB",
+  "lcpEl": "",
+  "opp": [],
+  "fails": [
+   "aria-prohibited-attr",
+   "landmark-one-main"
+  ],
+  "detail": [
+   "aria-prohibited-attr (): div#mph > header.bar > div.in > label.burger",
+   "landmark-one-main (): html",
+   "cache-insight (Est savings of 456 KiB): https://static.tildacdn.net/tild3862-3766-4432-b033-303137313438/2024-08-23_153302.jpg ; https://static.tildacdn.net/fonts/tildasans/TildaSans-VF.woff2 ; https://static.tildacdn.net/tild6266-3563-4330-a462-373837646332/matricula-patinete-e.jpg ; https://static.tildacdn.net/js/jquery-1.10.2.min.js",
+   "font-display-insight (Est savings of 310 ms): https://static.tildacdn.com/fonts/tildasans/TildaSans-VF.woff2",
+   "image-delivery-insight (Est savings of 53 KiB): div.mpm-w > div.mpm-pic > div.mpm-card > img ; header.bar > div.in > a.logo > img ; div.mpx > div.pg > div.mph > section.hero",
+   "lcp-discovery-insight (): {\"type\":\"checklist\",\"items\":{\"priorityHinted\":{\"label\":\"fetchpriority=high should be applied\",\"value\":false},\" ; div.mpx > div.pg > div.mph > section.hero",
+   "network-dependency-tree-insight (): {\"type\":\"list-section\",\"value\":{\"type\":\"network-tree\",\"chains\":{\"D3063E0B4563C562B27CAABD02566A20\":{\"url\":\"htt ; {\"type\":\"list-section\",\"title\":\"Preconnected origins\",\"description\":\"[preconnect](https://developer.chrome.com ; {\"type\":\"list-section\",\"title\":\"Preconnect candidates\",\"description\":\"Add [preconnect](https://developer.chrom",
+   "render-blocking-insight (Est savings of 1,000 ms): https://static.tildacdn.net/js/jquery-1.10.2.min.js ; https://static.tildacdn.net/css/tilda-forms-1.0.min.css ; https://static.tildacdn.net/ws/project6088935/tilda-blocks-page474635603.min.css?t=1797448590 ; https://static.tildacdn.net/css/fonts-tildasans.css"
+  ],
+  "consoleErr": []
+ },
+ {
+  "page": "/taller-azorin",
+  "perf": 90,
+  "a11y": 94,
+  "bp": 100,
+  "seo": 100,
+  "LCP": "3.3 s",
+  "CLS": "0.018",
+  "TBT": "20 ms",
+  "FCP": "1.9 s",
+  "weight": "Total size was 898 KiB",
+  "lcpEl": "",
+  "opp": [],
+  "fails": [
+   "aria-prohibited-attr",
+   "landmark-one-main"
+  ],
+  "detail": [
+   "aria-prohibited-attr (): div#mph > header.bar > div.in > label.burger",
+   "landmark-one-main (): html",
+   "cache-insight (Est savings of 782 KiB): https://static.tildacdn.net/tila6262-3533-4463-b733-656430653234/fachada-express.jpg ; https://static.tildacdn.net/tild3862-3766-4432-b033-303137313438/2024-08-23_153302.jpg ; https://static.tildacdn.net/tila3735-3833-4865-b030-626337666239/tienda-express.jpg ; https://static.tildacdn.net/fonts/tildasans/TildaSans-VF.woff2",
+   "font-display-insight (Est savings of 310 ms): https://static.tildacdn.com/fonts/tildasans/TildaSans-VF.woff2",
+   "forced-reflow-insight (): {\"type\":\"table\",\"headings\":[{\"key\":\"source\",\"valueType\":\"source-location\",\"label\":\"Top function call\"},{\"key\": ; {\"type\":\"table\",\"headings\":[{\"key\":\"source\",\"valueType\":\"source-location\",\"label\":\"Source\"},{\"key\":\"reflowTime",
+   "image-delivery-insight (Est savings of 8 KiB): div.mpx > div.pg > div.mph > section.hero",
+   "lcp-discovery-insight (): {\"type\":\"checklist\",\"items\":{\"priorityHinted\":{\"label\":\"fetchpriority=high should be applied\",\"value\":false},\" ; div.mpx > div.pg > div.mph > section.hero",
+   "network-dependency-tree-insight (): {\"type\":\"list-section\",\"value\":{\"type\":\"network-tree\",\"chains\":{\"4B012ECC7C0927A666CFF13EAAB9F997\":{\"url\":\"htt ; {\"type\":\"list-section\",\"title\":\"Preconnected origins\",\"description\":\"[preconnect](https://developer.chrome.com ; {\"type\":\"list-section\",\"title\":\"Preconnect candidates\",\"description\":\"Add [preconnect](https://developer.chrom",
+   "render-blocking-insight (Est savings of 850 ms): https://static.tildacdn.net/js/jquery-1.10.2.min.js ; https://static.tildacdn.net/css/fonts-tildasans.css ; https://static.tildacdn.net/css/tilda-grid-3.0.min.css ; https://static.tildacdn.net/ws/project6088935/tilda-blocks-page472104703.min.css?t=1797448476"
+  ],
+  "consoleErr": []
+ },
+ {
+  "page": "/ru/blog/elektrosamokat-ne-zaryazhaetsya",
+  "perf": 94,
+  "a11y": 94,
+  "bp": 100,
+  "seo": 100,
+  "LCP": "2.7 s",
+  "CLS": "0.03",
+  "TBT": "20 ms",
+  "FCP": "2.1 s",
+  "weight": "Total size was 417 KiB",
+  "lcpEl": "",
+  "opp": [],
+  "fails": [
+   "aria-prohibited-attr",
+   "landmark-one-main"
+  ],
+  "detail": [
+   "aria-prohibited-attr (): div#mph > header.bar > div.in > label.burger",
+   "landmark-one-main (): html",
+   "cache-insight (Est savings of 300 KiB): https://static.tildacdn.net/tila6337-3066-4339-a638-633132386363/bateria-en-el-banco.jpg ; https://static.tildacdn.net/fonts/tildasans/TildaSans-VF.woff2 ; https://static.tildacdn.net/js/jquery-1.10.2.min.js ; https://static.tildacdn.net/tild3462-3233-4539-b436-643363336563/logo_new.png",
+   "font-display-insight (Est savings of 310 ms): https://static.tildacdn.com/fonts/tildasans/TildaSans-VF.woff2",
+   "lcp-discovery-insight (): {\"type\":\"checklist\",\"items\":{\"priorityHinted\":{\"label\":\"fetchpriority=high should be applied\",\"value\":false},\" ; section.mx > div.w > figure.art-ph > img.ph-i",
+   "network-dependency-tree-insight (): {\"type\":\"list-section\",\"value\":{\"type\":\"network-tree\",\"chains\":{\"1DF1DE75668E49ADB785A3B444499469\":{\"url\":\"htt ; {\"type\":\"list-section\",\"title\":\"Preconnected origins\",\"description\":\"[preconnect](https://developer.chrome.com ; {\"type\":\"list-section\",\"title\":\"Preconnect candidates\",\"description\":\"Add [preconnect](https://developer.chrom",
+   "render-blocking-insight (Est savings of 900 ms): https://static.tildacdn.net/js/jquery-1.10.2.min.js ; https://static.tildacdn.net/css/fonts-tildasans.css ; https://static.tildacdn.net/css/tilda-grid-3.0.min.css ; https://static.tildacdn.net/ws/project6088935/tilda-blocks-page473884003.min.css?t=1797448557"
+  ],
+  "consoleErr": []
+ }
+]

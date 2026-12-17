@@ -1,0 +1,521 @@
+[
+ {
+  "path": "/",
+  "lang": "es",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)",
+   "conversion \"tel\" OK",
+   "conversion \"wa\" OK"
+  ],
+  "status": 200,
+  "cls": 0.044,
+  "shifts": [
+   {
+    "v": 0.0433,
+    "t": 1711,
+    "src": [
+     "DIV.shops 520>486",
+     "DIV.cta 368>334",
+     "P.lead 272>238",
+     "DIV.shop 0>815",
+     "DETAILS.lang 15>15"
+    ]
+   },
+   {
+    "v": 0.0008,
+    "t": 968,
+    "src": [
+     "DIV.acts 774>785",
+     "SPAN.dot on 755>756"
+    ]
+   }
+  ],
+  "title": "Taller de patinetes eléctricos en Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": {
+   "cc": null,
+   "around": "+34  (000) 000-000"
+  },
+  "banner": "Usamos cookies\nUsamos cookies técnicas para que la web funcione y, si nos das permiso, cookies de análisis y de publicidad de Google y Meta. Puedes aceptarlas, ",
+  "afterConsent": "tags requested (blocked in test): 1"
+ },
+ {
+  "path": "/en",
+  "lang": "en",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.002,
+  "shifts": [
+   {
+    "v": 0.0014,
+    "t": 312,
+    "src": [
+     "DIV.acts 718>729",
+     "DIV.shop 804>815",
+     "SPAN.dot on 699>701"
+    ]
+   },
+   {
+    "v": 0.0004,
+    "t": 1188,
+    "src": [
+     "SPAN. 351>351",
+     "DIV.stars 509>509",
+     "svg.[object SVGAnimatedString] 352>352",
+     "DIV.stars 835>835",
+     "svg.[object SVGAnimatedString] 670>670"
+    ]
+   }
+  ],
+  "title": "Electric scooter workshop in Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": {
+   "cc": null,
+   "around": "+44  00-0000-00000"
+  },
+  "banner": "We use cookies\nWe use technical cookies to make the website work and, with your permission, analytics and advertising cookies from Google and Meta. You can acce"
+ },
+ {
+  "path": "/ru",
+  "lang": "ru",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.017,
+  "shifts": [
+   {
+    "v": 0.0157,
+    "t": 1201,
+    "src": [
+     "DIV.shops 520>496",
+     "DIV.cta 368>343"
+    ]
+   },
+   {
+    "v": 0.0009,
+    "t": 318,
+    "src": [
+     "DIV.acts 752>763",
+     "DIV.shop 838>0",
+     "SPAN.dot on 733>735"
+    ]
+   }
+  ],
+  "title": "Мастерская электросамокатов в Торревьехе | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": {
+   "cc": null,
+   "around": "+7  (000) 000-00-00"
+  },
+  "banner": "Мы используем cookies\nМы используем технические cookies, чтобы сайт работал, и, с вашего разрешения, аналитические и рекламные cookies Google и Meta. Вы можете "
+ },
+ {
+  "path": "/ua",
+  "lang": "ua",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.006,
+  "shifts": [
+   {
+    "v": 0.0049,
+    "t": 2200,
+    "src": [
+     "DIV.acts 760>739",
+     "A.more 695>674",
+     "DIV.st 730>708",
+     "DIV.shop 0>825",
+     "SPAN. 360>360"
+    ]
+   },
+   {
+    "v": 0.0009,
+    "t": 1316,
+    "src": [
+     "DIV.acts 749>760",
+     "DIV.shop 835>0",
+     "SPAN.dot on 730>732"
+    ]
+   }
+  ],
+  "title": "Майстерня електросамокатів у Торрев’єсі | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": {
+   "cc": null,
+   "around": "+380  (00) 000-00-00"
+  },
+  "banner": "Ми використовуємо cookies\nМи використовуємо технічні cookies, щоб сайт працював, і, з вашого дозволу, аналітичні й рекламні cookies Google і Meta. Ви можете при"
+ },
+ {
+  "path": "/fr",
+  "lang": "fr",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)",
+   "conversion \"tel\" OK",
+   "conversion \"wa\" OK"
+  ],
+  "status": 200,
+  "cls": 0.005,
+  "shifts": [
+   {
+    "v": 0.0038,
+    "t": 1201,
+    "src": [
+     "DIV.acts 785>763",
+     "A.more 720>698",
+     "DIV.st 755>733",
+     "SPAN. 385>385",
+     "DIV.stars 543>543"
+    ]
+   },
+   {
+    "v": 0.0008,
+    "t": 324,
+    "src": [
+     "DIV.acts 774>785",
+     "SPAN.dot on 755>756"
+    ]
+   }
+  ],
+  "title": "Atelier de trottinettes électriques à Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": {
+   "cc": null,
+   "around": "+33  (000) 00-00-00"
+  },
+  "banner": "Nous utilisons des cookies\nNous utilisons des cookies techniques pour que le site fonctionne et, avec votre accord, des cookies d'analyse et de publicité de Goo",
+  "afterConsent": "tags requested (blocked in test): 1"
+ },
+ {
+  "path": "/contacto",
+  "lang": "es",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.026,
+  "shifts": [
+   {
+    "v": 0.0259,
+    "t": 1630,
+    "src": [
+     "SECTION.mx ct 510>478",
+     "DIV.cta 315>283",
+     "P.lead 244>212",
+     "DETAILS.lang 15>15"
+    ]
+   }
+  ],
+  "title": "Contacto y horario: talleres en Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": {
+   "cc": null,
+   "around": "+34  (000) 000-000"
+  },
+  "banner": "Usamos cookies\nUsamos cookies técnicas para que la web funcione y, si nos das permiso, cookies de análisis y de publicidad de Google y Meta. Puedes aceptarlas, "
+ },
+ {
+  "path": "/fr/contact",
+  "lang": "fr",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.026,
+  "shifts": [
+   {
+    "v": 0.0257,
+    "t": 1884,
+    "src": [
+     "SECTION.mx ct 510>478",
+     "DIV.cta 315>283",
+     "P.lead 244>212",
+     "SPAN. 96>96"
+    ]
+   }
+  ],
+  "title": "Contact et horaires : ateliers à Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": {
+   "cc": null,
+   "around": "+33  (000) 00-00-00"
+  },
+  "banner": "Nous utilisons des cookies\nNous utilisons des cookies techniques pour que le site fonctionne et, avec votre accord, des cookies d'analyse et de publicité de Goo"
+ },
+ {
+  "path": "/ua/kontakty",
+  "lang": "ua",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.013,
+  "shifts": [
+   {
+    "v": 0.0134,
+    "t": 2069,
+    "src": [
+     "DIV.ct2 671>638",
+     "P.sub 600>567",
+     "SPAN. 300>300",
+     "SPAN. 372>372",
+     "SPAN. 96>96"
+    ]
+   }
+  ],
+  "title": "Контакти й години роботи майстерень у Торрев’єсі | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": {
+   "cc": null,
+   "around": "+380  (00) 000-00-00"
+  },
+  "banner": "Ми використовуємо cookies\nМи використовуємо технічні cookies, щоб сайт працював, і, з вашого дозволу, аналітичні й рекламні cookies Google і Meta. Ви можете при"
+ },
+ {
+  "path": "/taller-azorin",
+  "lang": "es",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.01,
+  "shifts": [
+   {
+    "v": 0.0099,
+    "t": 270,
+    "src": [
+     "DIV.cta 463>477",
+     "SECTION.mx ph-g 727>742",
+     "H1. 281>295",
+     "P.lead 392>406",
+     "SPAN. 241>255"
+    ]
+   },
+   {
+    "v": 0.0004,
+    "t": 1150,
+    "src": [
+     "SPAN. 494>494",
+     "SPAN. 635>635",
+     "DETAILS.lang 15>15",
+     "svg.[object SVGAnimatedString] 495>495",
+     "svg.[object SVGAnimatedString] 638>638"
+    ]
+   }
+  ],
+  "title": "Mi Patín EXPRESS: reparación rápida de patinetes, Torrevieja",
+  "hreflang": 6,
+  "chip": [
+   "Abierto ahora · hasta las 13:00 / Abierto ahora · hasta las 13:00"
+  ],
+  "tel": null,
+  "banner": "Usamos cookies\nUsamos cookies técnicas para que la web funcione y, si nos das permiso, cookies de análisis y de publicidad de Google y Meta. Puedes aceptarlas, "
+ },
+ {
+  "path": "/en/scooter-repair-torrevieja",
+  "lang": "en",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0,
+  "shifts": [
+   {
+    "v": 0.0002,
+    "t": 2138,
+    "src": [
+     "SPAN. 398>398",
+     "svg.[object SVGAnimatedString] 399>399"
+    ]
+   }
+  ],
+  "title": "Electric scooter repair in Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": null,
+  "banner": "We use cookies\nWe use technical cookies to make the website work and, with your permission, analytics and advertising cookies from Google and Meta. You can acce"
+ },
+ {
+  "path": "/reparacion-patinetes-xiaomi",
+  "lang": "es",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0,
+  "shifts": [
+   {
+    "v": 0.0003,
+    "t": 1355,
+    "src": [
+     "SPAN. 399>399",
+     "DETAILS.lang 15>15",
+     "svg.[object SVGAnimatedString] 400>400",
+     "I. 96>96"
+    ]
+   }
+  ],
+  "title": "Reparación de patinetes Xiaomi en Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": null,
+  "banner": "Usamos cookies\nUsamos cookies técnicas para que la web funcione y, si nos das permiso, cookies de análisis y de publicidad de Google y Meta. Puedes aceptarlas, "
+ },
+ {
+  "path": "/blog",
+  "lang": "es",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.019,
+  "shifts": [
+   {
+    "v": 0.019,
+    "t": 1675,
+    "src": [
+     "SECTION.mx 402>377",
+     "DIV.cta 276>251",
+     "DETAILS.lang 15>15"
+    ]
+   }
+  ],
+  "title": "Blog de patinetes eléctricos en Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": null,
+  "banner": "Usamos cookies\nUsamos cookies técnicas para que la web funcione y, si nos das permiso, cookies de análisis y de publicidad de Google y Meta. Puedes aceptarlas, "
+ },
+ {
+  "path": "/ru/blog/elektrosamokat-ne-zaryazhaetsya",
+  "lang": "ru",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0,
+  "shifts": [
+   {
+    "v": 0.0001,
+    "t": 1665,
+    "src": [
+     "SPAN. 112>112",
+     "A. 108>108",
+     "I. 112>112",
+     "I. 112>112"
+    ]
+   }
+  ],
+  "title": "Электросамокат не заряжается: что проверить",
+  "hreflang": 6,
+  "chip": [],
+  "tel": null,
+  "banner": "Мы используем cookies\nМы используем технические cookies, чтобы сайт работал, и, с вашего разрешения, аналитические и рекламные cookies Google и Meta. Вы можете "
+ },
+ {
+  "path": "/fr/questions-frequentes",
+  "lang": "fr",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.026,
+  "shifts": [
+   {
+    "v": 0.0258,
+    "t": 1257,
+    "src": [
+     "SECTION.mx fq 535>503",
+     "DIV.cta 340>308",
+     "P.lead 244>212",
+     "SPAN. 96>96"
+    ]
+   }
+  ],
+  "title": "Questions fréquentes : trottinettes à Torrevieja | Mi Patín",
+  "hreflang": 6,
+  "chip": [],
+  "tel": null,
+  "banner": "Nous utilisons des cookies\nNous utilisons des cookies techniques pour que le site fonctionne et, avec votre accord, des cookies d'analyse et de publicité de Goo"
+ },
+ {
+  "path": "/politica-de-privacidad",
+  "lang": "es",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 200,
+  "cls": 0.037,
+  "shifts": [
+   {
+    "v": 0.0371,
+    "t": 2095,
+    "src": [
+     "#text:), con CIF B70705504 y domicil 284>283",
+     "P. 780>729",
+     "UL. 0>820",
+     "DETAILS.lang 15>15"
+    ]
+   }
+  ],
+  "title": "Política de privacidad | Mi Patín",
+  "hreflang": 0,
+  "chip": [],
+  "tel": null,
+  "banner": "Usamos cookies\nUsamos cookies técnicas para que la web funcione y, si nos das permiso, cookies de análisis y de publicidad de Google y Meta. Puedes aceptarlas, "
+ },
+ {
+  "path": "/no-existe-1797508073630",
+  "lang": "es",
+  "problems": [],
+  "notes": [
+   "Google tag before consent with Consent Mode v2 all denied (expected)"
+  ],
+  "status": 404,
+  "cls": 0.001,
+  "shifts": [
+   {
+    "v": 0.0005,
+    "t": 1122,
+    "src": [
+     "A. 441>441",
+     "SPAN. 306>306",
+     "DETAILS.lang 15>15",
+     "svg.[object SVGAnimatedString] 307>307"
+    ]
+   }
+  ],
+  "title": "Error 404",
+  "hreflang": 0,
+  "chip": [],
+  "tel": null,
+  "banner": "Usamos cookies\nUsamos cookies técnicas para que la web funcione y, si nos das permiso, cookies de análisis y de publicidad de Google y Meta. Puedes aceptarlas, "
+ }
+]
