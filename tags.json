@@ -1,0 +1,82 @@
+[
+ {
+  "path": "/",
+  "banner": true,
+  "telLink": true,
+  "waLink": true,
+  "form": true,
+  "cookies": [
+   "t_cookiesCategories",
+   "_gcl_au",
+   "tildauid",
+   "tildasid",
+   "_ga",
+   "t_cookiesConsentGiven",
+   "_fbp",
+   "_ga_RLPQVVK0N1"
+  ],
+  "hits": [
+   "after-accept GA4",
+   "after-accept Ads:pv",
+   "after-accept Meta:PageView",
+   "click-tel Ads:Z_ctCJSmo80dEKSXxJ4B",
+   "click-tel GA4",
+   "click-tel Meta:SubscribedButtonClick",
+   "click-wa Ads:HWTqCP7fnscdEKSXxJ4B",
+   "click-wa GA4",
+   "click-wa Meta:SubscribedButtonClick",
+   "form-success Ads:OKHWCOvpqc0dEKSXxJ4B",
+   "form-success GA4",
+   "reload Ads:pv",
+   "reload GA4"
+  ],
+  "fb": [
+   "after-accept GET https://connect.facebook.net/en_US/fbevents.js",
+   "after-accept GET https://connect.facebook.net/signals/config/1082105363095079?v=2.9.447&r=stable&domain=mi-patin.es&hme=d6c5a4e4680060267c61deaa4a2a9b115029cdb5fe4e639a58139dbb8",
+   "after-accept GET https://www.facebook.com/tr/?id=1082105363095079&ev=PageView&dl=https%3A%2F%2Fmi-patin.es%2F&rl=&if=false&ts=1797507691947&iw=false&sw=390&sh=844&v=2.9.447&r=st",
+   "click-tel GET https://www.facebook.com/tr/?id=1082105363095079&ev=SubscribedButtonClick&dl=https%3A%2F%2Fmi-patin.es%2F&rl=&if=false&ts=1797507696597&iw=false&cd[buttonFeatur",
+   "click-wa GET https://www.facebook.com/tr/?id=1082105363095079&ev=SubscribedButtonClick&dl=https%3A%2F%2Fmi-patin.es%2F&rl=&if=false&ts=1797507699619&iw=false&cd[buttonFeatur",
+   "reload GET https://connect.facebook.net/en_US/fbevents.js",
+   "reload GET https://connect.facebook.net/signals/config/1082105363095079?v=2.9.447&r=stable&domain=mi-patin.es&hme=d6c5a4e4680060267c61deaa4a2a9b115029cdb5fe4e639a58139dbb8"
+  ],
+  "fbq": "function [\"1082105363095079\"]",
+  "errors": []
+ },
+ {
+  "path": "/ru",
+  "banner": true,
+  "telLink": true,
+  "waLink": true,
+  "form": true,
+  "cookies": [
+   "t_cookiesCategories",
+   "_gcl_au",
+   "tildauid",
+   "tildasid",
+   "_ga",
+   "t_cookiesConsentGiven",
+   "_fbp",
+   "_ga_RLPQVVK0N1"
+  ],
+  "hits": [
+   "after-accept GA4",
+   "after-accept Ads:pv",
+   "click-tel Ads:Z_ctCJSmo80dEKSXxJ4B",
+   "click-tel GA4",
+   "click-wa Ads:HWTqCP7fnscdEKSXxJ4B",
+   "click-wa GA4",
+   "form-success Ads:OKHWCOvpqc0dEKSXxJ4B",
+   "form-success GA4",
+   "reload Ads:pv",
+   "reload GA4"
+  ],
+  "fb": [
+   "after-accept GET https://connect.facebook.net/en_US/fbevents.js",
+   "after-accept GET https://connect.facebook.net/signals/config/1082105363095079?v=2.9.447&r=stable&domain=mi-patin.es&hme=d6c5a4e4680060267c61deaa4a2a9b115029cdb5fe4e639a58139dbb8",
+   "reload GET https://connect.facebook.net/en_US/fbevents.js",
+   "reload GET https://connect.facebook.net/signals/config/1082105363095079?v=2.9.447&r=stable&domain=mi-patin.es&hme=d6c5a4e4680060267c61deaa4a2a9b115029cdb5fe4e639a58139dbb8"
+  ],
+  "fbq": "function [\"1082105363095079\"]",
+  "errors": []
+ }
+]
