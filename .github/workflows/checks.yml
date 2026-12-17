@@ -6,14 +6,15 @@ name: checks
 #                alineación/espacios; run.txt «preview=<id>» = copia de tema (+ comparación visual), «fast» = 4 idiomas
 #   site-check : mi-patin.es (Tilda) en Chrome real: errores, banner cookies, conversiones, Lighthouse (run.txt: check, lighthouse, probe, lab)
 #   tags-check : etiquetas Google/Meta de mi-patin.es
+#   compat-check : compatibilidad pieza↔modelo, la tienda nunca afirma más que ewheel.es (≈30 min; daily.yml lo lanza los lunes)
 # Resultados: rama out-<herramienta> (un solo commit, se sobrescribe) + artefacto.
 on:
   push:
     branches: [main]
-    paths: ['livecheck/run.txt', 'site-check/run.txt', 'tags-check/run.txt']
+    paths: ['livecheck/run.txt', 'site-check/run.txt', 'tags-check/run.txt', 'compat-check/run.txt']
   workflow_dispatch:
     inputs:
-      tool: {description: "livecheck | site-check | tags-check", required: true, default: "livecheck"}
+      tool: {description: "livecheck | site-check | tags-check | compat-check", required: true, default: "livecheck"}
 permissions: {contents: write}
 jobs:
   pick:
@@ -79,6 +80,9 @@ jobs:
         working-directory: tags-check
         env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'}
         run: npm install --no-audit --no-fund && node tags.mjs; mkdir -p ../out && cp -r ../tags-check-out/* ../out/ 2>/dev/null; true
+      - name: compat-check
+        if: matrix.tool == 'compat-check'
+        run: python3 compat-check/compat.py --selftest && python3 compat-check/compat.py out
       - name: results -> rama out-${{ matrix.tool }}
         if: always()
         run: |
