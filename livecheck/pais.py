@@ -6,6 +6,7 @@
 2. España en otros idiomas (ru, en, de, ar): el bloque DGT y el certificado del patinete ES siguen ahí.
 3. Otro país en es y en su idioma: ninguna palabra ligada a España (DGT, VMP, matrícula, península, «en España»,
    Baleares… y sus traducciones) en portada, patinetes, cascos, producto, carrito, búsqueda.
+   Fuera de España la ficha de un patinete lleva la nota «comprueba los requisitos de tu país» (.mp-dgt--x).
    No cuentan: modelos eWheel «(no homologado)», «homologado EN 1078», «soporte de matrícula», listas de países.
 4. Datos: /products.json y /collections.json (es; modo completo: todos los idiomas): DGT, VMP, península,
    «en España» en títulos y descripciones = error (texto nuevo de proveedor sin revisar).
@@ -186,6 +187,8 @@ def check_other_countries():
             h = page(o, cc, lang, p)
             if h is None: continue
             spain_words(h, cc, lang, p)
+            if "/products/patinete-" in p and "mp-dgt--x" not in h:   # Alex 17.12: note «check your country's requirements» outside Spain
+                errs.append(f"[país {cc} · {lang}] {p}: falta la nota «comprueba los requisitos de tu país» (.mp-dgt--x)")
 
 
 def check_data():
