@@ -5,7 +5,8 @@
 #   fast = languages es,en,ru,ar + 10 model+type pages (≈15 min); default = all 20 languages (≈45 min).
 # Output: /mnt/project-files/mi-patin/audit/gate/<id>-<UTC time>/summary.md (+ reports, screenshots *_cmp.png).
 # Problems = errors of: check.py, structure.py (livecheck), layout.mjs, align.mjs, layout_qa.js, verstka/check.js,
-#   visual.mjs (load errors, «SCRIPT CIEGO», height jumps). Visual differences are NOT errors: list «Cambios a revisar»,
+#   visual.mjs (load errors, «SCRIPT CIEGO», height jumps), console.mjs (JS errors, all page types), i18n.mjs (20 languages
+#   390 px: raw keys, Spanish UI, overflow; screenshots i18n/*.jpg), speed.mjs (Lighthouse mobile copy vs live, −10 pts = stop). Visual differences are NOT errors: list «Cambios a revisar»,
 #   the publishing thread looks at those *_cmp.png and confirms every change is intended.
 set -u
 ID="${1:?uso: gate.sh <preview_theme_id> [fast]}"; MODE="${2:-full}"
@@ -13,9 +14,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; TOOLS=/mnt/project-files/mi-patin/tools
 OUT=/mnt/project-files/mi-patin/audit/gate/$ID-$(date -u +%m%d-%H%M); mkdir -p "$OUT"
 W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/node_modules" "$W/livecheck-out"
 G=$(npm root -g)
-(cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 >/dev/null 2>&1)
+(cd "$W" && npm i --no-save --no-package-lock --silent pixelmatch@6 pngjs@7 lighthouse@12 >/dev/null 2>&1)
 ln -sfn "$G/playwright" "$W/node_modules/playwright"   # after npm i (npm removes unknown links)
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$W/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; else unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
 cd "$W"
@@ -29,8 +30,11 @@ echo "GATE copia $ID ($MODE) → $OUT"
   node "$TOOLS/monitor/layout_qa.js" "$OUT/layout_qa" "$QL" > "$OUT/layout_qa.txt" 2>&1; echo $? > "$OUT/layout_qa.rc"
   node visual.mjs "$OUT/visual" 390,1280,1920 es > "$OUT/visual.txt" 2>&1; echo $? > "$OUT/visual.rc"
   node "$TOOLS/verstka/check.js" "$OUT/verstka" "$QL" 390,1280 > "$OUT/verstka.txt" 2>&1; echo $? > "$OUT/verstka.rc"
-  node layout.mjs > "$OUT/layout.txt" 2>&1; echo $? > "$OUT/layout.rc" ) &
+  node layout.mjs > "$OUT/layout.txt" 2>&1; echo $? > "$OUT/layout.rc"
+  node console.mjs "$OUT" > "$OUT/console.txt" 2>&1; echo $? > "$OUT/console.rc"
+  node i18n.mjs "$OUT" > "$OUT/i18n.txt" 2>&1; echo $? > "$OUT/i18n.rc" ) &
 wait
+node speed.mjs "$OUT" > "$OUT/speed.txt" 2>&1; echo $? > "$OUT/speed.rc"   # alone: Lighthouse needs a quiet line
 cp livecheck-out/report.md "$OUT/check-report.md" 2>/dev/null
 python3 - "$OUT" "$ID" <<'PY'
 import json, os, re, sys
@@ -42,7 +46,7 @@ def lines(f, pat):
 def section(f, head="## Errores"):
     L = lines(f, None); take = False; r = []
     for l in L:
-        if l.startswith("## "): take = l.startswith(head)
+        if l.startswith("#"): take = l.startswith(head)
         elif take and l.startswith("- "): r.append(l[2:])
     return r
 probs += [f"check: {x}" for x in section("check.txt")]
@@ -50,6 +54,10 @@ probs += [f"structure: {x}" for x in section("structure.txt")]
 probs += [f"layout: {x}" for x in section("layout.txt", "## Maquetación")]
 probs += [f"align: {x}" for x in section("align.txt", "## Alineación")]
 probs += [f"visual: {x}" for x in section("visual.txt")]
+probs += [f"consola: {x}" for x in section("console.txt", "## Consola")]
+probs += [f"idiomas: {x}" for x in section("i18n.txt", "## 20 idiomas")]
+probs += [f"velocidad: {x}" for x in section("speed.txt", "### Errores")]
+notes += [f"velocidad: {x}" for x in section("speed.txt", "### Medidas")]
 probs += [f"layout_qa: {l}" for l in lines("layout_qa.txt", None) if re.match(r"^P[0-2] ", l)]
 rj = os.path.join(out, "verstka", "results.json")
 if os.path.exists(rj):
@@ -71,7 +79,7 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 else:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout"):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed"):
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó")
 chg = section("visual.txt", "## Cambios")
