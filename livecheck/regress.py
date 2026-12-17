@@ -920,7 +920,10 @@ PAGE_RULES["recargo-visible"] = r_recargo
 
 def kit_issues(e):
     """independiente M1/M4/M5, m9: resultado del constructor de kits para un modelo.
-    e = {"hub","model","modelText","slots":[{"l","c"}],"rows":[{"label","checked","options":[títulos]}], "none":bool}"""
+    e = {"hub","model","modelText","slots":[{"l","c"}],"rows":[{"label","checked","options":[títulos],"sizes":[chips]}], "none":bool,
+         "ew":{etiqueta en minúsculas: nº de piezas de ese tipo en la colección del modelo (lista del proveedor)}}
+    Compatibilidad = solo la del proveedor: un hueco sin opciones es fallo solo si el proveedor SÍ da piezas (ew > 0);
+    medidas mezcladas son fallo solo si la fila no ofrece chips para elegir medida."""
     out = []
     key = "%s|%s" % (e.get("hub"), e.get("model"))
     rows = e.get("rows") or []
@@ -935,6 +938,8 @@ def kit_issues(e):
     tops = []                                                # medidas mezcladas en las primeras opciones de ruedas
     for r in rows:
         if re.search(r"neum[aá]tic|c[aá]mara|rueda", lab(r)):
+            if len(r.get("sizes") or []) > 1:
+                continue                                     # la fila tiene chips «Medida de tu rueda»: el cliente elige la suya
             tops += [d for d in (tyre_inch(" ".join(t.split(" · ")[:-1]) or t) for t in (r.get("options") or [])[:3]) if d]
     if tops and max(tops) - min(tops) >= 1:
         out.append((key + "|medida", "kit %s, %s: las primeras opciones mezclan ruedas de %s pulgadas" % (
@@ -952,6 +957,9 @@ def kit_issues(e):
     for s_ in e.get("slots") or []:                          # pieza principal del kit sin ninguna opción para el modelo
         if drum and not disc and re.search(r"(?i)\bdiscos?\b", s_.get("l") or ""):
             continue                                         # modelo sin piezas (aviso propio del kit) o de tambor: no lleva disco
+        ew = (e.get("ew") or {}).get((s_.get("l") or "").lower()) if "ew" in e else None
+        if "ew" in e and ew == 0:
+            continue                                         # el proveedor no da ninguna pieza de este tipo para el modelo: hueco permitido
         if s_.get("c") and (s_.get("l") or "").lower() not in have:
             out.append((key + "|falta-" + sha((s_.get("l") or "").lower())[:4], "kit %s, %s: sin opciones para «%s»" % (e.get("hub"), e.get("modelText"), s_.get("l"))))
     return out
@@ -1182,7 +1190,8 @@ def run_kit(path, found):
         ("kit.json de hace más de 3 horas" if time.time() - float(data.get("at") or 0) > 3 * 3600 else "") or \
         ("%d modelos no cargaron" % sum(1 for e in sims if not e.get("loaded")) if any(not e.get("loaded") for e in sims) else "") or \
         ("faltan kits: %s" % ",".join(sorted(KIT_HUBS - hubs)) if KIT_HUBS - hubs else "") or \
-        ("configuración del kit ilegible" if any(not e.get("slots") for e in sims) else "")
+        ("configuración del kit ilegible" if any(not e.get("slots") for e in sims) else "") or \
+        ("kit.json sin recuento del proveedor (kit.mjs antiguo o colección del modelo ilegible)" if any(not isinstance(e.get("ew"), dict) for e in sims) else "")
     if bad:
         NET_ERRORS.append("kit: SCRIPT CIEGO (%s; %d simulaciones)" % (bad, len(sims)))
         return 0
@@ -1397,6 +1406,8 @@ def selftest():
         ("kit", kit_issues(kit([{"label": "Neumáticos", "options": ["Kit neumáticos de 10 pulgadas · 30 €", "Neumático 8,5x2 · 12 €"]}])), kit_issues(kit([{"label": "Neumáticos", "options": ["Neumático 8,5x2 · 12 €", "Neumático 8 1/2x2 CST · 15 €"]}]))),
         ("kit", kit_issues(kit([{"label": "Frenos de tambor", "options": ["Freno de tambor G30"]}, {"label": "Pastillas", "options": ["Pastilla RT004-R", "Pastilla de freno de tambor"]}])), kit_issues(kit([{"label": "Frenos de tambor", "options": ["Freno de tambor G30"]}, {"label": "Pastillas", "options": ["Pastilla de freno de tambor"]}]))),
         ("kit", kit_issues(kit([{"label": "Discos de freno", "options": ["Disco 120"]}], [{"l": "Pastillas", "c": 1}, {"l": "Discos de freno", "c": 1}])), kit_issues(kit([{"label": "Discos de freno", "options": ["Disco 120"]}, {"label": "Pastillas", "options": ["Pastilla Xiaomi"]}], [{"l": "Pastillas", "c": 1}, {"l": "Discos de freno", "c": 1}]))),
+        ("kit", kit_issues(dict(kit([{"label": "Discos de freno", "options": ["Disco 120"]}], [{"l": "Pastillas", "c": 1}]), ew={"pastillas": 3})), kit_issues(dict(kit([{"label": "Discos de freno", "options": ["Disco 120"]}], [{"l": "Pastillas", "c": 1}]), ew={"pastillas": 0}))),
+        ("kit", kit_issues(kit([{"label": "Cámaras", "sizes": ['8,5"'], "options": ["Cámara 8,5x2 · 5 €", "Cámara 10x2,5 · 6 €"]}])), kit_issues(kit([{"label": "Cámaras", "sizes": ['8,5"', '10"'], "options": ["Cámara 8,5x2 · 5 €", "Cámara 10x2,5 · 6 €"]}]))),
     ]
     assert soldout_cards(card("a", "mp-stk--out") + card("b", "mp-stk--in")) == ["a"]
     assert recs_of('<product-recommendations><a href="/products/x1">a</a><a href="/en/products/x2">b</a></product-recommendations>') == ["x1", "x2"]
