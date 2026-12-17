@@ -33,6 +33,7 @@ PAGES = {
     "home": "/",
     "hub": "/collections/frenos",
     "hub2": "/collections/cargadores",
+    "sub": "/collections/frenos/sub-disco",
     "marca": "/collections/xiaomi",
     "modelo": "/collections/xiaomi-m365",
     "modelo_tipo": "/collections/xiaomi-m365/tipo-frenos",
