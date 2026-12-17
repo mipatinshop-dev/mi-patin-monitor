@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy: {fail-fast: false, matrix: {tool: "${{ fromJSON(needs.pick.outputs.tools) }}"}}
-    concurrency: {group: "check-${{ matrix.tool }}", cancel-in-progress: true}
+    concurrency: {group: "check-${{ matrix.tool }}-${{ github.ref }}", cancel-in-progress: true}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
