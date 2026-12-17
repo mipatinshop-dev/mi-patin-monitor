@@ -21,7 +21,7 @@ UA = "Mozilla/5.0 (compatible; mp-livecheck/1.0)"
 PAGES = [
     "/",
     "/collections/cargadores",
-    "/products/cargador-xiaomi-m365-42v-1-5a",
+    "/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi",
     "/blogs/blog",
     "/blogs/blog/casco-luces-chaleco-patinete-electrico",
     "/blogs/blog/patinete-electrico-lluvia-mojado",

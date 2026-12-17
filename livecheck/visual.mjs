@@ -16,7 +16,7 @@ const WIDTHS = (process.argv[3] || '390,1280,1920').split(',').map(Number);
 const LANGS = (process.argv[4] || 'es').split(',');
 const PAGES = {
   home: '/', coleccion: '/collections/cargadores', modelo: '/collections/xiaomi-m365', modelo_tipo: '/collections/xiaomi-m365/tipo-ruedas',
-  bicis: '/collections/bicicletas-electricas', producto: '/products/cargador-xiaomi-m365-42v-1-5a',
+  bicis: '/collections/bicicletas-electricas', producto: '/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi',
   agotado: '/products/cargador-xiaomi-mi3-36v-1-3a-salida-41v-original', patinete: '/products/patinete-niu-kqi-100p-es-gy',
   buscar: '/search?q=casco', carrito: '/cart', blog: '/blogs/blog', articulo: '/blogs/blog/casco-luces-chaleco-patinete-electrico',
   envios: '/pages/envios', todas: '/collections',

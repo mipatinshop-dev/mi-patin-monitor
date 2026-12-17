@@ -24,6 +24,14 @@
    "motivo": "Nueva portada v3: enlaces a patinetes, bicicletas, accesorios y recambios en lugar del selector de modelo como bloque principal",
    "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
    "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "sub",
+   "campo": "*",
+   "idiomas": "*",
+   "motivo": "Subpáginas de los 19 hubs (/collections/<hub>/sub-…): H1 y title «<subtipo> para patinete eléctrico», description propia, miga Categoría > Subcategoría, og (estándar acordado con el hilo SEO 17.12)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw1iV8s1azXEY6EjHF5nvV96",
+   "fecha": "2026-12-17"
   }
  ]
 }

@@ -10,7 +10,7 @@
 import { chromium, devices } from 'playwright';
 import fs from 'fs';
 const BASE = process.env.STORE || 'https://tienda.mi-patin.es';
-const PRODUCT = process.env.PRODUCT || 'cargador-xiaomi-m365-42v-1-5a';
+const PRODUCT = process.env.PRODUCT || 'cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi';
 const LOCALES = (process.env.LOCALES || 'es,en,de,fr,ru,ar').split(',');
 // the 24 countries open for shipping (rule T11; update together with the Shopify markets)
 const COUNTRIES = 'AT BE BG CH CY CZ DE ES FI FR GR HR HU IE IT LU MA MT NL PL PT RO SE TR'.split(' ');

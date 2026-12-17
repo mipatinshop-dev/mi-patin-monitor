@@ -15,7 +15,7 @@ async function guard(page, label, path, push) {
   if (/^\/products\//.test(path) && g.ctrls < 2) push(`${label}: SCRIPT CIEGO: ${g.ctrls} botones/campos en la ficha (<2)`);
 }
 const locs = JSON.parse(fs.readFileSync('livecheck-out/issues.json', 'utf8')).locales;
-const PAGES = ['/', '/collections/cargadores', '/products/cargador-xiaomi-m365-42v-1-5a',
+const PAGES = ['/', '/collections/cargadores', '/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi',
   '/blogs/blog/casco-luces-chaleco-patinete-electrico', '/blogs/blog/como-cambiar-camara-rueda-patinete-electrico'];
 const CARDS = '.product-card, .mp-kit__card, .mp-prod, .mp-trust__i, .mp-cat, .mp-post';
 const issues = [];
