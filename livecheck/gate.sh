@@ -15,6 +15,7 @@
 # Problems = errors of: check.py, structure.py (livecheck), layout.mjs, align.mjs, layout_qa.js, verstka/check.js,
 #   visual.mjs (load errors, «SCRIPT CIEGO», height jumps), console.mjs (JS errors, all page types), i18n.mjs (20 languages
 #   390 px: raw keys, Spanish UI, overflow; screenshots i18n/*.jpg), speed.mjs (Lighthouse mobile copy vs live, −10 pts = stop),
+#   seo_guard.py + seo_ref_audit.py (SEO of the copy = SEO of the live theme, SEO standard),
 #   seo.py (title, description, canonical, hreflang, JSON-LD Product/Offer, H1; Spanish product names = notes),
 #   pais.py (T17: home law block of every shipping country = normativa.json, no Spain-bound words outside Spain, Spain keeps DGT in other languages, product/collection data),
 #   journey.mjs (add to cart in 6 languages, 4 checkouts: countries + shipping price, EU scooter in Spain, minimum order, forms unsent). Visual differences are NOT errors: list «Cambios a revisar»,
@@ -35,7 +36,7 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/kit.mjs "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"
   export LINK_CACHE=/mnt/project-files/mi-patin/audit/gate/.cache/links-ok.json   # full mode asks every link again
@@ -65,7 +66,11 @@ want() { [ -z "$ONLY" ] && return 0; case ",$ONLY," in *,"$1",*) return 0;; esac
   step seo python3 seo.py "$OUT"
   step pais python3 pais.py   # T17: country drives content, language only translates
   # R30: regresiones de auditorías en las páginas de la copia (teléfono, correo, 17:00, noindex…); pendientes conocidos = notas
-  step regress python3 regress.py "$OUT" --scope tema $RL --baseline "$HERE/regress_baseline.json" ) &
+  step regress python3 regress.py "$OUT" --scope tema $RL --baseline "$HERE/regress_baseline.json"
+  # GUARDIA SEO (17.12, Alex): la copia no puede perder ni cambiar nada de SEO respecto al vivo (cambios a propósito: seo_aprobado.json)
+  step seo_guard python3 -I seo_guard.py "$OUT/seo_guard" --aprobado "$HERE/seo_aprobado.json"
+  # estándar SEO (etalon-seo.md, A11): 0 errores E en 18 tipos de página
+  step seo_ref python3 -I "$TOOLS/seo_ref_audit.py" "$OUT/seo_ref" ) &
 # browser lane(s): starts at once; one browser at a time unless GATE_LANES=2
 lane_a() {
   step visual node visual.mjs "$OUT/visual" 390,1280,1920 es
@@ -116,6 +121,11 @@ notes += [f"seo: {x}" for x in section("seo.txt", "### Avisos")]
 notes += [f"textos: {x}" for x in section("seo.txt", "### Nombres")]
 probs += [f"país: {x}" for x in section("pais.txt")]
 probs += [f"regresión: {x}" for x in section("regress.txt", "## Regresiones")]
+probs += [f"guardia SEO: {x}" for x in section("seo_guard.txt", "## Guardia SEO")]
+notes += [f"guardia SEO (aprobado): {x}" for x in section("seo_guard.txt", "### Cambios aprobados")]
+notes += [f"guardia SEO (mejora): {x}" for x in section("seo_guard.txt", "### Mejoras")]
+_ref = os.path.join(out, "seo_ref", "seo-ref.md")
+probs += [f"estándar SEO: {l.strip()}" for l in (open(_ref, errors="replace") if os.path.exists(_ref) else []) if l.startswith("| E |")]
 notes += [f"regresión: {x}" for x in section("regress.txt", "### Pendientes")]
 probs += [f"kit: {x}" for x in section("kitreg.txt", "## Regresiones")]
 notes += [f"kit: {x}" for x in section("kitreg.txt", "### Pendientes")]
@@ -144,14 +154,14 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "kit", "kitreg"):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "kit", "kitreg"):
     if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "kitreg": "kit"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
     end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done "}.get(f)

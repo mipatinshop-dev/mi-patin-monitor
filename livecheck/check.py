@@ -27,7 +27,7 @@ UA = "Mozilla/5.0 (compatible; mp-livecheck/1.0)"
 PAGES = [
     "/",
     "/collections/cargadores",
-    "/products/cargador-xiaomi-m365-42v-1-5a",
+    "/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi",
     "/blogs/blog",
     "/blogs/blog/casco-luces-chaleco-patinete-electrico",
     "/blogs/blog/patinete-electrico-lluvia-mojado",
@@ -105,7 +105,7 @@ def get(o, path, data=None, tries=3):
 def link_status(o, h):
     """Status of an internal link. HEAD first (no 0.5-1 MB body); not 200 -> the old full GET decides."""
     url = with_preview(BASE + h)
-    for i in range(3):
+    for _ in (1,):
         try:
             r = o.open(urllib.request.Request(url, method="HEAD"), timeout=40)
             r.read()
@@ -113,11 +113,7 @@ def link_status(o, h):
                 time.sleep(PAUSE / 2)
                 return 200
             break
-        except urllib.error.HTTPError as e:
-            if e.code in (429, 502, 503) and i < 2:
-                time.sleep(6 * (i + 1)); continue
-            break
-        except Exception:
+        except Exception:  # 404/405/429/5xx or network: no HEAD retries, the GET below has its own (never slower than before)
             break
     st, _, _ = get(o, h)
     if st == 429:

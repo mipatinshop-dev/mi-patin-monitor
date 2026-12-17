@@ -20,7 +20,7 @@ async function guard(page, label, path, push) {
 }
 const LANGS = (process.env.ALIGN_LANGS || 'es,en,ru,de,ar').split(',');
 const PAGES = ['/', '/collections/cargadores', '/collections/bicicletas-electricas', '/collections/xiaomi-m365/tipo-ruedas',
-  '/products/cargador-xiaomi-m365-42v-1-5a', '/products/cargador-xiaomi-mi3-36v-1-3a-salida-41v-original',
+  '/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi', '/products/cargador-xiaomi-mi3-36v-1-3a-salida-41v-original',
   '/search?q=casco', '/cart', '/blogs/blog/casco-luces-chaleco-patinete-electrico', '/pages/envios'];
 const SKIP = /quantity|swatch|pagination|slideshow|slider|header|drawer|facets|menu|variant|localization|cookie|shopify-pc|mp-fam|visually-hidden|sticky(?!-content)|scroll|carousel/i;
 const issues = [];

@@ -9,7 +9,7 @@ const OUT = process.argv[2] || 'livecheck-out';
 const LANGS = (process.env.CONSOLE_LANGS || 'es,ar').split(',');
 const PAGES = ['/', '/collections/all', '/collections/cargadores', '/collections/frenos', '/collections/xiaomi', '/collections/xiaomi-m365',
   '/collections/xiaomi-m365/tipo-ruedas', '/collections/patinetes-electricos', '/collections/bicicletas-electricas', '/collections',
-  '/products/cargador-xiaomi-m365-42v-1-5a', '/products/cargador-xiaomi-mi3-36v-1-3a-salida-41v-original', '/products/patinete-niu-kqi-100p-es-gy',
+  '/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi', '/products/cargador-xiaomi-mi3-36v-1-3a-salida-41v-original', '/products/patinete-niu-kqi-100p-es-gy',
   '/search?q=xiaomi', '/search?q=zzqqxxw', '/cart', '/blogs/blog', '/blogs/blog/casco-luces-chaleco-patinete-electrico',
   '/pages/envios', '/pages/contact', '/pages/preguntas-frecuentes', '/esta-pagina-no-existe-xyz'];
 const NOISE = /ERR_TUNNEL|ERR_CONNECTION|ERR_BLOCKED|ERR_ABORTED|net::|status of 40[34]|monorail|otlp|shopifysvc|shopifycdn|googletagmanager|google-analytics|facebook|doubleclick|Failed to load resource|preview_bar|CORS policy|third-party cookie|bugsnag|preview-bar|exporting metrics|Framing 'https:\/\/shop\.app|shop\.app/i;

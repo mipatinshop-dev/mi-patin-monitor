@@ -41,11 +41,33 @@ try {
           const alt = r.querySelector('select.mp-hk__alt');
           const t = r.querySelector('.mp-hk__t');
           const opts = alt ? [...alt.options].filter(o => o.value !== '-1').map(o => o.textContent.trim()) : (t ? [t.textContent.trim()] : []);
-          return { label: (r.querySelector('.mp-hk__chk span') || {}).textContent || '', checked: !!(r.querySelector('.mp-hk__chk input') || {}).checked, options: opts };
+          return { label: (r.querySelector('.mp-hk__chk span') || {}).textContent || '', checked: !!(r.querySelector('.mp-hk__chk input') || {}).checked, options: opts, sizes: [...r.querySelectorAll('.mp-hk__sz button')].map(x => x.textContent.trim()) };
         });
         return { rows, none: !!box.querySelector('.mp-hk__none'), warn: (box.querySelector('[data-hk-warn]') || {}).textContent || '' };
       });
-      res.sims.push({ hub, model: value, modelText: text, loaded: ok, slots: (cfg.slots || []).map(s => ({ l: s.l, c: s.c, s: s.s })), ...sim });
+      // lista del proveedor: cuántas piezas de cada hueco hay en la colección del modelo (el navegador ya la tiene en caché).
+      // Un hueco vacío solo es fallo si aquí hay piezas; null = no se pudo leer (regress.py lo trata como script ciego).
+      const ew = await p.evaluate(async ({ h, slots, cat }) => {
+        const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+        const all = [];
+        try {
+          for (let n = 1; n <= 4; n++) {
+            const r = await fetch(`${root}collections/${h}/products.json?limit=250&page=${n}`);
+            if (!r.ok) return null;
+            const ps = (await r.json()).products || [];
+            all.push(...ps);
+            if (ps.length < 250) break;
+          }
+        } catch (e) { return null; }
+        const out = {};
+        for (const s of slots) {
+          if (s.u) continue;
+          const subs = String(s.s).split('|');
+          out[String(s.l).toLowerCase()] = all.filter(q => { const tg = q.tags || []; return tg.includes('tipo:' + s.tp) && subs.some(x => tg.includes('sub:' + x)) && (cat.includes('bicicleta') || !tg.includes('catalogo:solo-ebike')); }).length;
+        }
+        return out;
+      }, { h: value, slots: cfg.slots || [], cat: cfg.cat || '' });
+      res.sims.push({ hub, model: value, modelText: text, loaded: ok, slots: (cfg.slots || []).map(s => ({ l: s.l, c: s.c, s: s.s })), ew, ...sim });
       if (!ok) res.notes.push(`${hub} ${value}: la lista no cargó en 20 s`);
       await sleep(700);
     }

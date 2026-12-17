@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const BASE = process.env.STORE || 'https://tienda.mi-patin.es';
 const PV = (process.env.PREVIEW_THEME_ID || '').trim();
 const OUT = process.argv[2] || 'livecheck-out';
-const PAGES = (process.env.SPEED_PAGES || '/,/collections/frenos,/products/cargador-xiaomi-m365-42v-1-5a,/collections/cargadores').split(',');
+const PAGES = (process.env.SPEED_PAGES || '/,/collections/frenos,/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi,/collections/cargadores').split(',');
 const LH = process.env.LH_BIN || 'node_modules/.bin/lighthouse';
 const CHROME = chromium.executablePath();
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
