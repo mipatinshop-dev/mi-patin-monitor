@@ -1,0 +1,18 @@
+name: smoke
+on:
+  schedule: [{cron: "41 * * * *"}]   # cada hora, minuto raro (GitHub retrasa :00)
+  workflow_dispatch:
+permissions: {contents: read, issues: write, pull-requests: write}
+concurrency: {group: smoke, cancel-in-progress: true}
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: python3 tools/smoke.py
+        continue-on-error: true
+      - name: alerta -> canal (PR abierto «canal de alertas»), solo si cambia el estado
+        env: {GH_TOKEN: "${{ github.token }}", OUTCOME: "${{ steps.s.outcome }}"}
+        run: python3 tools/notify.py
