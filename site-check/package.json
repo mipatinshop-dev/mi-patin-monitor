@@ -1,0 +1,7 @@
+{
+  "name": "mi-patin-site-check",
+  "private": true,
+  "type": "module",
+  "description": "Real-browser checks of mi-patin.es (Tilda) from GitHub Actions: errors, broken files, layout, cookie banner, status, forms, conversions, Lighthouse.",
+  "dependencies": { "playwright": "1.66.0" }
+}

@@ -1,0 +1,71 @@
+name: checks
+# Comprobaciones a demanda de páginas públicas (sin secretos). Repo público = minutos ilimitados.
+# Lanzar: editar <herramienta>/run.txt en main (push) o Actions → checks → Run workflow.
+#   livecheck  : tienda.mi-patin.es, 20 idiomas × 9 páginas, 8 países, enlaces + maquetación Chromium 390/1280
+#   site-check : mi-patin.es (Tilda) en Chrome real: errores, banner cookies, conversiones, Lighthouse (run.txt: check, lighthouse, probe, lab)
+#   tags-check : etiquetas Google/Meta de mi-patin.es
+# Resultados: rama out-<herramienta> (un solo commit, se sobrescribe) + artefacto.
+on:
+  push:
+    branches: [main]
+    paths: ['livecheck/run.txt', 'site-check/run.txt', 'tags-check/run.txt']
+  workflow_dispatch:
+    inputs:
+      tool: {description: "livecheck | site-check | tags-check", required: true, default: "livecheck"}
+permissions: {contents: write}
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs: {tools: "${{ steps.p.outputs.tools }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: p
+        env: {IN_TOOL: "${{ inputs.tool }}"}
+        run: |
+          if [ -n "$IN_TOOL" ]; then t="[\"$IN_TOOL\"]"
+          else t=$(git diff --name-only HEAD~1 HEAD | grep '/run.txt$' | cut -d/ -f1 | jq -R . | jq -sc .); fi
+          echo "tools=$t" >> "$GITHUB_OUTPUT"
+  run:
+    needs: pick
+    if: needs.pick.outputs.tools != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: {fail-fast: false, matrix: {tool: "${{ fromJSON(needs.pick.outputs.tools) }}"}}
+    concurrency: {group: "check-${{ matrix.tool }}", cancel-in-progress: true}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: livecheck
+        if: matrix.tool == 'livecheck'
+        run: |
+          a=0; b=0; python3 livecheck/check.py || a=$?
+          npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+          node livecheck/layout.mjs || b=$?
+          mkdir -p out && cp -r livecheck-out/* out/
+          test $a = 0 && test $b = 0
+      - name: site-check
+        if: matrix.tool == 'site-check'
+        working-directory: site-check
+        env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'}
+        run: |
+          npm install --no-audit --no-fund
+          r() { [ ! -f run.txt ] && [ "$1" = check -o "$1" = lighthouse ] || grep -qx "$1" run.txt 2>/dev/null; }
+          r check && node check.mjs; r lighthouse && node lh.mjs; r probe && node probe-success.mjs; r lab && node lab.mjs
+          mkdir -p ../out && cp -r ../site-check-out/* ../out/ 2>/dev/null; true
+      - name: tags-check
+        if: matrix.tool == 'tags-check'
+        working-directory: tags-check
+        env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'}
+        run: npm install --no-audit --no-fund && node tags.mjs; mkdir -p ../out && cp -r ../tags-check-out/* ../out/ 2>/dev/null; true
+      - name: results -> rama out-${{ matrix.tool }}
+        if: always()
+        run: |
+          [ -d out ] || exit 0
+          cd out && git init -q -b out && git add -A
+          git -c user.name=monitor-bot -c user.email=monitor-bot@users.noreply.github.com commit -qm "${{ matrix.tool }} $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:out-${{ matrix.tool }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.tool }}", path: out/, if-no-files-found: ignore}
