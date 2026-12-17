@@ -1,3 +1,1 @@
-run 2026-12-17T12:59:02 prueba gate
-preview=214147105113
-fast
+livecheck
