@@ -26,7 +26,7 @@ for (const w of [390, 1280]) {
       await page.goto(BASE + path + (PV ? (p.includes('?') ? '&' : '?') + 'preview_theme_id=' + PV : ''), { waitUntil: 'load', timeout: 60000 });
       await page.evaluate(async () => { for (let y = 0; y < 4000; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 100)); } });
       await page.waitForTimeout(1200);
-      if (PV) { const id = await page.evaluate(() => String((window.Shopify && Shopify.theme && Shopify.theme.id) || '')); if (id && id !== PV) got.push(`SCRIPT CIEGO: tema ${id} en vez de la copia ${PV}`); }
+      if (PV) { const id = await page.evaluate(() => String((window.Shopify && Shopify.theme && Shopify.theme.id) || '')); if (id !== PV) got.push(`SCRIPT CIEGO: tema ${id || '(sin Shopify.theme)'} en vez de la copia ${PV}`); }
     } catch (e) { got.push('no carga: ' + String(e).slice(0, 100)); }
     for (const g of [...new Set(got)]) errors.push(`[${l} ${w}px] ${path}: ${g}`);
     await page.close();
