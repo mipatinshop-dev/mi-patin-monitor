@@ -36,7 +36,7 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"
   export LINK_CACHE=/mnt/project-files/mi-patin/audit/gate/.cache/links-ok.json   # full mode asks every link again
@@ -88,6 +88,7 @@ lane_a() {
   #   translated labels, approved menu (menu_aprobado.json)
   step vacios node vacios.mjs "$OUT"
   step menu python3 -I menu.py "$OUT"
+  step chg node chg_langs.mjs "$OUT/chg"   # charger picker gives the same data in every language (no filtering by translated fields)
   step liquid node liquid_errors.mjs "$OUT/liquid"   # «Liquid error» in the HTML that theme_screenshot does not show (category thread 18.12)
   step spacing node spacing.mjs "$OUT/spacing"   # R38 category thread: overflow, cut rows, uneven gaps, stuck elements
   step reviews node reviews.mjs "$OUT/reviews"   # Judge.me widget/badge/translations (category thread, R38)
@@ -148,6 +149,7 @@ notes += [f"vacíos: {x}" for x in section("vacios.txt", "## Avisos vacíos")]
 probs += [f"menú: {x}" for x in section("menu.txt", "## Menú")]
 notes += [f"menú: {x}" for x in section("menu.txt", "## Avisos menú")]
 probs += [f"liquid: {l.strip()}" for l in lines("liquid.txt", None) if "Liquid" in l and "error" in l.lower()]
+probs += [f"selector: {l.strip()}" for l in lines("chg.txt", None) if l.strip() and not l.startswith("CARGADORES OK") and not l.startswith("chg:")]
 _sp = lines("spacing.txt", None)
 probs += [f"espacios: {l.strip()}" for l in _sp if re.match(r"^\d+px /", l.strip())]
 if _sp and not any(l.startswith(("ESPACIADO OK", "ESPACIADO:")) for l in _sp): probs.append("espacios: el script no terminó o quedó ciego: " + " ".join(_sp[:2])[:160])
@@ -177,14 +179,14 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "liquid") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "liquid", "chg") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
     if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas", "spacing": "espacios", "liquid": "liquid"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas", "spacing": "espacios", "liquid": "liquid", "chg": "selector"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
     end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done ", "vacios": "done vacios"}.get(f)
