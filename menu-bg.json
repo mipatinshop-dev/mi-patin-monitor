@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Части",
+  "href": "/bg/collections",
+  "groups": [
+   {
+    "label": "КОЛЕЛА, ГУМИ И ВЪТРЕШНИ ГУМИ",
+    "href": "/bg/collections/ruedas",
+    "kids": [
+     {
+      "label": "Гума",
+      "href": "/bg/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Плътна гума",
+      "href": "/bg/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Вътрешна гума",
+      "href": "/bg/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Джанта",
+      "href": "/bg/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "СПИРАЧКИ",
+    "href": "/bg/collections/frenos",
+    "kids": [
+     {
+      "label": "Спирачен диск",
+      "href": "/bg/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Спирачна накладка",
+      "href": "/bg/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Спирачна ръкохватка",
+      "href": "/bg/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Спирачен апарат и държач",
+      "href": "/bg/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Комплект спирачки",
+      "href": "/bg/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "БАТЕРИИ И BMS",
+    "href": "/bg/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Батерия",
+      "href": "/bg/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/bg/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Порт за зареждане",
+      "href": "/bg/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Свързващ кабел за батерия",
+      "href": "/bg/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ЕЛЕКТРОНИКА",
+    "href": "/bg/collections/electronica",
+    "kids": [
+     {
+      "label": "Контролер",
+      "href": "/bg/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Дисплей",
+      "href": "/bg/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Газ и PAS сензор",
+      "href": "/bg/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Бутонен панел",
+      "href": "/bg/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Бус кабел и аксесоари",
+      "href": "/bg/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "ДВИГАТЕЛИ",
+    "href": "/bg/collections/motor",
+    "kids": [
+     {
+      "label": "Двигател",
+      "href": "/bg/collections/motor/sub-motor"
+     },
+     {
+      "label": "Платка с датчик на Хол",
+      "href": "/bg/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Кабел за двигател",
+      "href": "/bg/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "ОКАЧВАНЕ",
+    "href": "/bg/collections/suspension",
+    "kids": [
+     {
+      "label": "Вилка с окачване",
+      "href": "/bg/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Твърда вилка",
+      "href": "/bg/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Амортисьор",
+      "href": "/bg/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Рамо на окачването",
+      "href": "/bg/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "МЕХАНИКА",
+    "href": "/bg/collections/mecanica",
+    "kids": [
+     {
+      "label": "Калник",
+      "href": "/bg/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Кормилна колона и аксесоари",
+      "href": "/bg/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Механизъм за сгъване и аксесоари",
+      "href": "/bg/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Кормила",
+      "href": "/bg/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Степенка",
+      "href": "/bg/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Крепежни елементи",
+      "href": "/bg/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "КОНСУМАТИВИ И ИНСТРУМЕНТИ",
+    "href": "/bg/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Инструмент",
+      "href": "/bg/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Конектор",
+      "href": "/bg/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Ръчни помпи",
+      "href": "/bg/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Термосвиваеми тръбички",
+      "href": "/bg/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Лепенки и изолирбанд",
+      "href": "/bg/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "ПО ПРОБЛЕМ",
+    "href": "/bg/collections",
+    "kids": [
+     {
+      "label": "Спукана или износена гума",
+      "href": "/bg/collections/ruedas"
+     },
+     {
+      "label": "Не се зарежда",
+      "href": "/bg/collections/cargadores"
+     },
+     {
+      "label": "Спира зле",
+      "href": "/bg/collections/frenos"
+     },
+     {
+      "label": "Не се включва или дава грешка",
+      "href": "/bg/collections/electronica"
+     },
+     {
+      "label": "Батерията издържа малко",
+      "href": "/bg/collections/baterias-bms"
+     },
+     {
+      "label": "Хлабина или шумове",
+      "href": "/bg/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Зарядни",
+  "href": "/bg/collections/cargadores",
+  "groups": [
+   {
+    "label": "Базови",
+    "href": "/bg/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Мощни",
+    "href": "/bg/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/bg/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Адаптери",
+    "href": "/bg/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Аксесоари",
+  "href": "/bg/collections/accesorios",
+  "groups": [
+   {
+    "label": "КАСКИ И СВЕТЛООТРАЗИТЕЛНИ ЖИЛЕТКИ",
+    "href": "/bg/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Каски",
+      "href": "/bg/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Жилетки и светлоотразители",
+      "href": "/bg/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Протектори",
+      "href": "/bg/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "СТИЛ",
+    "href": "/bg/collections/estilo",
+    "kids": [
+     {
+      "label": "Червен",
+      "href": "/bg/collections/estilo-rojo"
+     },
+     {
+      "label": "Син",
+      "href": "/bg/collections/estilo-azul"
+     },
+     {
+      "label": "Сребрист",
+      "href": "/bg/collections/estilo-plata"
+     },
+     {
+      "label": "Жълт",
+      "href": "/bg/collections/estilo-amarillo"
+     },
+     {
+      "label": "Зелен",
+      "href": "/bg/collections/estilo-verde"
+     },
+     {
+      "label": "Оранжев",
+      "href": "/bg/collections/estilo-naranja"
+     },
+     {
+      "label": "Бял",
+      "href": "/bg/collections/estilo-blanco"
+     },
+     {
+      "label": "Лилав",
+      "href": "/bg/collections/estilo-violeta"
+     },
+     {
+      "label": "Многоцветен",
+      "href": "/bg/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Тротинетки",
+  "href": "/bg/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Е-велосипеди",
+  "href": "/bg/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/bg/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Сгъваеми велосипеди",
+    "href": "/bg/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Градски велосипеди",
+    "href": "/bg/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Планински велосипеди",
+    "href": "/bg/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Резервни части за електрически велосипед",
+    "href": "/bg/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Блог",
+  "href": "/bg/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Помощ",
+  "href": "/bg/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

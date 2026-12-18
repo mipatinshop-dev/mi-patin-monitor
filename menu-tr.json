@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Yedek parçalar",
+  "href": "/tr/collections",
+  "groups": [
+   {
+    "label": "TEKERLEKLER, LASTİKLER VE İÇ LASTİKLER",
+    "href": "/tr/collections/ruedas",
+    "kids": [
+     {
+      "label": "Lastik",
+      "href": "/tr/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Dolgu lastik",
+      "href": "/tr/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "İç lastik",
+      "href": "/tr/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Jant",
+      "href": "/tr/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "FRENLER",
+    "href": "/tr/collections/frenos",
+    "kids": [
+     {
+      "label": "Fren diski",
+      "href": "/tr/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Fren balatası",
+      "href": "/tr/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Fren kolu",
+      "href": "/tr/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Kaliper ve braket",
+      "href": "/tr/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Fren kiti",
+      "href": "/tr/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "PİLLER VE BMS",
+    "href": "/tr/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Pil",
+      "href": "/tr/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/tr/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Şarj portu",
+      "href": "/tr/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Pil bağlantı kablosu",
+      "href": "/tr/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELEKTRONİK",
+    "href": "/tr/collections/electronica",
+    "kids": [
+     {
+      "label": "Kontrolcü",
+      "href": "/tr/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Ekran / Display",
+      "href": "/tr/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Gaz kolu ve PAS sensörü",
+      "href": "/tr/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Düğme paneli",
+      "href": "/tr/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Bus kablosu ve aksesuarlar",
+      "href": "/tr/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTORLAR",
+    "href": "/tr/collections/motor",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/tr/collections/motor/sub-motor"
+     },
+     {
+      "label": "Hall sensörü kartı",
+      "href": "/tr/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Motor kablosu",
+      "href": "/tr/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "SÜSPANSİYON",
+    "href": "/tr/collections/suspension",
+    "kids": [
+     {
+      "label": "Süspansiyonlu çatal",
+      "href": "/tr/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Rijit çatal",
+      "href": "/tr/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Amortisör",
+      "href": "/tr/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Süspansiyon kolu",
+      "href": "/tr/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MEKANİK",
+    "href": "/tr/collections/mecanica",
+    "kids": [
+     {
+      "label": "Çamurluk",
+      "href": "/tr/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Direksiyon direği ve aksesuarlar",
+      "href": "/tr/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Katlama mekanizması ve aksesuarlar",
+      "href": "/tr/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Gidonlar",
+      "href": "/tr/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Yan ayak",
+      "href": "/tr/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Cıvata ve somunlar",
+      "href": "/tr/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "SARF MALZEMELERİ VE ALETLER",
+    "href": "/tr/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Alet",
+      "href": "/tr/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Konnektör",
+      "href": "/tr/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "El pompaları",
+      "href": "/tr/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Isıyla daralan makaron",
+      "href": "/tr/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Bant ve izolasyon bandı",
+      "href": "/tr/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "SORUNA GÖRE",
+    "href": "/tr/collections",
+    "kids": [
+     {
+      "label": "Patlak veya aşınmış lastik",
+      "href": "/tr/collections/ruedas"
+     },
+     {
+      "label": "Şarj olmuyor",
+      "href": "/tr/collections/cargadores"
+     },
+     {
+      "label": "Fren tutmuyor",
+      "href": "/tr/collections/frenos"
+     },
+     {
+      "label": "Açılmıyor veya hata veriyor",
+      "href": "/tr/collections/electronica"
+     },
+     {
+      "label": "Pil çabuk bitiyor",
+      "href": "/tr/collections/baterias-bms"
+     },
+     {
+      "label": "Gevşeklik veya ses",
+      "href": "/tr/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Şarj cihazları",
+  "href": "/tr/collections/cargadores",
+  "groups": [
+   {
+    "label": "Temel",
+    "href": "/tr/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Yüksek güç",
+    "href": "/tr/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/tr/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adaptörler",
+    "href": "/tr/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Aksesuarlar",
+  "href": "/tr/collections/accesorios",
+  "groups": [
+   {
+    "label": "KASKLAR VE REFLEKTÖRLÜ YELEKLER",
+    "href": "/tr/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Kasklar",
+      "href": "/tr/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Yelekler ve reflektörler",
+      "href": "/tr/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Koruyucular",
+      "href": "/tr/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STİL",
+    "href": "/tr/collections/estilo",
+    "kids": [
+     {
+      "label": "Kırmızı",
+      "href": "/tr/collections/estilo-rojo"
+     },
+     {
+      "label": "Mavi",
+      "href": "/tr/collections/estilo-azul"
+     },
+     {
+      "label": "Gümüş",
+      "href": "/tr/collections/estilo-plata"
+     },
+     {
+      "label": "Sarı",
+      "href": "/tr/collections/estilo-amarillo"
+     },
+     {
+      "label": "Yeşil",
+      "href": "/tr/collections/estilo-verde"
+     },
+     {
+      "label": "Turuncu",
+      "href": "/tr/collections/estilo-naranja"
+     },
+     {
+      "label": "Beyaz",
+      "href": "/tr/collections/estilo-blanco"
+     },
+     {
+      "label": "Mor",
+      "href": "/tr/collections/estilo-violeta"
+     },
+     {
+      "label": "Çok renkli",
+      "href": "/tr/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Elektrikli scooterlar",
+  "href": "/tr/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Elektrikli bisikletler",
+  "href": "/tr/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/tr/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Katlanır bisikletler",
+    "href": "/tr/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Şehir bisikletleri",
+    "href": "/tr/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Dağ bisikletleri",
+    "href": "/tr/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Elektrikli bisiklet yedek parçaları",
+    "href": "/tr/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/tr/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Yardım",
+  "href": "/tr/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

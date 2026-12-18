@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Piese de schimb",
+  "href": "/ro/collections",
+  "groups": [
+   {
+    "label": "ROȚI, ANVELOPE ȘI CAMERE",
+    "href": "/ro/collections/ruedas",
+    "kids": [
+     {
+      "label": "Anvelopă",
+      "href": "/ro/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Roată plină",
+      "href": "/ro/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Cameră",
+      "href": "/ro/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Jantă",
+      "href": "/ro/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "FRÂNE",
+    "href": "/ro/collections/frenos",
+    "kids": [
+     {
+      "label": "Disc de frână",
+      "href": "/ro/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Placuță de frână",
+      "href": "/ro/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Manetă de frână",
+      "href": "/ro/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Etrier și suport",
+      "href": "/ro/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Kit frâne",
+      "href": "/ro/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "BATERII ȘI BMS",
+    "href": "/ro/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Baterie",
+      "href": "/ro/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/ro/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Port de încărcare",
+      "href": "/ro/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Cablu de conexiune baterie",
+      "href": "/ro/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELECTRONICĂ",
+    "href": "/ro/collections/electronica",
+    "kids": [
+     {
+      "label": "Controler",
+      "href": "/ro/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Display",
+      "href": "/ro/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Accelerație și senzor PAS",
+      "href": "/ro/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Panou butoane",
+      "href": "/ro/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Cablu bus și accesorii",
+      "href": "/ro/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTOARE",
+    "href": "/ro/collections/motor",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/ro/collections/motor/sub-motor"
+     },
+     {
+      "label": "Placă senzor Hall",
+      "href": "/ro/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Cablu motor",
+      "href": "/ro/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "SUSPENSIE",
+    "href": "/ro/collections/suspension",
+    "kids": [
+     {
+      "label": "Furcă cu suspensie",
+      "href": "/ro/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Furcă rigidă",
+      "href": "/ro/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Amortizor",
+      "href": "/ro/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Braț de suspensie",
+      "href": "/ro/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MECANICĂ",
+    "href": "/ro/collections/mecanica",
+    "kids": [
+     {
+      "label": "Apărătoare noroi",
+      "href": "/ro/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Coloană și accesorii",
+      "href": "/ro/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Mecanism de pliere și accesorii",
+      "href": "/ro/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Ghidoane",
+      "href": "/ro/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Suport lateral",
+      "href": "/ro/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Șuruburi și piulițe",
+      "href": "/ro/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "CONSUMABILE ȘI UNELTE",
+    "href": "/ro/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Unealtă",
+      "href": "/ro/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Conector",
+      "href": "/ro/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Pompe manuale",
+      "href": "/ro/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Tub termocontractibil",
+      "href": "/ro/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Bandă adezivă și izolatoare",
+      "href": "/ro/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "DUPĂ PROBLEMĂ",
+    "href": "/ro/collections",
+    "kids": [
+     {
+      "label": "Pană sau anvelopă uzată",
+      "href": "/ro/collections/ruedas"
+     },
+     {
+      "label": "Nu se încarcă",
+      "href": "/ro/collections/cargadores"
+     },
+     {
+      "label": "Frânează prost",
+      "href": "/ro/collections/frenos"
+     },
+     {
+      "label": "Nu pornește sau dă eroare",
+      "href": "/ro/collections/electronica"
+     },
+     {
+      "label": "Bateria ține puțin",
+      "href": "/ro/collections/baterias-bms"
+     },
+     {
+      "label": "Joc sau zgomote",
+      "href": "/ro/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Încărcătoare",
+  "href": "/ro/collections/cargadores",
+  "groups": [
+   {
+    "label": "De bază",
+    "href": "/ro/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Putere mare",
+    "href": "/ro/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/ro/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adaptoare",
+    "href": "/ro/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Accesorii",
+  "href": "/ro/collections/accesorios",
+  "groups": [
+   {
+    "label": "CĂȘTI ȘI VESTE REFLECTORIZANTE",
+    "href": "/ro/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Căști",
+      "href": "/ro/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Veste și reflectorizante",
+      "href": "/ro/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Protecții",
+      "href": "/ro/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STIL",
+    "href": "/ro/collections/estilo",
+    "kids": [
+     {
+      "label": "Roșu",
+      "href": "/ro/collections/estilo-rojo"
+     },
+     {
+      "label": "Albastru",
+      "href": "/ro/collections/estilo-azul"
+     },
+     {
+      "label": "Argintiu",
+      "href": "/ro/collections/estilo-plata"
+     },
+     {
+      "label": "Galben",
+      "href": "/ro/collections/estilo-amarillo"
+     },
+     {
+      "label": "Verde",
+      "href": "/ro/collections/estilo-verde"
+     },
+     {
+      "label": "Portocaliu",
+      "href": "/ro/collections/estilo-naranja"
+     },
+     {
+      "label": "Alb",
+      "href": "/ro/collections/estilo-blanco"
+     },
+     {
+      "label": "Violet",
+      "href": "/ro/collections/estilo-violeta"
+     },
+     {
+      "label": "Multicolor",
+      "href": "/ro/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Trotinete",
+  "href": "/ro/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Biciclete electrice",
+  "href": "/ro/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/ro/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Biciclete pliabile",
+    "href": "/ro/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Biciclete urbane",
+    "href": "/ro/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Biciclete de munte",
+    "href": "/ro/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Piese de schimb pentru bicicletă electrică",
+    "href": "/ro/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/ro/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Ajutor",
+  "href": "/ro/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

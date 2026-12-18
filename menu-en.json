@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Spare parts",
+  "href": "/en/collections",
+  "groups": [
+   {
+    "label": "WHEELS, TYRES AND INNER TUBES",
+    "href": "/en/collections/ruedas",
+    "kids": [
+     {
+      "label": "Tyre",
+      "href": "/en/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Solid tyre",
+      "href": "/en/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Inner tube",
+      "href": "/en/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Rim",
+      "href": "/en/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "BRAKES",
+    "href": "/en/collections/frenos",
+    "kids": [
+     {
+      "label": "Brake disc",
+      "href": "/en/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Brake pad",
+      "href": "/en/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Brake lever",
+      "href": "/en/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Caliper and bracket",
+      "href": "/en/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Brake kit",
+      "href": "/en/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "BATTERIES AND BMS",
+    "href": "/en/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Battery",
+      "href": "/en/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/en/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Charging port",
+      "href": "/en/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Battery connection cable",
+      "href": "/en/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELECTRONICS",
+    "href": "/en/collections/electronica",
+    "kids": [
+     {
+      "label": "Controller",
+      "href": "/en/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Display",
+      "href": "/en/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Throttle and PAS sensor",
+      "href": "/en/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Button panel",
+      "href": "/en/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Bus cable and accessories",
+      "href": "/en/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTORS",
+    "href": "/en/collections/motor",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/en/collections/motor/sub-motor"
+     },
+     {
+      "label": "Hall sensor board",
+      "href": "/en/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Motor cable",
+      "href": "/en/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "SUSPENSION",
+    "href": "/en/collections/suspension",
+    "kids": [
+     {
+      "label": "Suspension fork",
+      "href": "/en/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Rigid fork",
+      "href": "/en/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Shock absorber",
+      "href": "/en/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Suspension arm",
+      "href": "/en/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MECHANICAL PARTS",
+    "href": "/en/collections/mecanica",
+    "kids": [
+     {
+      "label": "Mudguard",
+      "href": "/en/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Stem and accessories",
+      "href": "/en/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Folding mechanism and accessories",
+      "href": "/en/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Handlebars",
+      "href": "/en/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Kickstand",
+      "href": "/en/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Screws and bolts",
+      "href": "/en/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "CONSUMABLES AND TOOLS",
+    "href": "/en/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Tool",
+      "href": "/en/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Connector",
+      "href": "/en/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Hand pumps",
+      "href": "/en/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Heat-shrink tubing",
+      "href": "/en/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Adhesive and insulating tape",
+      "href": "/en/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "BY PROBLEM",
+    "href": "/en/collections",
+    "kids": [
+     {
+      "label": "Puncture or worn tyre",
+      "href": "/en/collections/ruedas"
+     },
+     {
+      "label": "Won't charge",
+      "href": "/en/collections/cargadores"
+     },
+     {
+      "label": "Brakes poorly",
+      "href": "/en/collections/frenos"
+     },
+     {
+      "label": "Won't turn on or shows error",
+      "href": "/en/collections/electronica"
+     },
+     {
+      "label": "Short battery life",
+      "href": "/en/collections/baterias-bms"
+     },
+     {
+      "label": "Play or noises",
+      "href": "/en/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Chargers",
+  "href": "/en/collections/cargadores",
+  "groups": [
+   {
+    "label": "Basic",
+    "href": "/en/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "High power",
+    "href": "/en/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/en/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adapters",
+    "href": "/en/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Accessories",
+  "href": "/en/collections/accesorios",
+  "groups": [
+   {
+    "label": "HELMETS AND REFLECTIVE VESTS",
+    "href": "/en/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Helmets",
+      "href": "/en/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Vests & reflective",
+      "href": "/en/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Protection",
+      "href": "/en/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STYLE",
+    "href": "/en/collections/estilo",
+    "kids": [
+     {
+      "label": "Red",
+      "href": "/en/collections/estilo-rojo"
+     },
+     {
+      "label": "Blue",
+      "href": "/en/collections/estilo-azul"
+     },
+     {
+      "label": "Silver",
+      "href": "/en/collections/estilo-plata"
+     },
+     {
+      "label": "Yellow",
+      "href": "/en/collections/estilo-amarillo"
+     },
+     {
+      "label": "Green",
+      "href": "/en/collections/estilo-verde"
+     },
+     {
+      "label": "Orange",
+      "href": "/en/collections/estilo-naranja"
+     },
+     {
+      "label": "White",
+      "href": "/en/collections/estilo-blanco"
+     },
+     {
+      "label": "Purple",
+      "href": "/en/collections/estilo-violeta"
+     },
+     {
+      "label": "Multicolour",
+      "href": "/en/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Electric scooters",
+  "href": "/en/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Electric bikes",
+  "href": "/en/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/en/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Folding bikes",
+    "href": "/en/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Urban bikes",
+    "href": "/en/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Mountain bikes",
+    "href": "/en/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "E-bike spare parts",
+    "href": "/en/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/en/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Help",
+  "href": "/en/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

@@ -1,0 +1,368 @@
+[
+ {
+  "label": "قطع الغيار",
+  "href": "/ar/collections",
+  "groups": [
+   {
+    "label": "العجلات والإطارات والأنابيب الداخلية",
+    "href": "/ar/collections/ruedas",
+    "kids": [
+     {
+      "label": "إطار",
+      "href": "/ar/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "إطار مصمت",
+      "href": "/ar/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "أنبوب داخلي",
+      "href": "/ar/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "جنط",
+      "href": "/ar/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "الفرامل",
+    "href": "/ar/collections/frenos",
+    "kids": [
+     {
+      "label": "قرص الفرامل",
+      "href": "/ar/collections/frenos/sub-disco"
+     },
+     {
+      "label": "وسادة الفرامل",
+      "href": "/ar/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "ذراع الفرامل",
+      "href": "/ar/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "الكاليبر والحامل",
+      "href": "/ar/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "طقم الفرامل",
+      "href": "/ar/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "البطاريات وBMS",
+    "href": "/ar/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "البطارية",
+      "href": "/ar/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/ar/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "منفذ الشحن",
+      "href": "/ar/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "كابل توصيل البطارية",
+      "href": "/ar/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "الإلكترونيات",
+    "href": "/ar/collections/electronica",
+    "kids": [
+     {
+      "label": "وحدة التحكم",
+      "href": "/ar/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "الشاشة",
+      "href": "/ar/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "المسرّع وحساس PAS",
+      "href": "/ar/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "لوحة الأزرار",
+      "href": "/ar/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "كابل الناقل (Bus) والملحقات",
+      "href": "/ar/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "المحركات",
+    "href": "/ar/collections/motor",
+    "kids": [
+     {
+      "label": "المحرك",
+      "href": "/ar/collections/motor/sub-motor"
+     },
+     {
+      "label": "لوحة حساس هول",
+      "href": "/ar/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "كابل المحرك",
+      "href": "/ar/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "نظام التعليق",
+    "href": "/ar/collections/suspension",
+    "kids": [
+     {
+      "label": "شوكة التعليق",
+      "href": "/ar/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "شوكة صلبة",
+      "href": "/ar/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "ممتص الصدمات",
+      "href": "/ar/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "ذراع التعليق",
+      "href": "/ar/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "الأجزاء الميكانيكية",
+    "href": "/ar/collections/mecanica",
+    "kids": [
+     {
+      "label": "الرفرف",
+      "href": "/ar/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "العمود والملحقات",
+      "href": "/ar/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "آلية الطي والملحقات",
+      "href": "/ar/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "المقاود",
+      "href": "/ar/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "حامل الركن",
+      "href": "/ar/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "البراغي والصواميل",
+      "href": "/ar/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "المستهلكات والأدوات",
+    "href": "/ar/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "أداة",
+      "href": "/ar/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "موصّل",
+      "href": "/ar/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "مضخات هواء يدوية",
+      "href": "/ar/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "أنبوب انكماشي حراري",
+      "href": "/ar/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "شريط لاصق وشريط عازل",
+      "href": "/ar/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "حسب المشكلة",
+    "href": "/ar/collections",
+    "kids": [
+     {
+      "label": "ثقب أو إطار مهترئ",
+      "href": "/ar/collections/ruedas"
+     },
+     {
+      "label": "لا يشحن",
+      "href": "/ar/collections/cargadores"
+     },
+     {
+      "label": "الفرامل ضعيفة",
+      "href": "/ar/collections/frenos"
+     },
+     {
+      "label": "لا يعمل أو يظهر خطأ",
+      "href": "/ar/collections/electronica"
+     },
+     {
+      "label": "البطارية لا تدوم طويلاً",
+      "href": "/ar/collections/baterias-bms"
+     },
+     {
+      "label": "رخاوة أو أصوات",
+      "href": "/ar/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "الشواحن",
+  "href": "/ar/collections/cargadores",
+  "groups": [
+   {
+    "label": "أساسية",
+    "href": "/ar/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "عالية القدرة",
+    "href": "/ar/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/ar/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "المحولات",
+    "href": "/ar/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "الإكسسوارات",
+  "href": "/ar/collections/accesorios",
+  "groups": [
+   {
+    "label": "الخوذ والسترات العاكسة",
+    "href": "/ar/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "خوذ",
+      "href": "/ar/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "سترات وعاكسات",
+      "href": "/ar/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "حماية",
+      "href": "/ar/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "الستايل",
+    "href": "/ar/collections/estilo",
+    "kids": [
+     {
+      "label": "أحمر",
+      "href": "/ar/collections/estilo-rojo"
+     },
+     {
+      "label": "أزرق",
+      "href": "/ar/collections/estilo-azul"
+     },
+     {
+      "label": "فضي",
+      "href": "/ar/collections/estilo-plata"
+     },
+     {
+      "label": "أصفر",
+      "href": "/ar/collections/estilo-amarillo"
+     },
+     {
+      "label": "أخضر",
+      "href": "/ar/collections/estilo-verde"
+     },
+     {
+      "label": "برتقالي",
+      "href": "/ar/collections/estilo-naranja"
+     },
+     {
+      "label": "أبيض",
+      "href": "/ar/collections/estilo-blanco"
+     },
+     {
+      "label": "بنفسجي",
+      "href": "/ar/collections/estilo-violeta"
+     },
+     {
+      "label": "متعدد الألوان",
+      "href": "/ar/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "سكوترات كهربائية",
+  "href": "/ar/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "الدراجات الكهربائية",
+  "href": "/ar/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/ar/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "دراجات قابلة للطي",
+    "href": "/ar/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "دراجات المدينة",
+    "href": "/ar/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "دراجات الجبال",
+    "href": "/ar/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "قطع غيار للدراجة الكهربائية",
+    "href": "/ar/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "المدونة",
+  "href": "/ar/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "المساعدة",
+  "href": "/ar/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

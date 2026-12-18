@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Ανταλλακτικά",
+  "href": "/el/collections",
+  "groups": [
+   {
+    "label": "ΤΡΟΧΟΙ, ΕΛΑΣΤΙΚΑ ΚΑΙ ΣΑΜΠΡΕΛΕΣ",
+    "href": "/el/collections/ruedas",
+    "kids": [
+     {
+      "label": "Ελαστικό",
+      "href": "/el/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Συμπαγές ελαστικό",
+      "href": "/el/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Σαμπρέλα",
+      "href": "/el/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Ζάντα",
+      "href": "/el/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "ΦΡΕΝΑ",
+    "href": "/el/collections/frenos",
+    "kids": [
+     {
+      "label": "Δίσκος φρένου",
+      "href": "/el/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Τακάκι φρένου",
+      "href": "/el/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Μανέτα φρένου",
+      "href": "/el/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Δαγκάνα και βάση",
+      "href": "/el/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Κιτ φρένων",
+      "href": "/el/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "ΜΠΑΤΑΡΙΕΣ ΚΑΙ BMS",
+    "href": "/el/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Μπαταρία",
+      "href": "/el/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/el/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Θύρα φόρτισης",
+      "href": "/el/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Καλώδιο σύνδεσης μπαταρίας",
+      "href": "/el/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ΗΛΕΚΤΡΟΝΙΚΑ",
+    "href": "/el/collections/electronica",
+    "kids": [
+     {
+      "label": "Ελεγκτής",
+      "href": "/el/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Οθόνη / Display",
+      "href": "/el/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Γκάζι και αισθητήρας PAS",
+      "href": "/el/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Πλήκτρα ελέγχου",
+      "href": "/el/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Καλώδιο bus και αξεσουάρ",
+      "href": "/el/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "ΚΙΝΗΤΗΡΕΣ",
+    "href": "/el/collections/motor",
+    "kids": [
+     {
+      "label": "Κινητήρας",
+      "href": "/el/collections/motor/sub-motor"
+     },
+     {
+      "label": "Πλακέτα αισθητήρα Hall",
+      "href": "/el/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Καλώδιο κινητήρα",
+      "href": "/el/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "ΑΝΑΡΤΗΣΗ",
+    "href": "/el/collections/suspension",
+    "kids": [
+     {
+      "label": "Πιρούνι ανάρτησης",
+      "href": "/el/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Άκαμπτο πιρούνι",
+      "href": "/el/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Αμορτισέρ",
+      "href": "/el/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Βραχίονας ανάρτησης",
+      "href": "/el/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "ΜΗΧΑΝΙΚΑ",
+    "href": "/el/collections/mecanica",
+    "kids": [
+     {
+      "label": "Φτερό",
+      "href": "/el/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Κολόνα και αξεσουάρ",
+      "href": "/el/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Μηχανισμός αναδίπλωσης και αξεσουάρ",
+      "href": "/el/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Τιμόνια",
+      "href": "/el/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Βάση στάθμευσης",
+      "href": "/el/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Βίδες και παξιμάδια",
+      "href": "/el/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "ΑΝΑΛΩΣΙΜΑ ΚΑΙ ΕΡΓΑΛΕΙΑ",
+    "href": "/el/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Εργαλείο",
+      "href": "/el/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Βύσμα",
+      "href": "/el/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Χειροκίνητες τρόμπες",
+      "href": "/el/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Θερμοσυστελλόμενος σωλήνας",
+      "href": "/el/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Αυτοκόλλητη και μονωτική ταινία",
+      "href": "/el/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "ΑΝΑ ΠΡΟΒΛΗΜΑ",
+    "href": "/el/collections",
+    "kids": [
+     {
+      "label": "Τρύπημα ή φθαρμένο ελαστικό",
+      "href": "/el/collections/ruedas"
+     },
+     {
+      "label": "Δεν φορτίζει",
+      "href": "/el/collections/cargadores"
+     },
+     {
+      "label": "Φρενάρει άσχημα",
+      "href": "/el/collections/frenos"
+     },
+     {
+      "label": "Δεν ανάβει ή δείχνει σφάλμα",
+      "href": "/el/collections/electronica"
+     },
+     {
+      "label": "Η μπαταρία διαρκεί λίγο",
+      "href": "/el/collections/baterias-bms"
+     },
+     {
+      "label": "Χαλαρότητα ή θόρυβοι",
+      "href": "/el/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Φορτιστές",
+  "href": "/el/collections/cargadores",
+  "groups": [
+   {
+    "label": "Βασικοί",
+    "href": "/el/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Υψηλής ισχύος",
+    "href": "/el/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/el/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Αντάπτορες",
+    "href": "/el/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Αξεσουάρ",
+  "href": "/el/collections/accesorios",
+  "groups": [
+   {
+    "label": "ΚΡΑΝΗ ΚΑΙ ΑΝΑΚΛΑΣΤΙΚΑ ΓΙΛΕΚΑ",
+    "href": "/el/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Κράνη",
+      "href": "/el/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Γιλέκα και ανακλαστικά",
+      "href": "/el/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Προστατευτικά",
+      "href": "/el/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "ΣΤΥΛ",
+    "href": "/el/collections/estilo",
+    "kids": [
+     {
+      "label": "Κόκκινο",
+      "href": "/el/collections/estilo-rojo"
+     },
+     {
+      "label": "Μπλε",
+      "href": "/el/collections/estilo-azul"
+     },
+     {
+      "label": "Ασημί",
+      "href": "/el/collections/estilo-plata"
+     },
+     {
+      "label": "Κίτρινο",
+      "href": "/el/collections/estilo-amarillo"
+     },
+     {
+      "label": "Πράσινο",
+      "href": "/el/collections/estilo-verde"
+     },
+     {
+      "label": "Πορτοκαλί",
+      "href": "/el/collections/estilo-naranja"
+     },
+     {
+      "label": "Λευκό",
+      "href": "/el/collections/estilo-blanco"
+     },
+     {
+      "label": "Μοβ",
+      "href": "/el/collections/estilo-violeta"
+     },
+     {
+      "label": "Πολύχρωμο",
+      "href": "/el/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Ηλεκτρικά πατίνια",
+  "href": "/el/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Ηλεκτρικά ποδήλατα",
+  "href": "/el/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/el/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Πτυσσόμενα ποδήλατα",
+    "href": "/el/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Αστικά ποδήλατα",
+    "href": "/el/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Ποδήλατα βουνού",
+    "href": "/el/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Ανταλλακτικά για ηλεκτρικό ποδήλατο",
+    "href": "/el/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/el/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Βοήθεια",
+  "href": "/el/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]
