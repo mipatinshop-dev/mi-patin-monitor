@@ -16,6 +16,8 @@ PV = os.environ.get("PREVIEW_THEME_ID", "").strip()
 UA = "Mozilla/5.0 (compatible; mp-livecheck/1.1)"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC = os.path.join(HERE, "menu_aprobado.json")
+# palabras idénticas al español que son correctas en ese idioma (pt/it comparten raíz); NO ampliar sin comprobarlo en la tienda
+IGUAL = {"pt": {"adaptadores", "básicos", "conector", "estilo", "por problema", "verde"}, "it": {"verde"}}
 
 
 def get(path, tries=4):
@@ -85,6 +87,8 @@ def main():
         if len(T) != len(F):
             errs.append(f"[{lang}] el menú tiene {len(T)} entradas y el español {len(F)}: falta o sobra algo"); continue
         for (pe, le, he), (pt, lt, ht) in zip(F, T):
+            if le.strip().lower() in IGUAL.get(lang, ()):
+                continue   # palabra que se escribe igual en ese idioma (comprobado en el sitio vivo 18.12)
             if lt.strip().lower() == le.strip().lower() and re.search(r"[a-záéíóúñ]{3}", le.lower()) and le.lower() not in keep \
                     and not any(w in le.lower() for w in keep if len(w) >= 3):
                 errs.append(f"[{lang}] menú sin traducir: «{pe}»")
