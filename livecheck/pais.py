@@ -133,6 +133,27 @@ def spain_words(h, cc, lang, path):
         BLOG.setdefault((path, w, ctx[:90]), []).append(f"{cc}·{lang}")
 
 
+VERIFIED = {  # facts checked against official sources (rsa.ie, gesetze-im-internet.de eKFV, 18.12.2026): must not drift
+    "IE": {"casco": "todos", "reflectante": "siempre"},   # RSA: helmet + hi-vis for ALL e-scooter users from 4-9-2026
+    "DE": {"casco": "no"},                                # eKFV: no helmet duty
+}
+
+
+def check_normativa_file():
+    import datetime
+    for cc, n in NORMA.items():
+        if n.get("fiabilidad") == "alta":
+            if not str(n.get("fuente", "")).startswith("http") or not n.get("verificado"):
+                errs.append(f"normativa.json {cc}: fiabilidad alta sin fuente https o sin fecha «verificado»")
+            else:
+                age = (datetime.date.today() - datetime.date.fromisoformat(n["verificado"])).days
+                if age > 120: warns.append(f"normativa.json {cc}: verificado hace {age} días, revisar la fuente")
+    for cc, want in VERIFIED.items():
+        for k, v in want.items():
+            if NORMA.get(cc, {}).get(k) != v:
+                errs.append(f"normativa.json {cc}.{k} = {NORMA.get(cc, {}).get(k)!r}, verificado en fuente oficial: {v!r}")
+
+
 def check_law_blocks():
     o = session("ES", "es")
     h = page(o, "ES", "es", "/")
@@ -217,7 +238,7 @@ def check_data():
 
 if __name__ == "__main__":
     t0 = time.time()
-    check_law_blocks(); check_spain_other_langs(); check_other_countries(); n = check_data()
+    check_normativa_file(); check_law_blocks(); check_spain_other_langs(); check_other_countries(); n = check_data()
     for (p, w, ctx), who in HITS.items():
         errs.append(f"{p}: «{w}» fuera de España en {len(who)} país·idioma ({', '.join(who[:6])}{'…' if len(who) > 6 else ''}) … {ctx} …")
     for (p, w, ctx), who in BLOG.items():
