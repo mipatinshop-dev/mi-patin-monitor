@@ -34,7 +34,7 @@ try {
       await p.waitForTimeout(1500);
       const tid = await p.evaluate(() => String((window.Shopify && Shopify.theme && Shopify.theme.id) || ''));
       if (!r || r.status() !== 200 || (PV && tid !== PV)) { res.error = `SCRIPT CIEGO: ${path} HTTP ${r && r.status()} tema «${tid}»`; code = 2; break; }
-      const found = await p.evaluate(() => {
+      const found = await p.evaluate((EDGES) => {
         const out = [], W = document.documentElement.clientWidth, root = document.querySelector('main') || document.body;
         const vis = (e) => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
         const name = (e) => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
@@ -86,7 +86,7 @@ try {
           if (EDGES && top.length >= 2 && (Math.max(...L) - Math.min(...L) > 2 || Math.max(...R) - Math.min(...R) > 2)) out.push(['BORDES DESIGUALES', top.length + ' bloques', 'izq ' + [...new Set(L)].join('/') + ' der ' + [...new Set(R)].join('/') + ' px']);
         }
         const seen = new Set(); return out.filter(x => { const k = x.join('|'); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 40);
-      });
+      }, EDGES);
       found.forEach(f => res.problems.push(`${w}px ${path}: ${f[0]} ${f[1]} — ${f[2]}`));
     }
     await ctx.close(); if (code) break;
