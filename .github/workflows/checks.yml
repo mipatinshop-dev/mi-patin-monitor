@@ -6,16 +6,20 @@ name: checks
 #                alineación/espacios; run.txt «preview=<id>» = copia de tema (+ comparación visual), «fast» = 4 idiomas
 #   site-check : mi-patin.es (Tilda) en Chrome real: errores, banner cookies, conversiones, Lighthouse (run.txt: check, lighthouse, probe, lab)
 #   tags-check : etiquetas Google/Meta de mi-patin.es
+#   vacios     : (18.12) botones/bloques/grupos de menú vacíos, subtipos y kits que deben funcionar, filas cortadas, espacios,
+#                contraste, precio sin «Precio solo online», bloques más anchos que el móvil, menú (enlaces con productos,
+#                traducciones, menú aprobado), familias sin selector de talla/color, falsos amigos de traducción. 20 idiomas,
+#                390 + 1280. smoke.yml lo lanza solo cuando cambia el tema publicado; fallos → canal de alertas (PR 1).
 #   compat-check : compatibilidad pieza↔modelo, la tienda nunca afirma más que ewheel.es (≈30 min; daily.yml lo lanza los lunes)
 # Resultados: rama out-<herramienta> (un solo commit, se sobrescribe) + artefacto.
 on:
   push:
     branches: [main]
-    paths: ['livecheck/run.txt', 'site-check/run.txt', 'tags-check/run.txt', 'compat-check/run.txt']
+    paths: ['livecheck/run.txt', 'site-check/run.txt', 'tags-check/run.txt', 'compat-check/run.txt', 'vacios/run.txt']
   workflow_dispatch:
     inputs:
-      tool: {description: "livecheck | site-check | tags-check | compat-check", required: true, default: "livecheck"}
-permissions: {contents: write}
+      tool: {description: "livecheck | site-check | tags-check | compat-check | vacios", required: true, default: "livecheck"}
+permissions: {contents: write, issues: write, pull-requests: write}
 jobs:
   pick:
     runs-on: ubuntu-latest
@@ -33,7 +37,7 @@ jobs:
     needs: pick
     if: needs.pick.outputs.tools != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 180   # 18.12: livecheck needs >75 min (cancelled 17.12 17:23, 20:44, 18.12 05:12); public repo = free minutes
     strategy: {fail-fast: false, matrix: {tool: "${{ fromJSON(needs.pick.outputs.tools) }}"}}
     concurrency: {group: "check-${{ matrix.tool }}-${{ github.ref }}", cancel-in-progress: true}
     steps:
@@ -64,8 +68,11 @@ jobs:
           node livecheck/layout.mjs || b=$?
           node livecheck/align.mjs || c=$?
           # R30: constructor de kits en navegador real + reglas (regress.py --scope kit). Necesita los 4 hubs con constructor.
-          PREVIEW=$P node livecheck/kit.mjs livecheck-out > livecheck-out/kit.txt || r=$?
-          PREVIEW=$P python3 livecheck/regress.py livecheck-out/kit-regress --scope kit --kit livecheck-out/kit.json > livecheck-out/kitreg.txt || r=$?
+          # kit builders removed from the hubs on «ag» 18.12 (Alex 10:34): kit check only with a line «kit» in run.txt
+          if grep -qx kit livecheck/run.txt; then
+            PREVIEW=$P node livecheck/kit.mjs livecheck-out > livecheck-out/kit.txt || r=$?
+            PREVIEW=$P python3 livecheck/regress.py livecheck-out/kit-regress --scope kit --kit livecheck-out/kit.json > livecheck-out/kitreg.txt || r=$?
+          fi
           mkdir -p out && cp -r livecheck-out/* out/
           if [ -n "$P" ]; then node livecheck/visual.mjs out/visual 390,1280 es || v=$?; rm -f out/visual/*_live.png out/visual/*_copy.png; fi
           echo "check=$a structure=$s seo=$q pais=$p regress=$r seo_guard=$g layout=$b align=$c visual=$v preview=${P:-live}" | tee out/RESULT.txt
@@ -84,6 +91,36 @@ jobs:
         working-directory: tags-check
         env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'}
         run: npm install --no-audit --no-fund && node tags.mjs; mkdir -p ../out && cp -r ../tags-check-out/* ../out/ 2>/dev/null; true
+      - name: vacios
+        if: matrix.tool == 'vacios'
+        run: |
+          P=$(grep -o 'preview=[0-9]*' vacios/run.txt 2>/dev/null | head -1 | cut -d= -f2); [ -n "$P" ] && export PREVIEW_THEME_ID=$P
+          npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+          mkdir -p out; a=0; m=0; f=0
+          node livecheck/vacios.mjs out > out/vacios.txt || a=$?
+          python3 -I livecheck/menu.py out > out/menu.txt || m=$?
+          FAM_SAMPLE=0 python3 -I livecheck/familias.py out > out/familias.txt || f=$?
+          echo "vacios=$a menu=$m familias=$f preview=${P:-live}" | tee out/RESULT.txt
+          test $a = 0 && test $m = 0 && test $f = 0
+      - name: vacios -> canal de alertas
+        if: failure() && matrix.tool == 'vacios'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          R, T = os.environ["GITHUB_REPOSITORY"], os.environ["GH_TOKEN"]
+          def api(m, p, b=None):
+              q = urllib.request.Request(f"https://api.github.com/repos/{R}{p}", method=m, data=json.dumps(b).encode() if b else None,
+                  headers={"Authorization": f"Bearer {T}", "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(q, timeout=30) as r: return json.loads(r.read() or "null")
+          txt = ""
+          for f in ("vacios.md", "menu.md", "familias.md"):
+              p = os.path.join("out", f)
+              if os.path.exists(p): txt += "".join(l for l in open(p) if not l.startswith("## Avisos"))[:3500] + "\n"
+          pr = [p for p in api("GET", "/pulls?state=open&per_page=50") if p["title"].startswith("Canal de alertas")]
+          if pr: api("POST", f"/issues/{pr[0]['number']}/comments", {"body": "🔴 **Comprobación «vacíos» tras cambio de tema: problemas**\n" + txt[:9000] +
+              f"\n\nInforme completo: rama out-vacios · run https://github.com/{R}/actions/runs/{os.environ.get('GITHUB_RUN_ID')}"})
+          PY
       - name: compat-check
         if: matrix.tool == 'compat-check'
         run: python3 compat-check/compat.py --selftest && python3 compat-check/compat.py out

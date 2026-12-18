@@ -260,12 +260,32 @@ def main():
             tl.o = opener()
         return h, link_status(tl.o, h)
     ok = {}
+    busy = []   # 18.12: 429 = Shopify busy (limit shared by every thread), not a broken link: ask again at the end
     with ThreadPoolExecutor(LINK_WORKERS) as ex:
         for h, st in ex.map(one, ask):
-            if st >= 400 or st == 0:
+            if st == 429:
+                busy.append(h)
+            elif st >= 400 or st == 0:
                 bad.append(f"{h}: HTTP {st}")
             elif st == 200:
                 ok[h] = time.time()
+    for wait in (90, 180):
+        if not busy:
+            break
+        time.sleep(wait)
+        o2, left = opener(), []
+        for h in busy:
+            st = link_status(o2, h)
+            time.sleep(2)
+            if st == 429:
+                left.append(h)
+            elif st >= 400 or st == 0:
+                bad.append(f"{h}: HTTP {st}")
+            elif st == 200:
+                ok[h] = time.time()
+        busy = left
+    if busy:   # still blocks: a link we could not check is not a good link (Alex 18.12: links are always checked)
+        issues.append(f"enlaces NO VERIFICADOS (Shopify respondió 429 tres veces, repetir el gate más tarde): {len(busy)}: " + ", ".join(busy[:5]))
     cache_save(ok)
     issues.extend(f"enlace roto {b}" for b in bad)
     issues.extend(_THEME_BAD)
