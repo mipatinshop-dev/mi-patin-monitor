@@ -4,6 +4,9 @@ the heaviest requests, what loads before LCP, main-thread work, layout-shift cul
 Input: speed-diag/run.txt (or env ARG), lines:
     preview=<theme id>      also measure every URL on the unpublished theme copy (live vs copy table)
     desktop                 add a desktop run
+    html                    also profile the HTML document (weight per section, inline svg/style/script)
+    lang=xx-XX              browser language (default es-ES)
+    nolh                    skip Lighthouse (only the HTML profile)
     /path                   page to measure (default: home, chargers collection, G65 product)
 Output: out/speed-diag.md (+ out/<name>.json with the trimmed data). Branch out-speed-diag."""
 import json, os, re, subprocess, sys
@@ -111,7 +114,7 @@ def report(j, title, name):
     os.remove(f"out/{name}.full.json")
 
 
-for p in paths:
+for p in ([] if "nolh" in lines else paths):
     slug = re.sub(r"[^a-z0-9]+", "-", p.strip("/").lower())[-40:] or "home"
     for form in forms:
         variants = [("vivo", BASE + p)] + ([("copia " + preview, BASE + p + ("&" if "?" in p else "?") + f"preview_theme_id={preview}&pb=0")] if preview else [])
@@ -119,6 +122,46 @@ for p in paths:
             name = f"{slug}-{form}-{'copia' if lab != 'vivo' else 'vivo'}"
             j = run(url, form, name)
             if j: report(j, f"{p} · {form} · {lab}", name)
+
+
+def html_profile(path, url, lab):
+    """Where the HTML weight is: per Shopify section, inline svg / style / script / json, repeated blocks."""
+    import gzip, urllib.request
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; mp-speed-diag/1.0)", "Accept-Language": "es"}), timeout=60).read()
+    except Exception as e:
+        md.append(f"## HTML {path} · {lab}: no se pudo descargar ({e})"); return
+    h = raw.decode("utf-8", "replace"); gz = lambda t: len(gzip.compress(t.encode()))
+    o = [f"## HTML {path} · {lab}: {kb(len(raw))} ({kb(gz(h))} gzip), etiquetas {len(re.findall(r'<[a-zA-Z]', h))}"]
+    def tot(pat): 
+        xs = re.findall(pat, h); return len(xs), sum(len(x) for x in xs), gz("".join(xs))
+    for lab2, pat in (("svg en línea", r"(?s)<svg\b.*?</svg>"), ("<style> en línea", r"(?s)<style\b.*?</style>"), ("<script> en línea (sin json)", r"(?s)<script(?![^>]*(?:src=|json))[^>]*>.*?</script>"),
+                      ("json en línea", r"(?s)<script[^>]*json[^>]*>.*?</script>"), ("<template>", r"(?s)<template\b.*?</template>")):
+        n, b, g = tot(pat); o.append(f"- {lab2}: {n} · {kb(b)} · {kb(g)} gzip")
+    # sections
+    marks = [(m.start(), m.group(1)) for m in re.finditer(r'<(?:div|section|header|footer|aside)[^>]*\bid="shopify-section-([^"]+)"', h)]
+    marks.append((len(h), "END")); secs = []
+    if marks[0][0] > 0: secs.append(("(head + antes de la 1ª sección)", h[:marks[0][0]]))
+    for (st, name), (en, _) in zip(marks, marks[1:]): secs.append((name, h[st:en]))
+    o.append("### Por sección (incluye lo anidado hasta la siguiente)")
+    for name, t in sorted(secs, key=lambda z: -len(z[1]))[:14]:
+        o.append(f"- {name[-60:]}: {kb(len(t))} · {kb(gz(t))} gzip · etiquetas {len(re.findall(r'<[a-zA-Z]', t))} · svg {kb(sum(len(x) for x in re.findall(r'(?s)<svg.*?</svg>', t)))}")
+    # most repeated svg bodies
+    from collections import Counter
+    c = Counter(re.findall(r"(?s)<svg\b.*?</svg>", h))
+    o.append("### SVG repetidos (veces × tamaño)")
+    for x, n in sorted(c.items(), key=lambda z: -z[1] * len(z[0]))[:8]:
+        o.append(f"- {n} × {len(x)} B = {kb(n * len(x))} · `{re.sub(r'\s+', ' ', x)[:110]}`")
+    cls = Counter(re.findall(r'<([a-z-]+)[^>]*class="([^" ]+)', h))
+    o.append("### Elementos más repetidos: " + ", ".join(f"{t}.{k} ×{n}" for (t, k), n in cls.most_common(18)))
+    md.append("\n".join(o))
+    open(f"out/html-{re.sub(r'[^a-z0-9]+', '-', path.strip('/').lower())[-40:] or 'home'}-{'copia' if 'copia' in lab else 'vivo'}.html", "w").write(h)
+
+
+if "html" in lines:
+    for p in paths:
+        html_profile(p, BASE + p, "vivo")
+        if preview: html_profile(p, BASE + p + ("&" if "?" in p else "?") + f"preview_theme_id={preview}", "copia " + preview)
 head = ["# speed-diag " + os.popen("date -u +%FT%TZ").read().strip(), "", "| página | score | FCP | LCP | TBT | CLS | peso | DOM | LCP real sin simular |", "|---|---|---|---|---|---|---|---|---|"]
 head += [f"| {t} | {m['score']} | {m['FCP']:.1f} | {m['LCP']:.1f} | {m['TBT']:.0f} | {m['CLS']:.3f} | {kb(m['bytes'])} | {m['dom']:.0f} | {m['oLCP']:.2f} |" for t, m in table]
 open("out/speed-diag.md", "w").write("\n".join(head) + "\n\n" + "\n\n".join(md) + "\n")

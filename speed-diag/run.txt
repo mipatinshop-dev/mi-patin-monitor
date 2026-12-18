@@ -1,6 +1,7 @@
-# speed-diag: ver tools/speed_diag.py (lang=es-ES por defecto)
-# 18.12 10:25 UTC vivo 214209167705 vs copia ag
-preview=214214148441
+# speed-diag: ver tools/speed_diag.py
+# 18.12 10:30 UTC perfil del HTML, vivo
+nolh
+html
 /
 /collections/cargadores
 /products/cargador-36v-3a-original-ninebot-g65
