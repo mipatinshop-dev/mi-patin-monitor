@@ -100,7 +100,7 @@ function scan() {   // runs in the page; returns problems of classes 1–3 insid
     if (lastR.right <= r.right + 2 && lastR.left >= r.left - 2) continue;
     if (/slideshow|carousel|swiper|media-gallery|product-media|slider/i.test(e.className + ' ' + e.tagName)) continue;   // galleries have their own arrows
     const scroll = /auto|scroll/.test(cs.overflowX);
-    const arrows = [...(e.parentElement || e).querySelectorAll('button, [role=button]')].some(b => !e.contains(b) && shown(b) && /prev|next|arrow|left|right|scroll|flecha|anterior|siguiente/i.test(b.className + ' ' + (b.getAttribute('aria-label') || '')));
+    const arrows = [...(e.parentElement || e).querySelectorAll('button, [role=button]')].some(b => !e.contains(b) && shown(b) && /prev|next|arrow|left|right|scroll|more|flecha|anterior|siguiente|ver m[aá]s/i.test(b.className + ' ' + (b.getAttribute('aria-label') || '')));
     const bar = e.offsetHeight - e.clientHeight > 2 && cs.scrollbarWidth !== 'none';
     if (!scroll && /hidden|clip/.test(cs.overflowX)) out.push(`fila cortada en el borde sin poder desplazarla: ${nm(e)} (${kids.length} elementos, se ve hasta ${Math.round(r.right)}px de ${Math.round(e.scrollWidth + r.left)}px)`);
     else if (scroll && pc && !bar && !arrows) out.push(`fila cortada en el ordenador: se desplaza solo con gesto, sin barra ni flechas: ${nm(e)} (${kids.length} elementos)`);
