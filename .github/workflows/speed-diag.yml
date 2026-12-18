@@ -1,0 +1,29 @@
+name: speed-diag
+# Diagnóstico de velocidad con Lighthouse (gratis, repo público): por qué es lenta cada página, vivo y copia del tema.
+# Lanzar: editar speed-diag/run.txt (push) o Run workflow con arg «preview=<id>,/ruta,/ruta». Resultado: rama out-speed-diag.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['speed-diag/run.txt']
+  workflow_dispatch:
+    inputs:
+      arg: {description: "preview=<id>,desktop,/ruta,/ruta (vacío = speed-diag/run.txt)", required: false, default: ""}
+permissions: {contents: write}
+concurrency: {group: speed-diag, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - env: {ARG: "${{ inputs.arg }}"}
+        run: python3 tools/speed_diag.py; cat out/speed-diag.md >> "$GITHUB_STEP_SUMMARY"
+      - name: resultados -> rama out-speed-diag
+        if: always()
+        run: |
+          [ -d out ] || exit 0
+          cd out && git init -q -b out && git add -A
+          git -c user.name=monitor-bot -c user.email=monitor-bot@users.noreply.github.com commit -qm "speed-diag $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:out-speed-diag

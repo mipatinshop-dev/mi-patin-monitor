@@ -1,0 +1,5 @@
+# speed-diag: ver tools/speed_diag.py
+# 18.12 10:15 UTC diagnóstico del tema vivo 214209167705
+/
+/collections/cargadores
+/products/cargador-36v-3a-original-ninebot-g65
