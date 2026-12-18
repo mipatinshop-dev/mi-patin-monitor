@@ -1,7 +1,7 @@
 name: daily
 on:
   schedule: [{cron: "29 4 * * *"}]   # 05:29 Madrid: después del catálogo nocturno
-  workflow_dispatch:
+  workflow_dispatch:   # a demanda: también comprueba el checkout en 20 idiomas (livecheck/checkout.mjs)
 permissions: {contents: read, actions: write, issues: write, pull-requests: write}
 jobs:
   daily:
@@ -10,18 +10,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: livecheck diario (workflow checks)
+        if: github.ref == 'refs/heads/main'   # prueba en una rama: sin el livecheck completo
         env: {GH_TOKEN: "${{ github.token }}"}
         run: gh workflow run checks.yml -f tool=livecheck -R "$GITHUB_REPOSITORY" || true
       - name: compatibilidad vs ewheel.es (lunes)
+        if: github.ref == 'refs/heads/main'
         env: {GH_TOKEN: "${{ github.token }}"}
         run: '[ "$(date -u +%u)" = 1 ] && gh workflow run checks.yml -f tool=compat-check -R "$GITHUB_REPOSITORY" || true'
       - uses: actions/setup-node@v4
         with: {node-version: 20}
+      - name: checkout en 20 idiomas (nombres de envío traducidos, Alex 18.12)
+        run: |
+          npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+          node livecheck/checkout.mjs; echo "k=$?" > /tmp/k; cat livecheck-out/checkout.md >> "$GITHUB_STEP_SUMMARY"
       - name: velocidad (Lighthouse, gratis)
         run: python3 tools/speed.py; cat out/speed.md >> "$GITHUB_STEP_SUMMARY"
       - name: problemas -> canal de alertas
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
+          k=$(cut -d= -f2 /tmp/k 2>/dev/null || echo 0)
+          if [ "$k" != "0" ]; then
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open" --jq '[.[]|select(.title|startswith("Canal de alertas"))][0].number')
+            [ -n "$pr" ] && gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="🔴 **Checkout: nombres de envío (diario)** (código $k; 2 = el checkout no cargó)
+          $(grep '^- P' livecheck-out/checkout.md 2>/dev/null)"
+          fi
           n=$(grep -c '^- P' out/speed.md || true)
           [ "$n" = "0" ] && exit 0
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open" --jq '[.[]|select(.title|startswith("Canal de alertas"))][0].number')
