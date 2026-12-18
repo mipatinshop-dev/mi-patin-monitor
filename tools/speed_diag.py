@@ -14,6 +14,7 @@ arg = os.environ.get("ARG", "").strip()
 lines = [x.strip() for x in (arg.replace(",", "\n") if arg else open("speed-diag/run.txt").read()).splitlines()]
 lines = [x for x in lines if x and not x.startswith("#")]
 preview = next((x.split("=", 1)[1] for x in lines if x.startswith("preview=")), "")
+LANG = next((x.split("=", 1)[1] for x in lines if x.startswith("lang=")), "es-ES")   # navigator.language: the shop redirects other languages to /en, /de…
 forms = ["mobile"] + (["desktop"] if "desktop" in lines else [])
 paths = [x for x in lines if x.startswith("/")] or DEF
 os.makedirs("out", exist_ok=True)
@@ -26,7 +27,7 @@ def short(u): return re.sub(r"\?.*", "", u.replace(BASE, ""))[-80:]
 
 def run(url, form, name):
     cmd = ["npx", "--yes", "lighthouse@12", url, "--only-categories=performance", "--output=json", f"--output-path=out/{name}.full.json",
-           "--quiet", "--chrome-flags=--headless=new --no-sandbox"] + (["--preset=desktop"] if form == "desktop" else [])
+           "--quiet", f"--chrome-flags=--headless=new --no-sandbox --lang={LANG}"] + (["--preset=desktop"] if form == "desktop" else [])
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     try:
         return json.load(open(f"out/{name}.full.json"))
@@ -43,9 +44,13 @@ def report(j, title, name):
     m = {"score": sc, "FCP": num("first-contentful-paint") / 1000, "LCP": num("largest-contentful-paint") / 1000, "TBT": num("total-blocking-time"),
          "CLS": num("cumulative-layout-shift"), "SI": num("speed-index") / 1000, "TTFB": num("server-response-time"),
          "bytes": num("total-byte-weight"), "dom": num("dom-size")}
+    ob = (items(a, "metrics") or [{}])[0]
+    m["oFCP"] = (ob.get("observedFirstContentfulPaint") or 0) / 1000; m["oLCP"] = (ob.get("observedLargestContentfulPaint") or 0) / 1000
+    m["oLoad"] = (ob.get("observedLoad") or 0) / 1000; m["oDCL"] = (ob.get("observedDomContentLoaded") or 0) / 1000
     table.append((title, m))
     o = [f"## {title}", f"final URL: {j.get('finalDisplayedUrl') or j.get('finalUrl')}",
          f"score **{sc}** · FCP {m['FCP']:.1f} s · LCP **{m['LCP']:.1f} s** · TBT {m['TBT']:.0f} ms · CLS {m['CLS']:.3f} · SI {m['SI']:.1f} s · TTFB {m['TTFB']:.0f} ms · {kb(m['bytes'])} · DOM {m['dom']:.0f}"]
+    o.append(f"sin simular (red rápida del servidor de pruebas): FCP {m['oFCP']:.2f} s · LCP {m['oLCP']:.2f} s · DOMContentLoaded {m['oDCL']:.2f} s · load {m['oLoad']:.2f} s")
     w = j.get("runWarnings") or []
     if w: o.append("warnings: " + " | ".join(x[:160] for x in w))
     # LCP element + phases
@@ -114,7 +119,7 @@ for p in paths:
             name = f"{slug}-{form}-{'copia' if lab != 'vivo' else 'vivo'}"
             j = run(url, form, name)
             if j: report(j, f"{p} · {form} · {lab}", name)
-head = ["# speed-diag " + os.popen("date -u +%FT%TZ").read().strip(), "", "| página | score | FCP | LCP | TBT | CLS | peso | DOM |", "|---|---|---|---|---|---|---|---|"]
-head += [f"| {t} | {m['score']} | {m['FCP']:.1f} | {m['LCP']:.1f} | {m['TBT']:.0f} | {m['CLS']:.3f} | {kb(m['bytes'])} | {m['dom']:.0f} |" for t, m in table]
+head = ["# speed-diag " + os.popen("date -u +%FT%TZ").read().strip(), "", "| página | score | FCP | LCP | TBT | CLS | peso | DOM | LCP real sin simular |", "|---|---|---|---|---|---|---|---|---|"]
+head += [f"| {t} | {m['score']} | {m['FCP']:.1f} | {m['LCP']:.1f} | {m['TBT']:.0f} | {m['CLS']:.3f} | {kb(m['bytes'])} | {m['dom']:.0f} | {m['oLCP']:.2f} |" for t, m in table]
 open("out/speed-diag.md", "w").write("\n".join(head) + "\n\n" + "\n\n".join(md) + "\n")
 print("\n".join(head))
