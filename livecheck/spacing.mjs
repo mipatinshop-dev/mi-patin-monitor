@@ -81,7 +81,7 @@ try {
         {
           // F) BORDES DESIGUALES: bloques de ancho casi completo (>=80 %), con borde, no anidados en otro bloque con borde: mismo margen izquierdo/derecho (+-2 px).
           const bx2 = (e) => { const c = getComputedStyle(e); return parseFloat(c.borderTopWidth) > 0 && parseFloat(c.borderTopLeftRadius) > 4 && c.display !== 'inline'; };
-          const top = [...root.querySelectorAll('*')].filter(e => vis(e) && bx2(e) && e.getBoundingClientRect().width >= W * 0.8 && e.getBoundingClientRect().height > 40 && getComputedStyle(e).position !== 'fixed' && !e.matches('media-gallery,button,.button,[class*="btn"]') && ![...(function* () { for (let a = e.parentElement; a && a !== root; a = a.parentElement) yield a; })()].some(bx2));
+          const top = [...root.querySelectorAll('*')].filter(e => vis(e) && bx2(e) && e.getBoundingClientRect().width >= W * 0.8 && e.getBoundingClientRect().height > 40 && getComputedStyle(e).position !== 'fixed' && !e.matches('button,.button,[class*="btn"]') && ![...(function* () { for (let a = e.parentElement; a && a !== root; a = a.parentElement) yield a; })()].some(bx2));
           const L = top.map(e => Math.round(e.getBoundingClientRect().left)), R = top.map(e => Math.round(W - e.getBoundingClientRect().right));
           if (EDGES && top.length >= 2 && (Math.max(...L) - Math.min(...L) > 2 || Math.max(...R) - Math.min(...R) > 2)) out.push(['BORDES DESIGUALES', top.length + ' bloques', 'izq ' + [...new Set(L)].join('/') + ' der ' + [...new Set(R)].join('/') + ' px']);
         }
