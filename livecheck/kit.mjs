@@ -14,7 +14,7 @@ const res = { preview: PV || 'live', at: Math.floor(Date.now() / 1000), hubs: HU
 let browser = null;
 try {
   browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'es-ES' });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'es-ES', userAgent: 'Mozilla/5.0 (compatible; mp-livecheck/1.1) Chrome' });  // 18.12: headless UA gets Cloudflare «Just a moment»
   // el kit recuerda el último modelo en localStorage (mpGar) y lo carga solo al abrir otro hub: se borra ANTES de cada página
   await ctx.addInitScript(() => { try { localStorage.removeItem('mpGar'); } catch (e) {} });
   const p = await ctx.newPage();

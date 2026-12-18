@@ -14,7 +14,7 @@ const ES_UI = ['Precio solo online', 'Añadir al carrito', 'Agregar al carrito',
 fs.mkdirSync(`${OUT}/i18n`, { recursive: true });
 const errors = [];
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (compatible; mp-livecheck/1.1) Chrome' });  // 18.12: headless UA gets Cloudflare «Just a moment»
 for (const l of LANGS) for (const [name, p] of Object.entries(PAGES)) {
   const page = await ctx.newPage(); const path = (l === 'es' ? '' : '/' + l) + p;
   try {

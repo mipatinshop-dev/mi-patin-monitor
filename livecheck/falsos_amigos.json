@@ -1,0 +1,23 @@
+{
+ "_info": "18.12: false friends of eWheel machine translations. re = regex searched in title + description of /<lang>/products.json. Add a word when an audit or Alex finds one (bad = what is written, good = right word).",
+ "de": [
+  {"re": "\\bKamera\\b", "bad": "Kamera (cámara de aire)", "good": "Schlauch"},
+  {"re": "\\bStaffelei\\b", "bad": "Staffelei (caballete)", "good": "Ständer / Seitenständer"}
+ ],
+ "en": [
+  {"re": "\\b[Ee]asel\\b", "bad": "easel (caballete)", "good": "kickstand", "i": false},
+  {"re": "\\b(?:air )?cameras?\\b(?! (?:mount|holder))", "bad": "camera (cámara de aire)", "good": "inner tube"}
+ ],
+ "fr": [
+  {"re": "\\bcaméras?\\b", "bad": "caméra (cámara de aire)", "good": "chambre à air"},
+  {"re": "\\bchevalets?\\b", "bad": "chevalet (caballete)", "good": "béquille"}
+ ],
+ "nl": [
+  {"re": "\\bcamera'?s?\\b", "bad": "camera (cámara de aire)", "good": "binnenband"},
+  {"re": "\\bezel\\b", "bad": "ezel (caballete)", "good": "standaard / zijstandaard"}
+ ],
+ "pl": [
+  {"re": "\\bkamer[aęy]\\b", "bad": "kamera (cámara de aire)", "good": "dętka"},
+  {"re": "\\bsztalug", "bad": "sztaluga (caballete)", "good": "nóżka / podpórka"}
+ ]
+}

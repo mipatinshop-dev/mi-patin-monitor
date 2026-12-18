@@ -98,7 +98,10 @@ function audit(SKIPSRC) {
   for (const c of main.querySelectorAll('button, a.button, a.mp-notify, [role=button], input[type=submit]')) {
     if (!vis(c) || c.closest('[class*="slideshow"], [class*="swatch"], [class*="pagination"], [class*="facets"], [class*="localization"], [aria-hidden="true"], [inert]')) continue;
     const r = c.getBoundingClientRect(); if (r.width < 24 || r.height < 16) continue;
-    const txt = (c.innerText || c.value || '').trim();
+    // 18.12: blocks with content-visibility:auto below the screen are not rendered, innerText is '' although the text is
+    //    there («Xiaomi», «Ninebot» chips were 36 false «sin texto» on 18.12 and buried the real empty GX16 button).
+    let txt = (c.innerText || c.value || '').trim();
+    if (!txt && c.checkVisibility && !c.checkVisibility({ contentVisibilityAuto: true })) txt = (c.textContent || '').trim();
     const pic = !!c.querySelector('svg, img, picture') || getComputedStyle(c).backgroundImage !== 'none';
     const lab = c.getAttribute('aria-label') || c.title;
     if (!txt && ((!pic && !lab) || r.width >= 100)) out.push(`botón sin texto (${Math.round(r.width)}×${Math.round(r.height)}px): ${name(c)}`);
@@ -140,7 +143,10 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
     for (const p of PAGES) {
       const url = BASE + prefix + p;
       try {
-        const resp = await page.goto(U(prefix + p), { waitUntil: 'load', timeout: 45000 });
+        let resp = await page.goto(U(prefix + p), { waitUntil: 'load', timeout: 45000 });
+        // 18.12: 429 = Shopify is busy (limit shared by all threads), not a broken page: wait and ask again (2×)
+        for (const wait of [20000, 60000]) { if (!resp || resp.status() !== 429) break; await page.waitForTimeout(wait); resp = await page.goto(U(prefix + p), { waitUntil: 'load', timeout: 45000 }); }
+        if (resp && resp.status() === 429) { issues.push(`[${loc} ${w}px] ${prefix + p}: NO VERIFICADO (429 tras 3 intentos)`); continue; }
         if (resp && resp.status() >= 400) { issues.push(`[${loc} ${w}px] ${prefix + p}: HTTP ${resp.status()}`); continue; }
         const rej = page.locator('button:has-text("Rechazar")');
         if (await rej.count()) await rej.first().click().catch(() => {});
