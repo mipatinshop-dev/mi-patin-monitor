@@ -49,8 +49,9 @@ jobs:
         # livecheck/run.txt: a line «preview=<theme id>» checks the unpublished COPY of the theme (gate before publishing),
         # a line «fast» = languages es,en,ru,ar + 10 model+type pages. Order is sequential on purpose: parallel loads get HTTP 429.
         run: |
-          P=$(grep -o 'preview=[0-9]*' livecheck/run.txt | head -1 | cut -d= -f2); [ -n "$P" ] && export PREVIEW_THEME_ID=$P
-          grep -qx fast livecheck/run.txt && export LANGS=es,en,ru,ar SAMPLE=10
+          P=""; [ "${{ github.event_name }}" = push ] && P=$(grep -o 'preview=[0-9]*' livecheck/run.txt | head -1 | cut -d= -f2)   # dispatch = live theme (18.12)
+          [ -n "$P" ] && export PREVIEW_THEME_ID=$P
+          [ "${{ github.event_name }}" = push ] && grep -qx fast livecheck/run.txt && export LANGS=es,en,ru,ar SAMPLE=10
           a=0; s=0; b=0; c=0; v=0; p=0; q=0; r=0; g=0
           python3 livecheck/check.py || a=$?
           python3 livecheck/structure.py || s=$?
@@ -94,7 +95,10 @@ jobs:
       - name: vacios
         if: matrix.tool == 'vacios'
         run: |
-          P=$(grep -o 'preview=[0-9]*' vacios/run.txt 2>/dev/null | head -1 | cut -d= -f2); [ -n "$P" ] && export PREVIEW_THEME_ID=$P
+          # 18.12: run.txt «preview=» only on a push of run.txt; a dispatch (theme_watch after a publish) checks the LIVE theme.
+          # (a stale preview=<old copy> in run.txt made 3 runs re-check an old theme copy instead of the new MAIN)
+          P=""; [ "${{ github.event_name }}" = push ] && P=$(grep -o 'preview=[0-9]*' vacios/run.txt 2>/dev/null | head -1 | cut -d= -f2)
+          [ -n "$P" ] && export PREVIEW_THEME_ID=$P
           npm i --no-save playwright@1 && npx playwright install --with-deps chromium
           mkdir -p out; a=0; m=0; f=0
           node livecheck/vacios.mjs out > out/vacios.txt || a=$?
