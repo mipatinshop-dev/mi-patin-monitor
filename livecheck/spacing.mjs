@@ -3,6 +3,7 @@
 // Reglas por página y ancho:
 //  A) OVERFLOW: elemento visible dentro de <main> que sobresale del viewport (>2 px) sin ningún antepasado con overflow-x auto/scroll/hidden.
 //  B) CORTADO: fila con overflow-x hidden cuyo contenido es más ancho que ella (texto «Casc…» cortado sin flechas ni scroll).
+//  E) PEGADOS VERTICAL: dos bloques con borde/fondo, uno bajo otro (solape horizontal >50 %), sin ser padre/hijo, con hueco vertical <8 px (p.ej. botón «Ver todas las marcas» pegado a la última fila de plitkas).
 //  C) GAP DESIGUAL: contenedor flex/grid con ≥3 hijos visibles (chips, plitkas, tarjetas): huecos entre vecinos de la misma fila
 //     difieren >2 px, o algún hueco < 8 px entre chips/botones/tarjetas con borde (pegados).
 // Escribe OUTDIR/spacing.json; exit 1 si hay problemas, 2 si ciego.
@@ -11,7 +12,7 @@ import fs from 'fs';
 const OUT = process.argv[2] || '.';
 const BASE = (process.env.STORE || 'https://tienda.mi-patin.es').replace(/\/$/, '');
 const PV = (process.env.PREVIEW || process.env.PREVIEW_THEME_ID || '').trim();
-const PAGES = (process.env.SP_PAGES || '/,/collections,/collections/all,/collections/cargadores,/collections/frenos,/collections/cascos-chalecos,/collections/accesorios').split(',').filter(Boolean);
+const PAGES = (process.env.SP_PAGES || '/,/collections,/collections/all,/collections/cargadores,/collections/frenos,/collections/ruedas,/collections/cascos-chalecos,/collections/accesorios,/collections/bolsas-transporte,/collections/bicicletas-electricas,/collections/patinetes-electricos,/collections/xiaomi,/collections/xiaomi-m365,/products/cargador-36v-3a-original-ninebot-g65,/products/neumatico-10x2-6-1-wanda,/products/patinete-niu-kqi2-pro-es-gy,/products/commando-fatbike-verde-militar-blanco,/products/integra-sport-negro-3,/search?q=xiaomi,/cart,/blogs/blog,/blogs/blog/casco-luces-chaleco-patinete-electrico,/pages/contact,/pages/envios,/pages/devoluciones,/pages/garantia,/pages/preguntas-frecuentes').split(',').filter(Boolean);
 const WIDTHS = (process.env.SP_WIDTHS || '390,1440').split(',').map(Number);
 const res = { preview: PV || 'live', at: Math.floor(Date.now() / 1000), problems: [] };
 let code = 0;
@@ -22,7 +23,7 @@ try {
     const p = await ctx.newPage();
     if (process.env.SP_SELFTEST) await p.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
       const m = document.querySelector('main') || document.body; const d = document.createElement('div');
-      d.innerHTML = '<div style="display:flex;gap:0"><a style="border:1px solid #000;padding:4px">uno</a><a style="border:1px solid #000;padding:4px;margin-left:14px">dos</a><a style="border:1px solid #000;padding:4px">tres</a></div><div style="width:900px;height:20px;background:red">ancho</div>';
+      d.innerHTML = '<div style="display:flex;gap:0"><a style="border:1px solid #000;padding:4px">uno</a><a style="border:1px solid #000;padding:4px;margin-left:14px">dos</a><a style="border:1px solid #000;padding:4px">tres</a></div><div style="width:900px;height:20px;background:red">ancho</div><div style="border:1px solid #000;height:40px">a</div><div style="border:1px solid #000;height:40px">b</div>';
       m.prepend(d);
     }));
     if (PV) await p.goto(`${BASE}/?preview_theme_id=${PV}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -66,6 +67,14 @@ try {
               else if (mn < 8 && !/swatch|dot|pag|thumb|media|slide/i.test(name(e))) out.push(['PEGADOS', name(e), 'hueco ' + Math.round(mn) + ' px < 8']);
             }
           }
+        }
+        {
+          const boxed2 = (e) => { const c = getComputedStyle(e); return parseFloat(c.borderTopWidth) > 0 || parseFloat(c.borderBottomWidth) > 0 || (c.backgroundColor !== 'rgba(0, 0, 0, 0)' && c.backgroundColor !== 'rgb(255, 255, 255)'); };
+          const bx = [...root.querySelectorAll('*')].filter(e => vis(e) && boxed2(e) && e.getBoundingClientRect().height < 700 && e.getBoundingClientRect().width > 40 && !/swatch|dot|slide|thumb|sticky|progress/i.test(typeof e.className === 'string' ? e.className : ''));
+          for (const a of bx) { const ra = a.getBoundingClientRect(); if (getComputedStyle(a).position === 'fixed' || getComputedStyle(a).position === 'sticky') continue;
+            for (const c of bx) { if (a === c || a.contains(c) || c.contains(a)) continue; if (a.parentElement === c.parentElement && a.tagName === c.tagName && a.className === c.className) continue; const rc = c.getBoundingClientRect();
+              const ov = Math.min(ra.right, rc.right) - Math.max(ra.left, rc.left); if (ov < Math.min(ra.width, rc.width) * 0.5) continue;
+              const gap = rc.top - ra.bottom; if (gap >= -1 && gap < 8) out.push(['PEGADOS VERTICAL', name(a) + ' / ' + name(c), 'hueco ' + Math.round(gap) + ' px (y=' + Math.round(ra.bottom + scrollY) + ')']); } }
         }
         const seen = new Set(); return out.filter(x => { const k = x.join('|'); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 40);
       });
