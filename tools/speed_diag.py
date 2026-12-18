@@ -30,7 +30,7 @@ def short(u): return re.sub(r"\?.*", "", u.replace(BASE, ""))[-80:]
 
 def run(url, form, name):
     cmd = ["npx", "--yes", "lighthouse@12", url, "--only-categories=performance", "--output=json", f"--output-path=out/{name}.full.json",
-           "--quiet", f"--chrome-flags=--headless=new --no-sandbox --lang={LANG}"] + (["--preset=desktop"] if form == "desktop" else [])
+           "--quiet", f"--chrome-flags=--headless=new --no-sandbox --lang={LANG} --accept-lang={LANG},{LANG[:2]}"] + (["--preset=desktop"] if form == "desktop" else [])
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     try:
         return json.load(open(f"out/{name}.full.json"))
