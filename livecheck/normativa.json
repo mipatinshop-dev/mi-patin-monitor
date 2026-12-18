@@ -70,15 +70,15 @@
    "casco": "no",
    "reflectante": "no",
    "luces": "luces_del_tras",
-   "otros": "Edad mínima 14; seguro obligatorio con pegatina",
+   "otros": "Edad mínima 14 (§3 eKFV); velocidad de diseño de 6 a 20 km/h; Betriebserlaubnis (ABE) y placa de seguro (Versicherungsplakette) obligatorias; intermitentes delanteros y traseros obligatorios; sin obligación de casco",
    "pack": "pack-reflectantes-luces",
-   "fiabilidad": "media",
-   "fuente": "evz.de",
-   "verificado": "2026-12-15",
+   "fiabilidad": "alta",
+   "fuente": "https://www.gesetze-im-internet.de/ekfv/BJNR075610019.html",
+   "verificado": "2026-12-18",
    "texto": {
     "casco": "No obligatorio",
     "reflectante": "No exigida",
-    "luces": "Luz blanca delantera, roja trasera"
+    "luces": "Luces delantera y trasera, intermitentes, reflectores laterales y timbre"
    }
   },
   "LU": {
@@ -118,11 +118,11 @@
    "casco": "todos",
    "reflectante": "noche",
    "luces": "luces_del_tras",
-   "otros": "Edad mínima 14; contrassegno (16-5-2026) y seguro RC (16-7-2026) obligatorios",
+   "otros": "Edad mínima 14; contrassegno (16-5-2026) y seguro RC (16-7-2026) obligatorios [18.12.2026 mit.gov.it confirma solo: casco también para adultos (ley 177/2024) y contrassegno personal; el resto de la fila viene de evz.de]",
    "pack": "pack-casco-chaleco",
    "fiabilidad": "alta",
-   "fuente": "evz.de",
-   "verificado": "2026-12-15",
+   "fuente": "https://mit.gov.it/node/20823",
+   "verificado": "2026-12-18",
    "texto": {
     "casco": "Obligatorio para todos",
     "reflectante": "Obligatoria desde media hora después del atardecer",
@@ -150,11 +150,11 @@
    "casco": "todos",
    "reflectante": "siempre",
    "luces": "luces_reflectores",
-   "otros": "Edad mínima 18 (desde 2-10-2026); luces, reflectores y timbre",
+   "otros": "Edad mínima 18 (desde 2-10-2026); límite 20 km/h; luces y reflectores; timbre; sin seguro ni registro obligatorios; casco y ropa de alta visibilidad para todos los usuarios desde 4-9-2026",
    "pack": "pack-casco-chaleco",
    "fiabilidad": "alta",
    "fuente": "https://www.rsa.ie/road-safety/road-users/special-purpose-vehicles/e-scooters",
-   "verificado": "2026-12-17",
+   "verificado": "2026-12-18",
    "texto": {
     "casco": "Obligatorio desde 4-9-2026",
     "reflectante": "Ropa de alta visibilidad obligatoria desde 4-9-2026",
