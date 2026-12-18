@@ -16,6 +16,8 @@ def ssl_days(host):
         return (datetime.datetime.strptime(t.getpeercert()["notAfter"], "%b %d %H:%M:%S %Y %Z") - datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)).days
 c, url, home = get("/")
 if blocked(c, home): print("Cloudflare challenge: inconclusive"); sys.exit(0)
+m = re.search(r'Shopify\.theme\s*=\s*\{[^}]*"id":(\d+)', home)
+if m: open("theme.txt", "w").write(m.group(1))   # 18.12: theme_watch.py reacts to a new published theme
 if c != 200: P.append(f"portada responde {c}")
 elif "/password" in url: P.append("la tienda está cerrada con contraseña")
 else:

@@ -2,7 +2,7 @@ name: smoke
 on:
   schedule: [{cron: "41 * * * *"}]   # cada hora, minuto raro (GitHub retrasa :00)
   workflow_dispatch:
-permissions: {contents: read, issues: write, pull-requests: write}
+permissions: {contents: read, issues: write, pull-requests: write, actions: write}
 concurrency: {group: smoke, cancel-in-progress: true}
 jobs:
   smoke:
@@ -16,3 +16,7 @@ jobs:
       - name: alerta -> canal (PR abierto «canal de alertas»), solo si cambia el estado
         env: {GH_TOKEN: "${{ github.token }}", OUTCOME: "${{ steps.s.outcome }}"}
         run: python3 tools/notify.py
+      - name: tema publicado cambió -> aviso + comprobaciones completas (vacios, livecheck) en el tema nuevo
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python3 tools/theme_watch.py

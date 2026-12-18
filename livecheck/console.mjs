@@ -16,7 +16,7 @@ const NOISE = /ERR_TUNNEL|ERR_CONNECTION|ERR_BLOCKED|ERR_ABORTED|net::|status of
 const errors = [];
 const browser = await chromium.launch();
 for (const w of [390, 1280]) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, locale: 'es-ES' });
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, locale: 'es-ES', userAgent: 'Mozilla/5.0 (compatible; mp-livecheck/1.1) Chrome' });  // 18.12: without it Cloudflare shows «Just a moment» = 194 false errors
   for (const l of LANGS) for (const p of PAGES) {
     const page = await ctx.newPage(); const got = [];
     page.on('pageerror', e => got.push('excepción: ' + String(e.message || e).slice(0, 160)));

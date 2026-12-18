@@ -1,0 +1,6 @@
+{
+ "_info": "18.12: approved desktop menu (es). arbol = written by `menu.py OUT --aprobar` once Alex / the menu thread agreed a menu. sin_traducir = brand/model words that stay the same in every language. reglas.prohibido_bajo = links that may never be under that tab.",
+ "sin_traducir": ["Xiaomi", "Ninebot", "Cecotec", "SmartGyro", "NIU", "Kugoo", "Kukirin", "Dualtron", "Kaabo", "Segway", "Blog", "Display", "BMS", "Fatbike", "MTB", "Urban", "Premium", "GX16", "Mi Patín", "Vsett", "Zero", "Inokim", "Motor"],
+ "reglas": {"prohibido_bajo": {"/collections": ["/collections/patinetes-electricos", "/collections/bicicletas-electricas"]}},
+ "arbol": []
+}

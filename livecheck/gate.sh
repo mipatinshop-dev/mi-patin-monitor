@@ -36,11 +36,11 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/spacing.mjs "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"
   export LINK_CACHE=/mnt/project-files/mi-patin/audit/gate/.cache/links-ok.json   # full mode asks every link again
-else RL=""; unset LANGS; export SAMPLE=30; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
+else RL=""; unset LANGS; export SAMPLE=30 FAM_SAMPLE=0; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
 cd "$W"
 # one heavy crawl at a time for all threads (containers share Shopify's limit, not a filesystem lock)
 LOCK="$HERE/crawl_lock.py"; [ -f "$LOCK" ] || LOCK="$TOOLS/lock/crawl_lock.py"; LOCKPID=""
@@ -70,15 +70,26 @@ want() { [ -z "$ONLY" ] && return 0; case ",$ONLY," in *,"$1",*) return 0;; esac
   # GUARDIA SEO (17.12, Alex): la copia no puede perder ni cambiar nada de SEO respecto al vivo (cambios a propósito: seo_aprobado.json)
   step seo_guard python3 -I seo_guard.py "$OUT/seo_guard" --aprobado "$HERE/seo_aprobado.json"
   # estándar SEO (etalon-seo.md, A11): 0 errores E en 18 tipos de página
-  step seo_ref python3 -I "$TOOLS/seo_ref_audit.py" "$OUT/seo_ref" ) &
+  step seo_ref python3 -I "$TOOLS/seo_ref_audit.py" "$OUT/seo_ref"
+  # 18.12 (Alex): products of one model in several sizes/colours must let the buyer switch; eWheel false friends per language
+  step familias python3 -I familias.py "$OUT" ) &
 # browser lane(s): starts at once; one browser at a time unless GATE_LANES=2
 lane_a() {
   step visual node visual.mjs "$OUT/visual" 390,1280,1920 es
   step console node console.mjs "$OUT"
   step i18n node i18n.mjs "$OUT"
   # R30: constructor de kits en un navegador real (voltaje, medidas, tambor/disco, piezas que faltan) + reglas en regress.py
-  step kit node kit.mjs "$OUT"
-  step kitreg python3 regress.py "$OUT/kit-regress" --scope kit --kit "$OUT/kit.json" --baseline "$HERE/regress_baseline.json"
+  if [ "${GATE_KIT:-0}" = 1 ]; then   # kit builders were removed from the hubs on «ag» 18.12 (Alex 10:34): only for older themes
+    step kit node kit.mjs "$OUT"
+    step kitreg python3 regress.py "$OUT/kit-regress" --scope kit --kit "$OUT/kit.json" --baseline "$HERE/regress_baseline.json"
+  fi
+  # 18.12 (Alex «вычистить всё»): empty buttons/blocks/menu groups, pickers that must work, cut rows, gaps, contrast,
+  #   price without «Precio solo online», blocks wider than the phone; then the menu: links to pages with products,
+  #   translated labels, approved menu (menu_aprobado.json)
+  step vacios node vacios.mjs "$OUT"
+  step menu python3 -I menu.py "$OUT"
+  step spacing node spacing.mjs "$OUT/spacing"   # R38 category thread: overflow, cut rows, uneven gaps, stuck elements
+  step reviews node reviews.mjs "$OUT/reviews"   # Judge.me widget/badge/translations (category thread, R38)
 }
 lane_b() {
   step align env ALIGN_LANGS=$VL node align.mjs
@@ -131,6 +142,16 @@ probs += [f"kit: {x}" for x in section("kitreg.txt", "## Regresiones")]
 notes += [f"kit: {x}" for x in section("kitreg.txt", "### Pendientes")]
 notes += [f"país: {x}" for x in section("pais.txt", "## Avisos")]
 probs += [f"compra: {x}" for x in section("journey.txt", "## Compra")]
+probs += [f"vacíos: {x}" for x in section("vacios.txt", "## Vacíos")]
+notes += [f"vacíos: {x}" for x in section("vacios.txt", "## Avisos vacíos")]
+probs += [f"menú: {x}" for x in section("menu.txt", "## Menú")]
+notes += [f"menú: {x}" for x in section("menu.txt", "## Avisos menú")]
+_sp = lines("spacing.txt", None)
+probs += [f"espacios: {l.strip()}" for l in _sp if re.match(r"^\d+px /", l.strip())]
+if _sp and not any(l.startswith(("ESPACIADO OK", "ESPACIADO:")) for l in _sp): probs.append("espacios: el script no terminó o quedó ciego: " + " ".join(_sp[:2])[:160])
+probs += [f"familias: {x}" for x in section("familias.txt", "## Familias")]
+notes += [f"familias: {x}" for x in section("familias.txt", "## Avisos familias")]
+probs += [f"reseñas: {l.strip()}" for l in lines("reviews.txt", None)[1:] if l.strip() and not l.startswith("RESEÑAS OK")]
 notes += [f"compra: {x}" for x in section("journey.txt", "## Notas")]
 notes += [f"velocidad: {x}" for x in section("speed.txt", "### Medidas")]
 probs += [f"layout_qa: {l}" for l in lines("layout_qa.txt", None) if re.match(r"^P[0-2] ", l)]
@@ -154,27 +175,48 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "kit", "kitreg"):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
     if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas", "spacing": "espacios"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
-    end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done "}.get(f)
+    end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done ", "vacios": "done vacios"}.get(f)
     if end and not any(l.startswith(end) for l in lines(f + ".txt", None)):
         probs.append(f"{f}: no llegó al final (falta «{end.strip()}» en {f}.txt): resultado incompleto")
 chg = section("visual.txt", "## Cambios")
+# 18.12: one defect seen in 20 languages × 2 widths was 40 lines (390 lines on 18.12, the real empty button got lost).
+# Group by the defect itself: «[es 390px] /ar/collections/x: …» → «/collections/x: … ×N (es,ar · 390,1280)».
+LOC = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+def _key(p):
+    src, _, rest = p.partition(": ")
+    tags = []
+    m = re.match(r"\[(?:país [A-Z]+ · )?([a-z]{2})(?: (\d+)px)?\] ?", rest)
+    if m:
+        tags = [m.group(1), m.group(2) or ""]; rest = rest[m.end():]
+    rest = re.sub(r"(^|\s)/(%s)(/|\b)" % "|".join(LOC), r"\1/", rest)
+    rest = re.sub(r" \(\d+×\d+px\)", "", rest)   # same button at another screen width
+    rest = re.sub(r"[\u0600-\u06ff][^«»]*", "…", rest) if tags and tags[0] == "ar" else rest   # Arabic label text varies
+    return f"{src}: {rest}", tags
+groups = {}
+for p in probs:
+    k, t = _key(p); g = groups.setdefault(k, [0, set(), set()]); g[0] += 1
+    if t: g[1].add(t[0]); t[1] and g[2].add(t[1])
+probs_raw = probs
+probs = [k + (f"  ×{n} ({','.join(sorted(l))}{' · ' + ','.join(sorted(w)) if w else ''})" if n > 1 or l else "") for k, (n, l, w) in groups.items()]
 ok = not probs
 tm = dict(l.split() for l in lines("timing.txt", None) if len(l.split()) == 2 and l.split()[1].isdigit())
 mins = lambda k: f"{int(tm.get(k, 0)) // 60}:{int(tm.get(k, 0)) % 60:02d}"
 # 429 seen by any script (they retry; many of them = another crawl ran at the same time, or use GATE_LANES=1)
 n429 = {f[:-4]: sum(l.count("429") for l in lines(f, None)) for f in sorted(os.listdir(out)) if f.endswith(".txt") and f not in ("timing.txt", "lock.txt")}
 n429 = {k: v for k, v in n429.items() if v}
-verdict = ('GATE OK — 0 problemas' if ok else f'NO PASA — {len(probs)} problemas')
+verdict = ('GATE OK — 0 problemas' if ok else f'NO PASA — {len(probs)} problemas distintos ({len(probs_raw)} líneas)')
+if ok and os.environ.get("GATE_MODE") == "fast":   # 18.12 (Alex: links + translations ALWAYS on all languages)
+    verdict = "RÁPIDO OK — 0 problemas en es,en,ru,ar (NO vale para publicar: para la tarjeta hace falta el gate completo, 20 idiomas)"
 if only:  # partial re-run while fixing: never a reason for a publish card
     verdict = f"PARCIAL (solo {', '.join(only)}; NO vale para publicar, falta el gate completo) — " + ('0 problemas en estos pasos' if ok else f'{len(probs)} problemas')
 notes.insert(0, f"tiempos ({os.environ.get('GATE_MODE', '')}): total {mins('TOTAL')} + cola {mins('COLA')} · " + ", ".join(f"{k} {mins(k)}" for k in tm if k not in ("TOTAL", "COLA")))
@@ -184,6 +226,7 @@ s = [f"# GATE copia {pid}: {verdict}",
 s += ["## Problemas"] + [f"- {p}" for p in probs[:300]] + ["", "## Cambios visuales"] + [f"- {c}" for c in chg]
 s += ["", f"## Notas (no bloquean, {len(notes)})"] + [f"- {n}" for n in notes[:150]]
 open(os.path.join(out, "summary.md"), "w").write("\n".join(s) + "\n")
+open(os.path.join(out, "problemas-todos.txt"), "w").write("\n".join(probs_raw) + "\n")   # every line before grouping
 print("\n".join(s[:2] + s[3:40]))
 sys.exit((0 if ok else 1) if not only else (3 if ok else 1))
 PY
