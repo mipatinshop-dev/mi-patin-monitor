@@ -34,7 +34,10 @@ for q in QS:
       "sheet": f"{BASE}/search/suggest?section_id=mp-h2-suggest&q={qq}&resources[type]=product,collection&resources[limit]=6&resources[options][unavailable_products]=last",
       "page": f"{BASE}/search?q={qq}&type=product"}
     for name, u in surf.items():
-        hs = grid(get(u)) if name == "page" else slugs(get(u))
+        for attempt in range(4):   # 429 / Cloudflare challenge / another crawler running: wait and retry before calling it empty
+            body = get(u); hs = grid(body) if name == "page" else slugs(body)
+            if hs or want not in MUST: break
+            time.sleep(20)
         if want in MUST and not hs:
             print(f"BAD empty [{name}] q='{q}'"); bad += 1
         cs = [x for x in hs if re.match(r"(cargador|bateria|bms)", x)]

@@ -14,11 +14,11 @@ await sleep(2500);
 // (2) sticky bar vs footer, PC
 { const c = await b.newContext({ viewport: { width: 1280, height: 800 }, userAgent: 'mp-livecheck/1.1', locale: 'es-ES' }); const p = await c.newPage();
   await p.goto(`https://tienda.mi-patin.es/products/patinete-niu-kqi2-pro-es-gy${q}`, { waitUntil: 'load', timeout: 90000 }); await p.waitForTimeout(2000);
-  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(1500);
+  for (let i = 0; i < 3; i++) { await p.evaluate(() => { const f = document.querySelector('footer') || document.querySelector('[class*=footer-group]'); if (f) f.scrollIntoView({ block: 'end' }); window.scrollBy(0, 99999); }); await p.waitForTimeout(1200); }
   const r = await p.evaluate(() => { const bar = document.querySelector('.sticky-add-to-cart__bar'); const br = bar ? bar.getBoundingClientRect() : null; const vis = bar && br.height > 0 && getComputedStyle(bar).visibility !== 'hidden' && getComputedStyle(bar.closest('sticky-add-to-cart') || bar).opacity !== '0';
     const f = document.querySelector('footer') || document.querySelector('[class*=footer-group]'); const last = f ? [...f.querySelectorAll('a,p,input,small,span')].filter(e => e.getBoundingClientRect().height > 0).map(e => e.getBoundingClientRect()).sort((a, b) => b.bottom - a.bottom)[0] : null;
     return { vis, barTop: br && Math.round(br.top), lastBottom: last && Math.round(last.bottom), vh: innerHeight, pb: f ? getComputedStyle(f).paddingBottom : '' }; });
-  console.log('sticky:', JSON.stringify(r)); if (r.vis && r.lastBottom && r.barTop < r.lastBottom - 1) out.push(`product PC: sticky bar (top ${r.barTop}) covers footer content (bottom ${r.lastBottom})`);
+  console.log('sticky:', JSON.stringify(r)); if (r.vis && r.lastBottom && r.barTop < r.vh && r.barTop < r.lastBottom - 1) out.push(`product PC: sticky bar (top ${r.barTop}) covers footer content (bottom ${r.lastBottom})`);
   await c.close(); }
 await sleep(2500);
 // (3) pill on phone

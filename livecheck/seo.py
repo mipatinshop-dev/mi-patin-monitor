@@ -24,8 +24,20 @@ PT_WORDS = re.compile(r"(?i)\b(rueda|ruedas|cargador|freno|frenos|tambores|neum�
 errors, warns, notes = [], [], []
 
 
+PAUSE = float(os.environ.get("SEO_PAUSE", "1.05"))      # 21.12: was 0.3 s -> bursts -> HTTP 429 -> on GitHub the script never ended
+MAX_SEC = int(os.environ.get("SEO_MAX_SEC", "900"))     # own time budget: the rest is reported as INCOMPLETO, the report is still written
+T0 = time.time(); _last = [0.0]
+
+
+def over_budget():
+    return time.time() - T0 > MAX_SEC
+
+
 def get(path, tries=6):
     url = path if path.startswith("http") else BASE + path
+    w = PAUSE - (time.time() - _last[0])
+    if w > 0: time.sleep(w)
+    _last[0] = time.time()
     if PV:
         url += ("&" if "?" in url else "?") + "preview_theme_id=" + PV
     o = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -35,7 +47,7 @@ def get(path, tries=6):
             r = o.open(url, timeout=60)
             return r.status, r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
-            if e.code in (429, 502, 503) and i < tries - 1:
+            if e.code in (429, 502, 503) and i < tries - 1 and not over_budget():
                 time.sleep(6 * (i + 1)); continue
             return e.code, ""
         except Exception as e:
@@ -83,10 +95,15 @@ def main():
         errors.append(f"[es] /: hreflang con {len(all_langs - {'x-default'})} idiomas, deben ser {need}")
     if "x-default" not in all_langs:
         errors.append("[es] /: hreflang sin x-default")
+    todo = len(locs) * len(PAGES); done = 0
     for loc, pre in sorted(locs.items()):
+        if any(e.startswith("TIEMPO AGOTADO") for e in errors): break
         for name, p in PAGES.items():
             path = pre + (p if p != "/" or not pre else "")
             where = f"[{loc}] {path}"
+            if over_budget():
+                errors.append(f"TIEMPO AGOTADO ({MAX_SEC} s): {todo - done} de {todo} páginas sin comprobar, informe INCOMPLETO (repetir)"); break
+            done += 1
             st, html = get(path)
             if st != 200:
                 errors.append(f"{where}: HTTP {st}"); continue
@@ -117,7 +134,12 @@ def main():
                     errors.append(f"{where}: canonical con preview_theme_id")
                 cp = urllib.parse.urlparse(cu).path
                 # article handles are translated (/de/blogs/blog/<es handle> -> canonical with the German handle): same blog is enough
-                same = cp.startswith(pre + "/blogs/blog/") if name == "articulo" and pre else cp.rstrip("/") == path.rstrip("/")
+                # 21.12: since 18.12 product and collection handles are translated too (/en/collections/cargadores ->
+                # canonical /en/collections/chargers): every gate since then listed 3 false errors per language. Same kind
+                # of page in the same language is enough here; redirects and canonicals of translated handles are
+                # checked one by one in handles_gate.py.
+                kind = next((k for k in ("/blogs/blog/", "/collections/", "/products/") if p.startswith(k)), None)
+                same = cp.rstrip("/") == path.rstrip("/") or bool(pre and kind and cp.startswith(pre + kind))
                 if not same:
                     errors.append(f"{where}: canonical a otra página {cp}")
                 if pre and not (cp == pre or cp.startswith(pre + "/")):
