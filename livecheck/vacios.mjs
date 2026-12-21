@@ -145,6 +145,7 @@ function scan() {   // runs in the page; returns problems of classes 1–3 insid
       // grey on grey/white = error (category thread 18.12); brand orange (#FF6A13 / #E85700, Alex's colours) = note for the design thread
       const chroma = v => Math.max(...v.slice(0, 3)) - Math.min(...v.slice(0, 3));
       const grey = chroma(fg) < 40 && chroma(bg) < 40;
+      if (!grey) continue;   // brand orange on buttons/links: Alex decided 19.12 to keep the colours, accepted, not reported
       const key = `${c.color}|${bg.join(',')}|${nm(el)}`; if (seenC.has(key)) continue; seenC.add(key); low++;
       out.push(`${grey ? '' : 'NOTA: '}texto poco legible (contraste ${ratio.toFixed(1)}:1, mínimo ${big ? 3 : 4.5}): ${c.color} sobre rgb(${bg.slice(0, 3).join(', ')}) en ${nm(el)}${grey ? '' : ' (color de marca)'}`);
     }
