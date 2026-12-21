@@ -26,8 +26,16 @@ for a in "${@:2}"; do case "$a" in fast|full) MODE=$a;; only=*) ONLY="${a#only=}
 case ",$ONLY," in *,layout,*) case ",$ONLY," in *,check,*) ;; *) ONLY="$ONLY,check";; esac;; esac   # layout.mjs reads check.py's language list
 case ",$ONLY," in *,kitreg,*) case ",$ONLY," in *,kit,*) ;; *) ONLY="$ONLY,kit";; esac;; esac
 HERE="$(cd "$(dirname "$0")" && pwd)"; TOOLS="${GATE_TOOLS:-/mnt/project-files/mi-patin/tools}"
+# 21.12: the repository mi-patin-monitor (livecheck/) is the source of these scripts, this folder is an installed copy.
+# Before anything runs: take newer repo versions of untouched files, then start again so bash reads the fresh gate.sh.
+# Edits made here and not yet in the repo are kept and listed in the summary as notes (publish them: PR to mi-patin-monitor).
+if [ -z "${GATE_SYNCED:-}" ] && [ -f "$TOOLS/gate_sync.py" ] && [ "${GATE_SYNC:-1}" = 1 ]; then
+  python3 -I "$TOOLS/gate_sync.py" --dir "$HERE" > "/tmp/gate-sync-$ID.txt" 2>&1; tail -1 "/tmp/gate-sync-$ID.txt"
+  GATE_SYNCED=1 exec bash "$0" "$@"
+fi
 OUT="${GATE_OUT_ROOT:-/mnt/project-files/mi-patin/audit/gate}/$ID-$(date -u +%m%d-%H%M)"; mkdir -p "$OUT"
 T_START=$(date +%s)
+cp "/tmp/gate-sync-$ID.txt" "$OUT/gate_sync.txt" 2>/dev/null
 W=/tmp/gate-work-$ID; rm -rf "$W"; mkdir -p "$W/livecheck-out"
 # node packages: once per container (was: npm install of lighthouse & co. on every run)
 G=$(npm root -g); NM=/tmp/gate-node
@@ -36,7 +44,7 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"
   export LINK_CACHE=/mnt/project-files/mi-patin/audit/gate/.cache/links-ok.json   # full mode asks every link again
@@ -72,7 +80,13 @@ want() { [ -z "$ONLY" ] && return 0; case ",$ONLY," in *,"$1",*) return 0;; esac
   # estándar SEO (etalon-seo.md, A11): 0 errores E en 18 tipos de página
   step seo_ref python3 -I "$TOOLS/seo_ref_audit.py" "$OUT/seo_ref"
   # 18.12 (Alex): products of one model in several sizes/colours must let the buyer switch; eWheel false friends per language
-  step familias python3 -I familias.py "$OUT" ) &
+  step familias python3 -I familias.py "$OUT"
+  # 18.12 R30: regressions of the live Fable audit of «ag» (charger picker in all languages, empty hub button, forbidden links)
+  step ag_checks python3 -I ag_checks.py "$PREVIEW_THEME_ID"
+  # 18.12 R30: DGT/EU-version logic must work through TRANSLATED handles (de/ru/ar/en/fr x country ES/DE)
+  step handles_logic python3 -I handles_logic.py "$PREVIEW_THEME_ID"
+  # 18.12 R30 (Alex: translated URLs): old URL = one 301 to the new, canonical, hreflang x20 on a sample of translated resources
+  step handles_urls python3 -I handles_gate.py /mnt/project-files/mi-patin/indexacion/handles-2026-12-18 ) &
 # browser lane(s): starts at once; one browser at a time unless GATE_LANES=2
 lane_a() {
   step visual node visual.mjs "$OUT/visual" 390,1280,1920 es
@@ -88,10 +102,22 @@ lane_a() {
   #   translated labels, approved menu (menu_aprobado.json)
   step vacios node vacios.mjs "$OUT"
   step menu python3 -I menu.py "$OUT"
-  step chg node chg_langs.mjs "$OUT/chg"   # charger picker gives the same data in every language (no filtering by translated fields)
-  step liquid node liquid_errors.mjs "$OUT/liquid"   # «Liquid error» in the HTML that theme_screenshot does not show (category thread 18.12)
-  step spacing node spacing.mjs "$OUT/spacing"   # R38 category thread: overflow, cut rows, uneven gaps, stuck elements
+  step liquid_errors node liquid_errors.mjs "$OUT/le"   # 18.12 R30: visible «Liquid error» in storefront HTML
+  step logo_tag node logo_tag.mjs "$PREVIEW_THEME_ID"   # 19.12 Alex: «online shop» pill by the logo, 19 langs x phone/PC
+  step gpsr python3 -I gpsr_check.py "$PREVIEW_THEME_ID"   # 19.12 GPSR manufacturer block on EWHEEL products, 20 langs
+  step catalog_i18n python3 -I catalog_i18n.py --fetch "$W/catalog"   # 20.12 translation quality of the live catalog, 20 langs (audit 2-6)
+  step phone python3 -I phone_check.py "$PREVIEW_THEME_ID"   # R27 personal phone nowhere public, 20 langs
+  step laborables python3 -I laborables_check.py "$PREVIEW_THEME_ID"   # 18.12 ES «24 h laborables»
+  step aj_fixes node aj_fixes.mjs "$PREVIEW_THEME_ID"   # 20.12 Fable aj I-1..I-4
+  step spec_es python3 -I spec_es_check.py "$PREVIEW_THEME_ID"   # 21.12 ES spec chips without English Left/Right
+  step wide node wide_check.mjs "$PREVIEW_THEME_ID"   # 21.12 nothing wider than 390 px, 20 langs
+  step search_voltage python3 -I search_voltage_check.py "$PREVIEW_THEME_ID"   # 21.12 search with explicit voltage shows no other voltage
+  step lcp node lcp_check.mjs "$PREVIEW_THEME_ID"   # 20.12 LCP/HTML-size/blocking-script regression guard (lab, phone emulation)
+  step chg_langs node chg_langs.mjs "$OUT/chg"          # 18.12 R30: charger picker equal in all languages
   step reviews node reviews.mjs "$OUT/reviews"   # Judge.me widget/badge/translations (category thread, R38)
+  # R38 (Alex 18.12 «отступы»): overflow, cut rows, uneven gaps, stuck elements. The step was lost 18-21.12 when a second copy of
+  # gate.sh overwrote this one in the shared folder; back since the two copies were merged (21.12, weekly optimisation).
+  step spacing node spacing.mjs "$OUT/spacing"
 }
 lane_b() {
   step align env ALIGN_LANGS=$VL node align.mjs
@@ -130,6 +156,7 @@ probs += [f"consola: {x}" for x in section("console.txt", "## Consola")]
 probs += [f"idiomas: {x}" for x in section("i18n.txt", "## 20 idiomas")]
 probs += [f"velocidad: {x}" for x in section("speed.txt", "### Errores")]
 probs += [f"seo: {x}" for x in section("seo.txt", "## SEO")]
+notes += [f"scripts: {l[5:].strip()}" for l in (lines("gate_sync.txt", None) if os.path.exists(os.path.join(out, "gate_sync.txt")) else []) if l.startswith(("SYNC SIN PUBLICAR", "SYNC CONFLICTO", "SYNC NO COMPROBADO"))]
 notes += [f"seo: {x}" for x in section("seo.txt", "### Avisos")]
 notes += [f"textos: {x}" for x in section("seo.txt", "### Nombres")]
 probs += [f"país: {x}" for x in section("pais.txt")]
@@ -148,13 +175,26 @@ probs += [f"vacíos: {x}" for x in section("vacios.txt", "## Vacíos")]
 notes += [f"vacíos: {x}" for x in section("vacios.txt", "## Avisos vacíos")]
 probs += [f"menú: {x}" for x in section("menu.txt", "## Menú")]
 notes += [f"menú: {x}" for x in section("menu.txt", "## Avisos menú")]
-probs += [f"liquid: {l.strip()}" for l in lines("liquid.txt", None) if "Liquid" in l and "error" in l.lower()]
-probs += [f"selector: {l.strip()}" for l in lines("chg.txt", None) if l.strip() and not l.startswith("CARGADORES OK") and not l.startswith("chg:")]
-_sp = lines("spacing.txt", None)
-probs += [f"espacios: {l.strip()}" for l in _sp if re.match(r"^\d+px /", l.strip())]
-if _sp and not any(l.startswith(("ESPACIADO OK", "ESPACIADO:")) for l in _sp): probs.append("espacios: el script no terminó o quedó ciego: " + " ".join(_sp[:2])[:160])
 probs += [f"familias: {x}" for x in section("familias.txt", "## Familias")]
+probs += [f"liquid_errors: {l.strip()}" for l in lines("liquid_errors.txt", None) if l.strip() and not l.startswith("LIQUID OK")]
+probs += [f"logo_tag: {l.strip()}" for l in lines("logo_tag.txt", None) if l.strip() and "0 problems" not in l]
+probs += [f"catalog_i18n: {l.strip()}" for l in lines("catalog_i18n.txt", None) if l.strip() and "0 problems" not in l]
+probs += [f"phone: {l.strip()}" for l in lines("phone.txt", None) if l.strip() and "0 problems" not in l]
+probs += [f"laborables: {l.strip()}" for l in lines("laborables.txt", None) if l.strip() and "0 problems" not in l]
+probs += [f"aj_fixes: {l.strip()}" for l in lines("aj_fixes.txt", None) if l.strip() and "0 problems" not in l and not l.startswith("[agent-proxy]") and " — connect_rejected" not in l and not l.startswith(("If a host", "Use the Read"))]
+probs += [f"spec_es: {l.strip()}" for l in lines("spec_es.txt", None) if l.strip() and "0 problems" not in l]
+probs += [f"search_voltage: {l.strip()}" for l in lines("search_voltage.txt", None) if l.strip() and l.startswith("BAD")]
+probs += [f"wide: {l.strip()}" for l in lines("wide.txt", None) if l.strip() and "0 problems" not in l and not l.startswith(("[agent-proxy]", "If a host", "Use the Read")) and " — connect_rejected" not in l]
+probs += [f"gpsr: {l.strip()}" for l in lines("gpsr.txt", None) if l.strip() and "0 problems" not in l]
+probs += [f"lcp: {l.strip()}" for l in lines("lcp.txt", None) if l.strip() and ": LCP " not in l.split("ms")[0][-12:] and ("> " in l or "error" in l)]
+probs += [f"chg_langs: {l.strip()}" for l in lines("chg_langs.txt", None) if l.strip() and not l.startswith("CARGADORES OK")]
+probs += [f"handles_logic: {x}" for x in section("handles_logic.txt", "## Problemas")]
+probs += [f"handles_urls: {x}" for x in section("handles_urls.txt", "## Problemas")]
+probs += [f"ag_checks: {x}" for x in section("ag_checks.txt", "## Problemas")]
 notes += [f"familias: {x}" for x in section("familias.txt", "## Avisos familias")]
+_sp = lines("spacing.txt", None)
+probs += [f"spacing: {l.strip()}" for l in _sp if re.match(r"^\d+px /", l.strip())]
+if _sp and not any(l.startswith(("ESPACIADO OK", "ESPACIADO:")) for l in _sp): probs.append("spacing: el script no terminó o quedó ciego: " + " ".join(_sp[:2])[:160])
 probs += [f"reseñas: {l.strip()}" for l in lines("reviews.txt", None)[1:] if l.strip() and not l.startswith("RESEÑAS OK")]
 notes += [f"compra: {x}" for x in section("journey.txt", "## Notas")]
 notes += [f"velocidad: {x}" for x in section("speed.txt", "### Medidas")]
@@ -179,14 +219,14 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "liquid", "chg") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "wide", "lcp") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
     if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas", "spacing": "espacios", "liquid": "liquid", "chg": "selector"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
     end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done ", "vacios": "done vacios"}.get(f)

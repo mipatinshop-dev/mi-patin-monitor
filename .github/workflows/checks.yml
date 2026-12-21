@@ -37,7 +37,10 @@ jobs:
     needs: pick
     if: needs.pick.outputs.tools != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 180   # 18.12: livecheck needs >75 min (cancelled 17.12 17:23, 20:44, 18.12 05:12); public repo = free minutes
+    # 21.12 (weekly optimisation): every livecheck run since 17.12 was cancelled at this limit with NO result at all — one script
+    # hung after structure.py and the results were only copied at the very end. Now each script has its own time limit (T below)
+    # and the results folder is filled as the scripts finish, so one slow script costs its own result only.
+    timeout-minutes: 240
     strategy: {fail-fast: false, matrix: {tool: "${{ fromJSON(needs.pick.outputs.tools) }}"}}
     concurrency: {group: "check-${{ matrix.tool }}-${{ github.ref }}", cancel-in-progress: true}
     steps:
@@ -53,28 +56,35 @@ jobs:
           [ -n "$P" ] && export PREVIEW_THEME_ID=$P
           [ "${{ github.event_name }}" = push ] && grep -qx fast livecheck/run.txt && export LANGS=es,en,ru,ar SAMPLE=10
           a=0; s=0; b=0; c=0; v=0; p=0; q=0; r=0; g=0
-          python3 livecheck/check.py || a=$?
-          python3 livecheck/structure.py || s=$?
-          python3 livecheck/seo.py livecheck-out > livecheck-out/seo.txt || q=$?   # SEO tags (20 hreflang, canonical, noindex, JSON-LD)
-          python3 livecheck/pais.py > livecheck-out/pais.md || p=$?   # T17: country drives content (normativa.json)
+          mkdir -p out livecheck-out; : > out/timing.txt
+          # T <minutes> <name> <command...>: time limit per script (exit 124 = limit reached), seconds per script in out/timing.txt,
+          # partial results copied to out/ after every script (the «results» step publishes out/ even if a later script fails)
+          T() { local m=$1 n=$2 t0=$(date +%s) rc=0; shift 2; timeout -k 30 "${m}m" "$@" || rc=$?
+                echo "$n rc=$rc $(( $(date +%s) - t0 )) s$([ $rc = 124 ] && echo ' TIEMPO AGOTADO')" | tee -a out/timing.txt
+                cp -r livecheck-out/. out/ 2>/dev/null; return $rc; }
+          [ -z "${LANGS:-}" ] && export MAXLINKS=4000   # 21.12: 3 293 unique links, the old limit of 2 500 made every full run «INCOMPLETA»
+          T 60 check python3 livecheck/check.py || a=$?
+          T 45 structure python3 livecheck/structure.py || s=$?
+          T 20 seo bash -c 'python3 livecheck/seo.py livecheck-out > livecheck-out/seo.txt' || q=$?   # SEO tags (20 hreflang, canonical, noindex, JSON-LD)
+          T 25 pais bash -c 'python3 livecheck/pais.py > livecheck-out/pais.md' || p=$?   # T17: country drives content (normativa.json)
           # R30: regresiones de auditorías (regress.py --selftest prueba las reglas sin red). Copia = solo páginas; en vivo = páginas + catálogo + blog.
           python3 livecheck/regress.py --selftest || r=$?
-          if [ -n "$P" ]; then PREVIEW=$P python3 livecheck/regress.py livecheck-out --scope tema ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt || r=$?
-          else python3 livecheck/regress.py livecheck-out --scope all ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt || r=$?; fi
+          if [ -n "$P" ]; then PREVIEW=$P T 40 regress bash -c "python3 livecheck/regress.py livecheck-out --scope tema ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt" || r=$?
+          else T 40 regress bash -c "python3 livecheck/regress.py livecheck-out --scope all ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt" || r=$?; fi
           # GUARDIA SEO (17.12): en vivo = invariantes (verificación Google/Bing, canonical, hreflang, noindex, JSON-LD, robots.txt, sitemap);
           # con preview = la copia no pierde ni cambia nada de SEO respecto al vivo (cambios a propósito: livecheck/seo_aprobado.json)
           python3 -I livecheck/seo_guard.py --selftest || g=$?
-          python3 -I livecheck/seo_guard.py livecheck-out/seo_guard > livecheck-out/seo_guard.txt || g=$?
+          T 20 seo_guard bash -c 'python3 -I livecheck/seo_guard.py livecheck-out/seo_guard > livecheck-out/seo_guard.txt' || g=$?
           npm i --no-save playwright@1 pixelmatch@6 pngjs@7 && npx playwright install --with-deps chromium
-          node livecheck/layout.mjs || b=$?
-          node livecheck/align.mjs || c=$?
+          T 25 layout node livecheck/layout.mjs || b=$?
+          T 25 align node livecheck/align.mjs || c=$?
           # R30: constructor de kits en navegador real + reglas (regress.py --scope kit). Necesita los 4 hubs con constructor.
           # kit builders removed from the hubs on «ag» 18.12 (Alex 10:34): kit check only with a line «kit» in run.txt
           if grep -qx kit livecheck/run.txt; then
             PREVIEW=$P node livecheck/kit.mjs livecheck-out > livecheck-out/kit.txt || r=$?
             PREVIEW=$P python3 livecheck/regress.py livecheck-out/kit-regress --scope kit --kit livecheck-out/kit.json > livecheck-out/kitreg.txt || r=$?
           fi
-          mkdir -p out && cp -r livecheck-out/* out/
+          cp -r livecheck-out/. out/
           if [ -n "$P" ]; then node livecheck/visual.mjs out/visual 390,1280 es || v=$?; rm -f out/visual/*_live.png out/visual/*_copy.png; fi
           echo "check=$a structure=$s seo=$q pais=$p regress=$r seo_guard=$g layout=$b align=$c visual=$v preview=${P:-live}" | tee out/RESULT.txt
           test $a = 0 && test $s = 0 && test $q = 0 && test $p = 0 && test $r = 0 && test $g = 0 && test $b = 0 && test $c = 0 && test $v = 0

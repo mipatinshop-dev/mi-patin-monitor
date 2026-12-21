@@ -81,6 +81,7 @@ for (const loc of LOCALES) {
     const r = await go(p, `${pre}/products/${PRODUCT}`);
     if (r.status() !== 200) { issues.push(`[${loc}] ficha HTTP ${r.status()}`); continue; }
     if (!p.url().includes(pre + '/products/')) issues.push(`[${loc}] la ficha redirige a ${p.url()}`);
+    await p.locator('#shopify-pc__banner button').last().click({timeout:3000}).catch(()=>{});  // cookie banner covers the buy button on phones
     const add = p.locator('button[name=add]').first();
     if (!(await add.isVisible())) { issues.push(`[${loc}] botón de compra no visible`); continue; }
     await add.click(); await p.waitForTimeout(3000);
@@ -170,6 +171,8 @@ for (const loc of ['es', 'de']) {
   const [c, p] = await ctx(loc);
   try {
     await go(p, `${pre}/`);
+    const sb = p.locator('button[data-mp-search]:visible').first();  // 17.12: search row is a button that opens the search dialog
+    if (await sb.count()) { await p.locator('#shopify-pc__banner button').last().click({timeout:3000}).catch(()=>{}); await sb.click().catch(()=>{}); await p.waitForTimeout(900); }
     const q = p.locator('form[action*="/search"] input[name=q]:visible').first();
     if (await q.count()) { await q.fill('xiaomi'); await q.press('Enter'); await p.waitForTimeout(3500);
       if (!/\/search/.test(p.url())) issues.push(`[${loc}] el buscador no abre /search (${p.url()})`);

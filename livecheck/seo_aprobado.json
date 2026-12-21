@@ -34,6 +34,49 @@
    "fecha": "2026-12-17"
   },
   {
+   "tipo": "patinete",
+   "campo": "h1",
+   "idiomas": "*",
+   "contiene": "NIU",
+   "motivo": "Alex: título del patinete sin código ES-GY (hilo venta patinetes/bicis)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwRFceUtDYXC6J7kDs3fnVsC",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "modelo_tipo_p2",
+   "campo": "title",
+   "idiomas": "*",
+   "motivo": "«Page N» traducido a cada idioma (auditoría copia ae #2)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "buscar",
+   "campo": "*",
+   "idiomas": "*",
+   "contiene": "resultados",
+   "motivo": "número de resultados de búsqueda cambia con el catálogo (no es cambio de tema)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "*",
+   "campo": "og:image",
+   "idiomas": "*",
+   "contiene": "https://",
+   "motivo": "og:image pasa de http a https (regresión seo S9, auditoría copia ae)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tipo": "buscar",
+   "campo": "*",
+   "idiomas": "*",
+   "motivo": "número de resultados de búsqueda cambia con el catálogo (todas las lenguas)",
+   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
+   "fecha": "2026-12-17"
+  },
+  {
    "tipo": "home",
    "campo": "title",
    "idiomas": "*",

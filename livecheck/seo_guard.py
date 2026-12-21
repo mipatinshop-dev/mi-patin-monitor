@@ -106,6 +106,11 @@ def attrs(tag):
     return {m[0].lower(): html.unescape(m[1] or m[2] or m[3]) for m in ATTR.findall(tag)}
 
 
+def pct_norm(u):
+    """%D8 and %d8 are the same URL (Shopify writes canonicals in lower-case hex): compare with upper-case hex."""
+    return re.sub(r"%[0-9a-fA-F]{2}", lambda m: m.group(0).upper(), u)
+
+
 def strip_pv(u):
     u = re.sub(r"([?&])preview_theme_id=\d+&?", r"\1", u or "")
     return re.sub(r"[?&]$", "", u)
@@ -277,7 +282,7 @@ def invariants(t, lang, url, f, pins):
         out.append(("nofollow", "meta robots nofollow: los enlaces de la página dejan de contar (%s)" % f["robots"]))
     if f["canonical_n"] != 1:
         out.append(("canonical-n", "canonical: %d etiquetas (debe ser 1)" % f["canonical_n"]))
-    elif f["canonical"].rstrip("/") != own.rstrip("/"):
+    elif pct_norm(f["canonical"].rstrip("/")) != pct_norm(own.rstrip("/")):
         out.append(("canonical", "canonical no es la propia página: %s" % f["canonical"]))
     codes = set(f["hreflang"])
     miss = [l for l in LANGS + ["x-default"] if not has_lang(codes, l)]
@@ -377,6 +382,8 @@ def compare(t, lang, live, copy, ap):
         va, vb = set(live["ld_vals"].get(typ, [])), set(copy["ld_vals"].get(typ, []))
         if typ in ("BreadcrumbList", "ListItem"):
             continue   # names and URLs of the crumbs are compared below (migas, migas_url)
+        if typ == "ItemList":
+            continue   # the product list of a collection follows stock/sort order (sort_sold_out job): only count and fields are checked above
         if va - vb and not gone and copy["ld_n"].get(typ, 0) >= live["ld_n"].get(typ, 0):
             a1, b1 = sorted(va - vb)[:3], sorted(vb - va)[:3]
             if True:
@@ -413,8 +420,8 @@ def compare(t, lang, live, copy, ap):
     return P, A, B
 
 
-CATALOGUE = ("/", "/collections", "/collections/frenos", "/collections/xiaomi-m365/tipo-frenos", "/products/cargador-xiaomi-m365-42v-1-5a",
-             "/blogs/blog", "/blogs/blog/guia", "/pages/envios", "/collections/frenos?page=2", "/en", "/en/collections/frenos", "/de/products/cargador-xiaomi-m365-42v-1-5a", "/ru/blogs/blog/guia")
+CATALOGUE = ("/", "/collections", "/collections/frenos", "/collections/xiaomi-m365/tipo-frenos", "/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi",
+             "/blogs/blog", "/blogs/blog/guia", "/pages/envios", "/collections/frenos?page=2", "/en", "/en/collections/frenos", "/de/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi", "/ru/blogs/blog/guia")
 
 
 def robots_groups(txt):
