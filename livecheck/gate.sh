@@ -132,7 +132,7 @@ lane_b() {
   step journey node journey.mjs "$OUT"   # 4 checkouts max (Cloudflare)
   # 21.12 (Alex «запусти тестирование»): buyer journey in a real browser: search -> card -> cart + / − / remove, double click, long name,
   # sold-out, colour/size tiles, RTL, country selector, account redirect, contact/newsletter validation. No checkout here (journey has 4).
-  step compra env LANGS=es,de,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"
+  if [ "$MODE" = fast ]; then step compra env LANGS=es,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; else step compra env LANGS=es,de,ru,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; fi
 }
 if [ "${GATE_LANES:-1}" = 2 ]; then lane_a & lane_b & else ( lane_b; lane_a ) & fi
 wait $(jobs -p | grep -vx "${LOCKPID:-x}")
