@@ -102,6 +102,33 @@ def get(o, path, data=None, tries=3):
             time.sleep(PAUSE)
 
 
+SHOPIFY_OWN = ("shopify.com", "shop.app", "accounts.shopify.com")   # Shopify's own login / customer-account hosts
+
+
+def offsite_ok(location):
+    """True if a redirect leaves the shop for a Shopify-hosted page (customer accounts, Shop login). Such a page cannot
+    be opened from the project containers (host not allowed -> «HTTP 0»), which is not a broken link."""
+    host = urllib.parse.urlparse(location or "").hostname or ""
+    return any(host == d or host.endswith("." + d) for d in SHOPIFY_OWN)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def first_hop(h):
+    """(status, Location) of the link itself, without following redirects."""
+    try:
+        o = urllib.request.build_opener(_NoRedirect)
+        o.addheaders = [("User-Agent", "Mozilla/5.0 (compatible; mp-livecheck/1.1)")]
+        r = o.open(BASE + h, timeout=40); return r.status, ""
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location", "")
+    except Exception:
+        return 0, ""
+
+
 def link_status(o, h):
     """Status of an internal link. HEAD first (no 0.5-1 MB body); not 200 -> the old full GET decides."""
     url = with_preview(BASE + h)
@@ -118,6 +145,10 @@ def link_status(o, h):
     st, _, _ = get(o, h)
     if st == 429:
         time.sleep(20); st, _, _ = get(o, h)
+    if st == 0:   # 21.12: /account -> 302 shopify.com/<shop>/account was «enlace roto /account: HTTP 0» in every gate
+        c, loc = first_hop(h)
+        if c in (301, 302, 303, 307, 308) and offsite_ok(loc):
+            return 200
     return st
 
 

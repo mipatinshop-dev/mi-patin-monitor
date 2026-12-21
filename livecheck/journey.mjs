@@ -66,7 +66,10 @@ async function ctx(locale = 'es-ES') {
 }
 async function go(p, path) {
   await sleep(1200);
-  const r = await p.goto(BASE + pv(path), { waitUntil: 'domcontentloaded', timeout: 60000 });
+  // one more try after a pause when the page does not answer in time: a slow answer is not a defect of the theme (21.12)
+  let r;
+  try { r = await p.goto(BASE + pv(path), { waitUntil: 'domcontentloaded', timeout: 60000 }); }
+  catch (e) { if (!/Timeout/.test(String(e))) throw e; await sleep(20000); r = await p.goto(BASE + pv(path), { waitUntil: 'domcontentloaded', timeout: 60000 }); }
   await p.waitForTimeout(2500);
   return r;
 }
