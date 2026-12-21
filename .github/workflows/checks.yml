@@ -69,6 +69,7 @@ jobs:
           T 25 pais bash -c 'python3 livecheck/pais.py > livecheck-out/pais.md' || p=$?   # T17: country drives content (normativa.json)
           # R30: regresiones de auditorías (regress.py --selftest prueba las reglas sin red). Copia = solo páginas; en vivo = páginas + catálogo + blog.
           python3 livecheck/regress.py --selftest || r=$?
+          python3 livecheck/catalog_titles.py --selftest || r=$?
           if [ -n "$P" ]; then PREVIEW=$P T 40 regress bash -c "python3 livecheck/regress.py livecheck-out --scope tema ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt" || r=$?
           else T 40 regress bash -c "python3 livecheck/regress.py livecheck-out --scope all ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt" || r=$?; fi
           # GUARDIA SEO (17.12): en vivo = invariantes (verificación Google/Bing, canonical, hreflang, noindex, JSON-LD, robots.txt, sitemap);
