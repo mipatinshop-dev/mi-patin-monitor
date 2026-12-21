@@ -15,6 +15,19 @@ def get(path):
     body, code = r.stdout.rsplit("\n", 1)
     time.sleep(0.8)
     return code, body
+def forbidden_links(h):
+    """Links to the supplier's domains / Google Drive in the page body. The GPSR block (section.mp-gpsr, the
+    manufacturer's legal contact required by EU law) is a legal text and is allowed to name the manufacturer."""
+    body = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", h)
+    body = re.sub(r'(?is)<section[^>]*class="[^"]*\bmp-gpsr\b[^"]*"[^>]*>.*?</section>', " ", body)
+    return [m.group(1) for m in re.finditer(r'href="([^"]*(?:ewheel\.es|drive\.google\.com|docs\.google\.com)[^"]*)"', body)]
+if os.environ.get("AG_SELFTEST"):
+    g = '<section class="mp-gpsr" data-mp-gpsr><dd><a href="mailto:info@ewheel.es">x</a></dd></section>'
+    cases = [("gpsr only", g, 0), ("description link", '<p><a href="https://ewheel.es/x">a</a></p>' + g, 1),
+             ("mail outside gpsr", '<a href="mailto:info@ewheel.es">x</a>', 1), ("drive", '<a href="https://drive.google.com/f">m</a>', 1),
+             ("in script", '<script>var a=\'<a href="https://ewheel.es">\'</script>', 0), ("clean", '<a href="/cart">c</a>', 0)]
+    bad = [n for n, h, want in cases if len(forbidden_links(h)) != want]
+    print("AG SELFTEST", "FALLO " + ", ".join(bad) if bad else f"OK {len(cases)} casos"); sys.exit(1 if bad else 0)
 get("/")
 probs = []
 def size(html):
@@ -34,9 +47,8 @@ for hub in ["/collections/ruedas", "/collections/frenos"]:
 for p in ["/products/patinete-niu-kqi-100p-es-gy", "/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi", "/products/patinete-niu-kqi2-pro-eu-wt"]:
     c, h = get(p)
     if c != "200": probs.append(f"{p}: HTTP {c}"); continue
-    body = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", h)
-    for m in re.finditer(r'href="([^"]*(?:ewheel\.es|drive\.google\.com|docs\.google\.com)[^"]*)"', body):
-        probs.append(f"{p}: enlace a dominio prohibido {m.group(1)[:90]}")
+    for bad in forbidden_links(h):
+        probs.append(f"{p}: enlace a dominio prohibido {bad[:90]}")
 # 18.12 live audit of «ah»: home helmets row selected by translated title -> empty in de/ru/ar/en
 for pre in ["", "/de", "/ru", "/en"]:
     c, h = get(pre + "/")

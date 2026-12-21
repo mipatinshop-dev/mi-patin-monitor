@@ -72,7 +72,8 @@ step() {   # step <name> <command...>: output -> <name>.txt, exit code -> <name>
   "$@" > "$OUT/$n.txt" 2>&1; echo $? > "$OUT/$n.rc"
   # 21.12: a script that saw the rate limit or a challenge instead of the shop is BLIND, its lines are not findings.
   # Wait and run it once more; if it is blind again the lines stay and block (a blind check is never «0 problems»).
-  if grep -qE "$BLIND_RX" "$OUT/$n.txt" 2>/dev/null; then
+  # journey is not repeated: 4 more checkouts in a row would pass the limit of 5 and close the shop for this address.
+  if [ "$n" != journey ] && grep -qE "$BLIND_RX" "$OUT/$n.txt" 2>/dev/null; then
     cp "$OUT/$n.txt" "$OUT/$n.ciego1.txt"; echo "$n CIEGO: repetido tras ${BLIND_WAIT:-120} s" >> "$OUT/reintentos.txt"; sleep "${BLIND_WAIT:-120}"
     "$@" > "$OUT/$n.txt" 2>&1; echo $? > "$OUT/$n.rc"
   fi
@@ -138,11 +139,13 @@ lane_b() {
   step verstka node "$TOOLS/verstka/check.js" "$OUT/verstka" "$QL" 390,1280
   if want layout; then while [ ! -f "$OUT/check.rc" ]; do sleep 5; done; fi   # layout.mjs needs the locale list from check.py
   step layout node layout.mjs
-  step journey node journey.mjs "$OUT"   # 4 checkouts max (Cloudflare)
 }
 if [ "${GATE_LANES:-1}" = 2 ]; then lane_a & lane_b & else ( lane_b; lane_a ) & fi
 wait $(jobs -p | grep -vx "${LOCKPID:-x}")
 step speed node speed.mjs "$OUT"   # alone: Lighthouse needs a quiet line
+# 21.12: the 4 test checkouts are the LAST thing of the gate. After them the shop answers 429 for some minutes; when journey
+# ran in the middle, the next step (visual) was blind and had to be repeated (+23 min).
+step journey node journey.mjs "$OUT"   # 4 checkouts max (Cloudflare)
 cp livecheck-out/report.md "$OUT/check-report.md" 2>/dev/null
 echo "TOTAL $(( $(date +%s) - T_RUN ))" >> "$OUT/timing.txt"; echo "COLA $(( T_RUN - T_START ))" >> "$OUT/timing.txt"
 export GATE_ONLY="$ONLY" GATE_MODE="$MODE"

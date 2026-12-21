@@ -13,7 +13,9 @@
 //
 //   MP_NET=0            switch off (old behaviour)
 //   MP_NET_PACE_MS=700  minimum gap between two shop requests of all browser processes
-//   MP_NET_TRIES=5      attempts per request (waits 10, 20, 40, 60 s)
+//   MP_NET_PACE_XHR_MS=600  the same for background calls (XHR/fetch), queued apart from page loads
+//   MP_NET_TRIES=4      attempts per request (waits 10, 20, 40 s)
+//   MP_NET_GOTO_MS=180000   minimum time limit of page.goto (so the waits above fit)
 //   MP_NET_LOG=<file>   one line per retry / failure (gate.sh sets it: <out>/mp_net.log)
 //   node mp_net.mjs --selftest   offline test with a local server: challenge and 429 are retried, a real 404 is passed on
 import fs from 'fs';
@@ -22,20 +24,25 @@ import { chromium, firefox, webkit } from 'playwright';
 
 const HOSTS = new Set((process.env.MP_NET_HOSTS || 'tienda.mi-patin.es,mi-patin-tienda.myshopify.com').split(','));
 const PACE = Number(process.env.MP_NET_PACE_MS || 700);
-const TRIES = Number(process.env.MP_NET_TRIES || 5);
-const WAITS = (process.env.MP_NET_WAITS || '10,20,40,60').split(',').map(Number);   // seconds
+const PACE_XHR = Number(process.env.MP_NET_PACE_XHR_MS || 600);
+const GOTO_MIN = Number(process.env.MP_NET_GOTO_MS || 180000);
+const TRIES = Number(process.env.MP_NET_TRIES || 4);
+const WAITS = (process.env.MP_NET_WAITS || '10,20,40').split(',').map(Number);   // seconds
 const LOG = process.env.MP_NET_LOG || '';
 const STAMP = process.env.MP_NET_STAMP || '/tmp/mp-net.stamp';
 const STATIC = /\.(css|js|mjs|map|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf|mp4|webm)$/i;
-const SKIP = /^\/(cdn|cdn-cgi|checkouts|cart\/c|wpm|web-pixels|\.well-known)(\/|$)/;
+const SKIP = /^\/(cdn|cdn-cgi|checkouts|cart\/c|wpm|web-pixels[^/]*|\.well-known)(\/|$)/;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = s => { if (LOG) try { fs.appendFileSync(LOG, `${new Date().toISOString().slice(11, 19)} ${s}\n`); } catch {} };
 
 // one shop request at a time for all browser processes of the container: a directory is the mutex, a file keeps the time of
 // the last request. A lock older than 90 s belongs to a dead process and is removed.
-async function pace() {
-  const lock = STAMP + '.lock';
+// Page documents and background calls (XHR/fetch) queue separately: a page full of section calls in one script must not make
+// a page load of another script wait past its 60 s limit (21.12: first page of journey timed out behind verstka's calls).
+async function pace(kind = 'doc') {
+  const STAMP_K = kind === 'doc' ? STAMP : STAMP + '.xhr', PACE_K = kind === 'doc' ? PACE : PACE_XHR;
+  const lock = STAMP_K + '.lock';
   for (let i = 0; i < 600; i++) {
     try { fs.mkdirSync(lock); break; } catch {
       try { if (Date.now() - fs.statSync(lock).mtimeMs > 90000) fs.rmdirSync(lock); } catch {}
@@ -43,10 +50,10 @@ async function pace() {
     }
   }
   try {
-    let last = 0; try { last = Number(fs.readFileSync(STAMP, 'utf8')) || 0; } catch {}
-    const w = last + PACE - Date.now();
-    if (w > 0) await sleep(Math.min(w, PACE));
-    fs.writeFileSync(STAMP, String(Date.now()));
+    let last = 0; try { last = Number(fs.readFileSync(STAMP_K, 'utf8')) || 0; } catch {}
+    const w = last + PACE_K - Date.now();
+    if (w > 0) await sleep(Math.min(w, PACE_K));
+    fs.writeFileSync(STAMP_K, String(Date.now()));
   } finally { try { fs.rmdirSync(lock); } catch {} }
 }
 
@@ -68,7 +75,7 @@ async function handler(route) {
   if (!shouldRoute(req.url(), req.resourceType())) return route.fallback();
   const path = (() => { const u = new URL(req.url()); return u.pathname + u.search; })();
   for (let i = 0; i < TRIES; i++) {
-    await pace();
+    await pace(req.resourceType() === 'document' ? 'doc' : 'xhr');
     let resp, err = '';
     try { resp = await route.fetch({ maxRedirects: 0, timeout: 45000 }); } catch (e) { err = String(e.message || e).split('\n')[0]; }
     if (resp) {
@@ -95,6 +102,14 @@ async function patchContext(ctx) {
   if (ctx.__mpNet) return ctx;
   ctx.__mpNet = true;
   await ctx.route(u => HOSTS.has(u.hostname), handler);
+  // the retries above can take longer than the 60 s the scripts give page.goto: a rate limit of the shop must not turn into
+  // a «Timeout exceeded» finding, so a navigation gets at least GOTO_MIN ms
+  const longer = pg => {
+    if (pg.__mpNet) return; pg.__mpNet = true;
+    const g = pg.goto.bind(pg);
+    pg.goto = (url, o = {}) => g(url, { ...o, timeout: o.timeout === 0 ? 0 : Math.max(o.timeout || 30000, GOTO_MIN) });
+  };
+  ctx.pages().forEach(longer); ctx.on('page', longer);
   return ctx;
 }
 
@@ -129,6 +144,7 @@ async function selftest() {
     if (p === '/flaky') return hits[p] < 3 ? html(403, '<title>Just a moment...</title>') : html(200, '<h1>flaky ok</h1>');
     if (p === '/limit') return hits[p] < 2 ? html(429, 'Too many') : html(200, '<h1>limit ok</h1>');
     if (p === '/dead') return html(429, 'Too many');
+    if (p === '/slow') return void setTimeout(() => html(200, '<h1>slow ok</h1>'), 1500);
     if (p === '/redir') { s.writeHead(302, { location: '/ok' }); return s.end(); }
     return html(404, '<h1>no existe</h1>');
   });
@@ -144,6 +160,8 @@ async function selftest() {
   r = await p.goto(base + '/gone'); t('good: a real 404 is passed on at once', r.status() === 404 && hits['/gone'] === 1);
   r = await p.goto(base + '/redir'); t('good: redirect followed by the browser', p.url().endsWith('/ok') && r.status() === 200);
   r = await p.goto(base + '/dead'); t('bad: always 429 reaches the script as 429 after all attempts', r.status() === 429 && hits['/dead'] === TRIES);
+  r = await p.goto(base + '/slow', { timeout: 500 }); t('bad -> waited: a page slower than the limit of the script still loads', r.status() === 200);
+  t('unit: web pixel sandbox is not routed', !shouldRoute('https://tienda.mi-patin.es/web-pixels@7a99cb/custom/x/sandbox/modern/cart', 'document') && !shouldRoute('https://tienda.mi-patin.es/web-pixels/x', 'document'));
   t('unit: static and checkout are not routed', !shouldRoute('https://tienda.mi-patin.es/cdn/shop/t/1/assets/a.js', 'script') && !shouldRoute('https://tienda.mi-patin.es/checkouts/cn/x', 'document') && shouldRoute('https://tienda.mi-patin.es/collections/frenos', 'document') && !shouldRoute('https://www.googletagmanager.com/gtm.js', 'script'));
   t('unit: challenge detection', isChallenge(429) && isChallenge(403, {}, '<title>Just a moment...</title>') && !isChallenge(200, {}, '') && !isChallenge(404, {}, '<h1>no</h1>'));
   await b.close(); srv.close();
