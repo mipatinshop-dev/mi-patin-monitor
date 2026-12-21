@@ -11,6 +11,13 @@ const LANGS = (process.env.I18N_LANGS || 'es,en,pt,fr,de,it,nl,el,hr,bg,pl,cs,hu
 const PAGES = { home: '/', hub: '/collections/frenos' };
 const ES_UI = ['Precio solo online', 'Añadir al carrito', 'Agregar al carrito', 'Envío gratis desde', 'País de envío', 'Ver todos', 'Agotado',
   'Tu carrito está vacío', 'Elige tu modelo', 'Buscar', 'Catálogo', 'Mi patinete', 'Recambios', 'Compatibles'];
+// Words that are also correct Portuguese («Catálogo», «Ver todos», «Buscar»): not Spanish leftovers on /pt (21.12 false positive)
+const PT_OK = new Set(['Ver todos', 'Catálogo', 'Buscar']);
+const esUiFor = (l) => ES_UI.filter(w => !(l === 'pt' && PT_OK.has(w)));
+if (process.argv.includes('--selftest')) {
+  const ok = !esUiFor('pt').includes('Catálogo') && esUiFor('pt').includes('Agotado') && esUiFor('de').includes('Catálogo');
+  console.log('I18N SELFTEST', ok ? 'OK' : 'FALLO'); process.exit(ok ? 0 : 1);
+}
 fs.mkdirSync(`${OUT}/i18n`, { recursive: true });
 const errors = [];
 const browser = await chromium.launch();
@@ -36,7 +43,7 @@ for (const l of LANGS) for (const [name, p] of Object.entries(PAGES)) {
           if (!clipped) { out.push(`sale de la pantalla: ${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} «${(e.textContent || '').trim().slice(0, 30)}» ${Math.round(b.right)}px`); break; } } }
       const h1 = document.querySelector('h1'); if (!h1 || !h1.textContent.trim()) out.push('sin H1 visible');
       return out;
-    }, ES_UI);
+    }, esUiFor(l));
     const id = await page.evaluate(() => String((window.Shopify && Shopify.theme && Shopify.theme.id) || ''));
     if (PV && id !== PV) r.push(`SCRIPT CIEGO: tema ${id || '(sin Shopify.theme)'} en vez de la copia ${PV}`);
     await page.addStyleTag({ content: 'html,body,.page-wrapper{height:auto!important;overflow:visible!important}#preview-bar-iframe,#PBarNextFrameWrapper,[id*="PBar"],[id*="preview-bar"],#shopify-pc__banner{display:none!important}' });

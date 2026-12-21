@@ -1,128 +1,200 @@
 {
- "_": "Cambios de textos SEO hechos A PROPÓSITO en una copia del tema. seo_guard.py bloquea cualquier cambio de title / description / H1 / og / migas / canonical que no esté aquí. Añade una entrada ANTES de pasar el gate: tipo (clave de PAGES o *), campo (title, description, h1, og:title, og:description, migas, migas_url, canonical, links_tipo… o *), idiomas (* o es,en), contiene (texto que debe llevar el valor nuevo; opcional pero recomendado), motivo (punto de acciones.md / decisión de Alex), hilo, fecha. Las entradas viejas no molestan: cuando la copia se publica, vivo = copia. No borrar entradas de otros hilos.",
- "cambios": [
-  {
-   "tipo": "home",
-   "campo": "h1",
-   "idiomas": "*",
-   "motivo": "Nueva portada v3 «tienda completa»: H1 «Todo para tu patinete y tu bicicleta eléctrica» (el rótulo «Tienda online de movilidad eléctrica» va aparte, encima) (Alex 17.12 18:10 Madrid)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "home",
-   "campo": "links_prod",
-   "idiomas": "*",
-   "motivo": "Nueva portada v3: bloque Novedades fuera (Alex), productos de la portada cambian",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "home",
-   "campo": "links_col",
-   "idiomas": "*",
-   "motivo": "Nueva portada v3: enlaces a patinetes, bicicletas, accesorios y recambios en lugar del selector de modelo como bloque principal",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "sub",
-   "campo": "*",
-   "idiomas": "*",
-   "motivo": "Subpáginas de los 19 hubs (/collections/<hub>/sub-…): H1 y title «<subtipo> para patinete eléctrico», description propia, miga Categoría > Subcategoría, og (estándar acordado con el hilo SEO 17.12)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw1iV8s1azXEY6EjHF5nvV96",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "patinete",
-   "campo": "h1",
-   "idiomas": "*",
-   "contiene": "NIU",
-   "motivo": "Alex: título del patinete sin código ES-GY (hilo venta patinetes/bicis)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwRFceUtDYXC6J7kDs3fnVsC",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "modelo_tipo_p2",
-   "campo": "title",
-   "idiomas": "*",
-   "motivo": "«Page N» traducido a cada idioma (auditoría copia ae #2)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "buscar",
-   "campo": "*",
-   "idiomas": "*",
-   "contiene": "resultados",
-   "motivo": "número de resultados de búsqueda cambia con el catálogo (no es cambio de tema)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "*",
-   "campo": "og:image",
-   "idiomas": "*",
-   "contiene": "https://",
-   "motivo": "og:image pasa de http a https (regresión seo S9, auditoría copia ae)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "buscar",
-   "campo": "*",
-   "idiomas": "*",
-   "motivo": "número de resultados de búsqueda cambia con el catálogo (todas las lenguas)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "home",
-   "campo": "title",
-   "idiomas": "*",
-   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "home",
-   "campo": "description",
-   "idiomas": "*",
-   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "home",
-   "campo": "og:title",
-   "idiomas": "*",
-   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "home",
-   "campo": "og:description",
-   "idiomas": "*",
-   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "home",
-   "campo": "twitter:title",
-   "idiomas": "*",
-   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
-   "fecha": "2026-12-17"
-  },
-  {
-   "tipo": "home",
-   "campo": "twitter:description",
-   "idiomas": "*",
-   "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
-   "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
-   "fecha": "2026-12-17"
-  }
- ]
+  "_": "Cambios de textos SEO hechos A PROPÓSITO en una copia del tema. seo_guard.py bloquea cualquier cambio de title / description / H1 / og / migas / canonical que no esté aquí. Añade una entrada ANTES de pasar el gate: tipo (clave de PAGES o *), campo (title, description, h1, og:title, og:description, migas, migas_url, canonical, links_tipo… o *), idiomas (* o es,en), contiene (texto que debe llevar el valor nuevo; opcional pero recomendado), motivo (punto de acciones.md / decisión de Alex), hilo, fecha. Las entradas viejas no molestan: cuando la copia se publica, vivo = copia. No borrar entradas de otros hilos.",
+  "cambios": [
+    {
+      "tipo": "home",
+      "campo": "h1",
+      "idiomas": "*",
+      "motivo": "Nueva portada v3 «tienda completa»: H1 «Todo para tu patinete y tu bicicleta eléctrica» (el rótulo «Tienda online de movilidad eléctrica» va aparte, encima) (Alex 17.12 18:10 Madrid)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "home",
+      "campo": "links_prod",
+      "idiomas": "*",
+      "motivo": "Nueva portada v3: bloque Novedades fuera (Alex), productos de la portada cambian",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "home",
+      "campo": "links_col",
+      "idiomas": "*",
+      "motivo": "Nueva portada v3: enlaces a patinetes, bicicletas, accesorios y recambios en lugar del selector de modelo como bloque principal",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw38XZaHzpZyUKyScAg6pPce",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "sub",
+      "campo": "*",
+      "idiomas": "*",
+      "motivo": "Subpáginas de los 19 hubs (/collections/<hub>/sub-…): H1 y title «<subtipo> para patinete eléctrico», description propia, miga Categoría > Subcategoría, og (estándar acordado con el hilo SEO 17.12)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw1iV8s1azXEY6EjHF5nvV96",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "patinete",
+      "campo": "h1",
+      "idiomas": "*",
+      "contiene": "NIU",
+      "motivo": "Alex: título del patinete sin código ES-GY (hilo venta patinetes/bicis)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwRFceUtDYXC6J7kDs3fnVsC",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "modelo_tipo_p2",
+      "campo": "title",
+      "idiomas": "*",
+      "motivo": "«Page N» traducido a cada idioma (auditoría copia ae #2)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "buscar",
+      "campo": "*",
+      "idiomas": "*",
+      "contiene": "resultados",
+      "motivo": "número de resultados de búsqueda cambia con el catálogo (no es cambio de tema)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "*",
+      "campo": "og:image",
+      "idiomas": "*",
+      "contiene": "https://",
+      "motivo": "og:image pasa de http a https (regresión seo S9, auditoría copia ae)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "buscar",
+      "campo": "*",
+      "idiomas": "*",
+      "motivo": "número de resultados de búsqueda cambia con el catálogo (todas las lenguas)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8Fcw6txotPPht9TtJuTJgwUQE8",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "home",
+      "campo": "title",
+      "idiomas": "*",
+      "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "home",
+      "campo": "description",
+      "idiomas": "*",
+      "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "home",
+      "campo": "og:title",
+      "idiomas": "*",
+      "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "home",
+      "campo": "og:description",
+      "idiomas": "*",
+      "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "home",
+      "campo": "twitter:title",
+      "idiomas": "*",
+      "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "home",
+      "campo": "twitter:description",
+      "idiomas": "*",
+      "motivo": "Portada v3 = tienda completa: title «Recambios, patinetes y bicicletas eléctricas | Mi Patín Tienda» y description con patinetes y bicicletas (textos en 20 idiomas: indexacion/seo-guard-2026-12-17/home-seo-v3-20-idiomas.json; auditoría en vivo «ae» punto 7)",
+      "hilo": "cmsg_018HdoapLnkA9jCiunbs8FcwPa5nrwjPiporBYGWyiPJva",
+      "fecha": "2026-12-17"
+    },
+    {
+      "tipo": "patinete",
+      "campo": "description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    },
+    {
+      "tipo": "patinete",
+      "campo": "og:description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    },
+    {
+      "tipo": "patinete",
+      "campo": "twitter:description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    },
+    {
+      "tipo": "producto",
+      "campo": "description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    },
+    {
+      "tipo": "producto",
+      "campo": "og:description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    },
+    {
+      "tipo": "producto",
+      "campo": "twitter:description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    },
+    {
+      "tipo": "producto2",
+      "campo": "description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    },
+    {
+      "tipo": "producto2",
+      "campo": "og:description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    },
+    {
+      "tipo": "producto2",
+      "campo": "twitter:description",
+      "idiomas": "*",
+      "motivo": "21.12 ao: meta description de la ficha cortada en límite de palabra (antes 320 caracteres en mitad de palabra; auditoría externa A1)",
+      "hilo": "Собрать магазин в Shopify",
+      "fecha": "2026-12-21"
+    }
+  ]
 }

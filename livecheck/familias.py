@@ -13,7 +13,7 @@
 Usage: [PREVIEW_THEME_ID=<id>] [LANGS=es,de,en] [FAM_SAMPLE=40] python3 familias.py OUTDIR
    FAM_SAMPLE=0 = every family (full gate / nightly). Product data are not theme files: the copy shows the same data as live.
 """
-import collections, json, os, random, re, sys, time, urllib.parse, urllib.request
+import collections, http.cookiejar, json, os, random, re, sys, time, urllib.parse, urllib.request
 
 BASE = os.environ.get("STORE", "https://tienda.mi-patin.es")
 PV = os.environ.get("PREVIEW_THEME_ID", "").strip()
@@ -25,13 +25,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else "livecheck-out"
 
 
+# The preview (?preview_theme_id=) answers 302 + a cookie; without a cookie jar the redirect lands on the MAIN theme
+# and every product page looked «no es la copia» (21.12: 40 blind lines, also on retry).
+OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+
 def get(path, tries=4):
     url = BASE + urllib.parse.quote(path, safe="/:?&=%.-_~")   # handles with º etc.: urllib refuses non-ASCII URLs (false «HTTP 0»)
     if PV and ".json" not in path:
         url += ("&" if "?" in url else "?") + "preview_theme_id=" + PV
     for i in range(tries):
         try:
-            r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-ES"}), timeout=40)
+            r = OPENER.open(urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-ES"}), timeout=40)
             b = r.read().decode("utf-8", "replace")
             time.sleep(1)
             return 200, b
@@ -75,7 +80,33 @@ def base_of(title):
     return b.lower().strip()
 
 
+def selftest():
+    """Local fake shop: preview param -> 302 + cookie; page shows the preview theme only with the cookie."""
+    import threading, http.server
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def do_GET(self):
+            if "preview_theme_id=77" in self.path:
+                self.send_response(302); self.send_header("Set-Cookie", "preview=77; Path=/"); self.send_header("Location", "/products/x"); self.end_headers(); return
+            tid = 77 if "preview=77" in (self.headers.get("Cookie") or "") else 1
+            b = ('Shopify.theme = {"name":"t","id":%d}' % tid).encode()
+            self.send_response(200); self.end_headers(); self.wfile.write(b)
+    srv = http.server.HTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    global BASE, PV, OPENER
+    BASE = f"http://127.0.0.1:{srv.server_port}"; PV = "77"
+    st, html = get("/products/x")
+    good = '"id":77' in html.replace(" ", "")
+    OPENER = urllib.request.build_opener()          # bad example: no cookie jar -> must be blind
+    st, html2 = get("/products/x")
+    bad = '"id":77' in html2.replace(" ", "")
+    ok = good and not bad
+    print("FAMILIAS SELFTEST", "OK (con cookie ve la copia; sin cookie no)" if ok else f"FALLO good={good} bad={bad}")
+    sys.exit(0 if ok else 1)
+
+
 def main():
+    if os.environ.get("FAM_SELFTEST"):
+        selftest()
     os.makedirs(OUT, exist_ok=True)
     errs, notes = [], []
     es = catalog("es")
