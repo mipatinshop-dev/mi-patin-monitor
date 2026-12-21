@@ -167,7 +167,7 @@ NAMES = {"Doodle", "Blue and Flame", "Julet 3105", "Waterproof", "Pin"}
 SIDES, POS = {"Derecha", "Izquierda"}, {"Delantera", "Trasera", "Delantero", "Trasero"}
 COLORS_ES = {"Negro", "Blanco", "Azul", "Gris", "Rojo", "Verde", "Amarillo", "Naranja", "Rosa", "Morado", "Lila", "Violeta", "Plata",
              "Dorado", "Marrón", "Beige", "Turquesa", "Granate", "Camuflaje", "Transparente", "Tricolor", "Multicolor", "Grafiti",
-             "Crema", "Verde racing", "Verde jade", "Gris grafito", "Beige arena"}
+             "Crema", "Verde racing", "Verde jade", "Gris grafito", "Beige arena", "Azul canyon", "Gris basalto", "Verde militar"}
 SIZES_ES = {"XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"}
 LEGEND_OK = {   # legend -> test every value of its column must pass
     "Color": lambda v: all(a in COLORS_ES for a in v.split("/")),
