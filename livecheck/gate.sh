@@ -140,6 +140,9 @@ only = [x for x in os.environ.get("GATE_ONLY", "").split(",") if x]
 probs, notes = [], []
 def lines(f, pat):
     p = os.path.join(out, f)
+    # 21.12: with only=<steps> the reports of the other steps do not exist on purpose; they used to be listed as
+    # «no se ejecutó» problems (a run with only=spacing showed 10 false problems)
+    if only and not os.path.exists(p) and os.path.splitext(f)[0] not in only: return []
     return [l.rstrip() for l in open(p, errors="replace")] if os.path.exists(p) else [f"{f}: no se ejecutó"]
 def section(f, head="## Errores"):
     L = lines(f, None); take = False; r = []
