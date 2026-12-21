@@ -235,6 +235,7 @@ async function recorrido(lang, view, first) {
       if (o.search.opened) {
         o.pages.push(await pageFacts(p, 'ficha', lang));
         // 2. añadir, y en el carrito sumar / restar / quitar
+        const retoIni = reto;
         const cart = { addVisible: await anyVisible(p, ADD) };
         if (cart.addVisible) {
           await clearCart(p);
@@ -249,7 +250,7 @@ async function recorrido(lang, view, first) {
             const href = new URL(p.url()).pathname;
             await sleep(4000);
             await p.evaluate(async (u) => { const d = await (await fetch(u + '.js')).json(); await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ id: d.variants[0].id, quantity: 1 }) }); }, href).catch(() => {});
-            cart.afterAdd = await waitCount(p, 1); cart.addBlind = true;
+            cart.afterAdd = await waitCount(p, 1); cart.addBlind = true; cart.retoTras = reto;
           }
           st = await go(p, `${pre}/cart`);
           const facts = await pageFacts(p, 'carrito', lang); facts.status = st; o.pages.push(facts);
@@ -267,6 +268,8 @@ async function recorrido(lang, view, first) {
           if (cart.remove === 0) { await p.waitForTimeout(1200); cart.emptyShown = await anyVisible(p, '.cart-items__empty-button, [class*=cart][class*=empty] a, a[href*="/collections/all"]'); }
         }
         o.cart = cart;
+        // si Cloudflare retó algún POST del robot en este tramo y un paso del carrito no salió, no se sabe de quién es la culpa: no verificado
+        if (reto > (cart.retoTras || retoIni) && cart.afterAdd === 1 && (cart.plus !== 2 || cart.minus !== 1 || cart.remove !== 0)) { delete o.cart; blind++; seen--; notes.push(`NO VERIFICADO [${lang} ${view}] carrito: Cloudflare retó al robot (${JSON.stringify(cart).slice(0, 110)}); repetir`); }
       }
     }
     await clearCart(p);
