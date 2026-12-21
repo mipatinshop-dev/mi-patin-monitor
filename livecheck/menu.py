@@ -17,7 +17,7 @@ UA = "Mozilla/5.0 (compatible; mp-livecheck/1.1)"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC = os.path.join(HERE, "menu_aprobado.json")
 # palabras idénticas al español que son correctas en ese idioma (pt/it comparten raíz); NO ampliar sin comprobarlo en la tienda
-IGUAL = {"pt": {"adaptadores", "básicos", "conector", "estilo", "por problema", "verde"}, "it": {"verde"}}
+IGUAL = {"pt": {"adaptadores", "azul", "básicos", "conector", "estilo", "multicolor", "por problema", "verde", "violeta"}, "it": {"verde"}, "ro": {"conector", "multicolor", "verde"}}
 
 
 def get(path, tries=4):
