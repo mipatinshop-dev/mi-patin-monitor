@@ -44,8 +44,12 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$HERE"/compra.mjs "$HERE"/envio_paises.py "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/catalog_titles.py "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/ao_checks.mjs "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/mp_net.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$HERE"/compra.mjs "$HERE"/envio_paises.py "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
+# 21.12: every browser script gets its shop pages through mp_net.mjs (Node fetches them, paced and with retries): headless
+# Chromium asking the shop directly is answered with Cloudflare's challenge / HTTP 429 after a few pages, which made about
+# half of the 200+ «problems» of every gate since 18.12 (SCRIPT CIEGO, HTTP 429, sin Shopify.theme). MP_NET=0 switches it off.
+if [ "${MP_NET:-1}" != 0 ]; then export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--import $W/mp_net.mjs" MP_NET_LOG="$OUT/mp_net.log"; fi
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"
   export LINK_CACHE=/mnt/project-files/mi-patin/audit/gate/.cache/links-ok.json   # full mode asks every link again
 else RL=""; unset LANGS; export SAMPLE=30 FAM_SAMPLE=0; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
@@ -60,11 +64,19 @@ if [ "${CRAWL_LOCK:-1}" != 0 ] && [ -f "$LOCK" ]; then
 fi
 T_RUN=$(date +%s)
 echo "GATE copia $ID ($MODE${ONLY:+, solo $ONLY}) → $OUT"
+BLIND_RX='SCRIPT CIEGO|HTTP 429|Just a moment|Too Many Requests|sin Shopify\.theme'
 step() {   # step <name> <command...>: output -> <name>.txt, exit code -> <name>.rc, seconds -> timing.txt
   local n=$1; shift
   if [ -n "$ONLY" ]; then case ",$ONLY," in *,"$n",*) ;; *) return 0;; esac; fi
   local t; t=$(date +%s)
   "$@" > "$OUT/$n.txt" 2>&1; echo $? > "$OUT/$n.rc"
+  # 21.12: a script that saw the rate limit or a challenge instead of the shop is BLIND, its lines are not findings.
+  # Wait and run it once more; if it is blind again the lines stay and block (a blind check is never «0 problems»).
+  # journey is not repeated: 4 more checkouts in a row would pass the limit of 5 and close the shop for this address.
+  if [ "$n" != journey ] && grep -qE "$BLIND_RX" "$OUT/$n.txt" 2>/dev/null; then
+    cp "$OUT/$n.txt" "$OUT/$n.ciego1.txt"; echo "$n CIEGO: repetido tras ${BLIND_WAIT:-120} s" >> "$OUT/reintentos.txt"; sleep "${BLIND_WAIT:-120}"
+    "$@" > "$OUT/$n.txt" 2>&1; echo $? > "$OUT/$n.rc"
+  fi
   echo "$n $(( $(date +%s) - t ))" >> "$OUT/timing.txt"
 }
 want() { [ -z "$ONLY" ] && return 0; case ",$ONLY," in *,"$1",*) return 0;; esac; return 1; }
@@ -108,6 +120,7 @@ lane_a() {
   step logo_tag node logo_tag.mjs "$PREVIEW_THEME_ID"   # 19.12 Alex: «online shop» pill by the logo, 19 langs x phone/PC
   step gpsr python3 -I gpsr_check.py "$PREVIEW_THEME_ID"   # 19.12 GPSR manufacturer block on EWHEEL products, 20 langs
   step catalog_i18n python3 -I catalog_i18n.py --fetch "$W/catalog"   # 20.12 translation quality of the live catalog, 20 langs (audit 2-6)
+  step catalog_titles python3 -I catalog_titles.py "$W/catalog"   # 21.12 titles: numbers = ES, sides, false friends, Spanish words, dups, tails (audits 1+2), 20 langs
   step phone python3 -I phone_check.py "$PREVIEW_THEME_ID"   # R27 personal phone nowhere public, 20 langs
   step laborables python3 -I laborables_check.py "$PREVIEW_THEME_ID"   # 18.12 ES «24 h laborables»
   step aj_fixes node aj_fixes.mjs "$PREVIEW_THEME_ID"   # 20.12 Fable aj I-1..I-4
@@ -116,6 +129,7 @@ lane_a() {
   step search_voltage python3 -I search_voltage_check.py "$PREVIEW_THEME_ID"   # 21.12 search with explicit voltage shows no other voltage
   step an_checks node an_checks.mjs "$PREVIEW_THEME_ID"   # 21.12 scooter row filled, sticky bar vs footer, online-shop pill on phone, RU/UK day plural
   step logo_min node logo_min.mjs "$PREVIEW_THEME_ID"   # 21.12 ao: logo width >=70 px on phone, 20 langs
+  step ao_checks node ao_checks.mjs "$PREVIEW_THEME_ID"   # 21.12 audit 3: favicon, whole photos in grids, sold-out badge
   step lcp node lcp_check.mjs "$PREVIEW_THEME_ID"   # 20.12 LCP/HTML-size/blocking-script regression guard (lab, phone emulation)
   step chg_langs node chg_langs.mjs "$OUT/chg"          # 18.12 R30: charger picker equal in all languages
   step reviews node reviews.mjs "$OUT/reviews"   # Judge.me widget/badge/translations (category thread, R38)
@@ -129,14 +143,16 @@ lane_b() {
   step verstka node "$TOOLS/verstka/check.js" "$OUT/verstka" "$QL" 390,1280
   if want layout; then while [ ! -f "$OUT/check.rc" ]; do sleep 5; done; fi   # layout.mjs needs the locale list from check.py
   step layout node layout.mjs
-  step journey node journey.mjs "$OUT"   # 4 checkouts max (Cloudflare)
-  # 21.12 (Alex «запусти тестирование»): buyer journey in a real browser: search -> card -> cart + / − / remove, double click, long name,
-  # sold-out, colour/size tiles, RTL, country selector, account redirect, contact/newsletter validation. No checkout here (journey has 4).
-  if [ "$MODE" = fast ]; then step compra env LANGS=es,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; else step compra env LANGS=es,de,ru,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; fi
 }
 if [ "${GATE_LANES:-1}" = 2 ]; then lane_a & lane_b & else ( lane_b; lane_a ) & fi
 wait $(jobs -p | grep -vx "${LOCKPID:-x}")
+# 21.12 (Alex «запусти тестирование»): buyer journey in a real browser: search -> card -> cart + / − / remove, double click, long name,
+# sold-out, colour/size tiles, RTL, country selector, account redirect, contact/newsletter validation. No checkout here (journey has 4).
+if [ "$MODE" = fast ]; then step compra env LANGS=es,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; else step compra env LANGS=es,de,ru,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; fi
 step speed node speed.mjs "$OUT"   # alone: Lighthouse needs a quiet line
+# 21.12: the 4 test checkouts are the LAST thing of the gate. After them the shop answers 429 for some minutes; when journey
+# ran in the middle, the next step (visual) was blind and had to be repeated (+23 min).
+step journey node journey.mjs "$OUT"   # 4 checkouts max (Cloudflare)
 cp livecheck-out/report.md "$OUT/check-report.md" 2>/dev/null
 echo "TOTAL $(( $(date +%s) - T_RUN ))" >> "$OUT/timing.txt"; echo "COLA $(( T_RUN - T_START ))" >> "$OUT/timing.txt"
 export GATE_ONLY="$ONLY" GATE_MODE="$MODE"
@@ -167,6 +183,8 @@ probs += [f"idiomas: {x}" for x in section("i18n.txt", "## 20 idiomas")]
 probs += [f"velocidad: {x}" for x in section("speed.txt", "### Errores")]
 probs += [f"seo: {x}" for x in section("seo.txt", "## SEO")]
 notes += [f"scripts: {l[5:].strip()}" for l in (lines("gate_sync.txt", None) if os.path.exists(os.path.join(out, "gate_sync.txt")) else []) if l.startswith(("SYNC SIN PUBLICAR", "SYNC CONFLICTO", "SYNC NO COMPROBADO"))]
+notes += [f"red: {l}" for l in (lines("mp_net.log", None) if os.path.exists(os.path.join(out, "mp_net.log")) else []) if " FALLO " in l][:20]
+notes += [f"repetido: {l}" for l in (lines("reintentos.txt", None) if os.path.exists(os.path.join(out, "reintentos.txt")) else [])]
 notes += [f"seo: {x}" for x in section("seo.txt", "### Avisos")]
 notes += [f"textos: {x}" for x in section("seo.txt", "### Nombres")]
 probs += [f"país: {x}" for x in section("pais.txt")]
@@ -193,6 +211,7 @@ probs += [f"familias: {x}" for x in section("familias.txt", "## Familias")]
 probs += [f"liquid_errors: {l.strip()}" for l in lines("liquid_errors.txt", None) if l.strip() and not l.startswith("LIQUID OK")]
 probs += [f"logo_tag: {l.strip()}" for l in lines("logo_tag.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"catalog_i18n: {l.strip()}" for l in lines("catalog_i18n.txt", None) if l.strip() and "0 problems" not in l]
+probs += [f"catalog_titles: {l.strip()}" for l in lines("catalog_titles.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"phone: {l.strip()}" for l in lines("phone.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"laborables: {l.strip()}" for l in lines("laborables.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"aj_fixes: {l.strip()}" for l in lines("aj_fixes.txt", None) if l.strip() and "0 problems" not in l and not l.startswith("[agent-proxy]") and " — connect_rejected" not in l and not l.startswith(("If a host", "Use the Read"))]
@@ -200,6 +219,7 @@ probs += [f"spec_es: {l.strip()}" for l in lines("spec_es.txt", None) if l.strip
 probs += [f"search_voltage: {l.strip()}" for l in lines("search_voltage.txt", None) if l.strip() and l.startswith("BAD")]
 probs += [f"an_checks: {l.strip()}" for l in lines("an_checks.txt", None) if l.strip() and re.match(r"(home:|product PC:|pill |ru:|uk:)", l.strip())]
 probs += [f"logo_min: {l.strip()}" for l in lines("logo_min.txt", None) if l.strip().endswith("BAD")]
+probs += [f"ao_checks: {l.strip()}" for l in lines("ao_checks.txt", None) if "BAD" in l]
 probs += [f"wide: {l.strip()}" for l in lines("wide.txt", None) if l.strip() and "0 problems" not in l and not l.startswith(("[agent-proxy]", "If a host", "Use the Read")) and " — connect_rejected" not in l]
 probs += [f"gpsr: {l.strip()}" for l in lines("gpsr.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"lcp: {l.strip()}" for l in lines("lcp.txt", None) if l.strip() and ": LCP " not in l.split("ms")[0][-12:] and ("> " in l or "error" in l)]
@@ -235,14 +255,14 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "wide", "lcp", "compra", "envio_paises") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "catalog_titles", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "ao_checks", "wide", "lcp", "compra", "envio_paises") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
     if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas", "compra": "recorrido", "envio_paises": "envío por país"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "compra": "recorrido", "envio_paises": "envío por país", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
     end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done ", "vacios": "done vacios"}.get(f)

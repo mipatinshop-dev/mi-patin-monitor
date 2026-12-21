@@ -5,6 +5,12 @@ Classes (limit = max allowed items per language): leftover code {{…}}, mojibak
 tyre-tube «camera» false friends (9 languages + de), Spanish words in titles, description identical to Spanish."""
 import json, re, sys, os, subprocess, time
 args = sys.argv[1:]
+if '--selftest' in args:   # 21.12: «Camera per pneumatico» is correct Italian for an inner tube (9 false positives in the gate)
+    _it = r'\b(?:[Ff]otocamer[ae]|[Vv]ideocamer[ae]|[Tt]elecamer[ae])\b'
+    good = ["Camera per pneumatico 80/65-6", "Camera compatibile con cerchi da 28", "Camera d'aria 20x1,75"]
+    bad = ["Fotocamera d'aria 20x1,75", "Camera: fotocamera per bici"]
+    ok = not any(re.search(_it, x) for x in good) and all(re.search(_it, x) for x in bad)
+    print("CATALOG_I18N SELFTEST", "OK" if ok else "FALLO"); sys.exit(0 if ok else 1)
 fetch = '--fetch' in args; args = [a for a in args if a != '--fetch']; D = args[0]; os.makedirs(D, exist_ok=True)
 LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
 B = "https://tienda.mi-patin.es"
@@ -28,7 +34,7 @@ if fetch:
 strip = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h or '')).strip()
 ES = {p['id']: p for p in json.load(open(f'{D}/products-es.json'))}
 TUBE = {i for i, p in ES.items() if re.match(r'\s*C[aá]mara', p['title'], re.I)}
-CAM = {'pt': r'Câmera', 'it': r'\bCamera(?! d)', 'el': r'Κάμερα', 'hr': r'\b(Kamera|Komora)\b', 'cs': r'\bKomora\b', 'hu': r'\b[Kk]amra\b', 'sv': r'\bKammare\b',
+CAM = {'pt': r'Câmera', 'it': r'\b(?:[Ff]otocamer[ae]|[Vv]ideocamer[ae]|[Tt]elecamer[ae])\b', 'el': r'Κάμερα', 'hr': r'\b(Kamera|Komora)\b', 'cs': r'\bKomora\b', 'hu': r'\b[Kk]amra\b', 'sv': r'\bKammare\b',
        'nb': r'\bKammer\b', 'tr': r'\bKamera\b|Kamerası', 'ar': r'كاميرا', 'de': r'\bKamera\b', 'fr': r'\b[Cc]améras?\b'}
 ESW = re.compile(r'\b(trasero|trasera|delantero|delantera|guardabarros|pinza de freno|neumático|izquierd[oa]|derech[oa]|hidráulic[oa]|manillar|cargador para|con el|para el|para la)\b', re.I)
 MOJI = re.compile(r'[\u2500-\u257f]|Ρ[£░]|ρ[░╕╗]')

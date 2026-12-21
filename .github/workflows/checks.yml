@@ -69,6 +69,9 @@ jobs:
           T 25 pais bash -c 'python3 livecheck/pais.py > livecheck-out/pais.md' || p=$?   # T17: country drives content (normativa.json)
           # R30: regresiones de auditorías (regress.py --selftest prueba las reglas sin red). Copia = solo páginas; en vivo = páginas + catálogo + blog.
           python3 livecheck/regress.py --selftest || r=$?
+          python3 livecheck/catalog_titles.py --selftest || r=$?
+          FAM_SELFTEST=1 python3 livecheck/familias.py || r=$?
+          python3 livecheck/catalog_i18n.py --selftest || r=$?
           if [ -n "$P" ]; then PREVIEW=$P T 40 regress bash -c "python3 livecheck/regress.py livecheck-out --scope tema ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt" || r=$?
           else T 40 regress bash -c "python3 livecheck/regress.py livecheck-out --scope all ${LANGS:+--langs es,en,de,ru,ar} > livecheck-out/regress.txt" || r=$?; fi
           # GUARDIA SEO (17.12): en vivo = invariantes (verificación Google/Bing, canonical, hreflang, noindex, JSON-LD, robots.txt, sitemap);
@@ -76,6 +79,7 @@ jobs:
           python3 -I livecheck/seo_guard.py --selftest || g=$?
           T 20 seo_guard bash -c 'python3 -I livecheck/seo_guard.py livecheck-out/seo_guard > livecheck-out/seo_guard.txt' || g=$?
           npm i --no-save playwright@1 pixelmatch@6 pngjs@7 && npx playwright install --with-deps chromium
+          node livecheck/i18n.mjs --selftest || r=$?
           T 25 layout node livecheck/layout.mjs || b=$?
           T 25 align node livecheck/align.mjs || c=$?
           # R30: constructor de kits en navegador real + reglas (regress.py --scope kit). Necesita los 4 hubs con constructor.

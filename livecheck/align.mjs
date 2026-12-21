@@ -25,6 +25,24 @@ const PAGES = ['/', '/collections/cargadores', '/collections/bicicletas-electric
 const SKIP = /quantity|swatch|pagination|slideshow|slider|header|drawer|facets|menu|variant|localization|cookie|shopify-pc|mp-fam|visually-hidden|sticky(?!-content)|scroll|carousel/i;
 const issues = [];
 const browser = await chromium.launch();
+if (process.env.ALIGN_SELFTEST) {   // offline: bad samples must be reported, good ones must pass
+  const st = async (dir, html) => { const pg = await browser.newPage(); await pg.setContent(`<html dir="${dir}"><head><style>li{list-style:none;position:relative;padding-inline-start:18px}li::before{content:"•";position:absolute;inset-inline-start:0}</style></head><body><main>${html}</main></body></html>`);
+    const r = (await pg.evaluate(audit, SKIP.source)).filter(x => /viñetas/.test(x)); await pg.close(); return r.length; };
+  const edgeN = async html => { const pg = await browser.newPage(); await pg.setContent(`<html><body style="background:#fff"><main>${html}</main></body></html>`);
+    const r = (await pg.evaluate(audit, SKIP.source)).filter(x => /pegado al borde/.test(x)); await pg.close(); return r.length; };
+  const chips = '<button style="border:1px solid #999;padding:6px 14px;margin:0">36 V</button><button style="border:1px solid #999;padding:6px 14px;margin:0 0 0 12px">48 V</button>';
+  const edges = [
+    ['good: chips at the edge of an invisible wrapper (white on white, no border)', await edgeN(`<div class="mp-gx" style="background:#fff;width:300px">${chips}</div>`), 0],
+    ['bad: chips touching the border of a bordered box', await edgeN(`<div class="mp-gx" style="border:2px solid #111;width:300px">${chips}</div>`) > 0 ? 1 : 0, 1],
+    ['bad: chips touching the edge of a coloured box', await edgeN(`<div class="mp-gx" style="background:#eee;width:300px">${chips}</div>`) > 0 ? 1 : 0, 1]];
+  const res = [...edges,
+    ['good: rtl bullets with mixed Arabic/Latin text', await st('rtl', '<ul><li>شوكة 60 mm ومخمد صدمات</li><li>Shimano Altus بـ 7 سرعات</li><li>فرامل هيدروليكية وأقراص 180 mm</li></ul>'), 0],
+    ['bad: rtl bullet really shifted', await st('rtl', '<ul><li>شوكة 60 mm</li><li style="padding-inline-start:40px">Shimano Altus بـ 7</li></ul>'), 1],
+    ['good: ltr bullets', await st('ltr', '<ul><li>Horquilla 60 mm</li><li>Frenos hidráulicos</li></ul>'), 0],
+    ['bad: ltr bullet shifted', await st('ltr', '<ul><li>Horquilla 60 mm</li><li style="padding-inline-start:30px">Frenos</li></ul>'), 1]];
+  let ok = true; for (const [n, got, want] of res) { const g = got === want; ok = ok && g; console.log((g ? 'ok   ' : 'FAIL ') + n + ` (${got})`); }
+  console.log(ok ? 'selftest ok' : 'selftest FAILED'); await browser.close(); process.exit(ok ? 0 : 1);
+}
 
 function audit(SKIPSRC) {
   const SKIP = new RegExp(SKIPSRC, 'i');
@@ -35,8 +53,13 @@ function audit(SKIPSRC) {
   const skip = el => { for (let e = el; e && e !== document.body; e = e.parentElement) if (SKIP.test(String(e.className)) || SKIP.test(e.tagName)) return true; return false; };
   const name = el => `${el.tagName.toLowerCase()}.${String(el.className).split(' ').filter(Boolean).slice(0, 2).join('.')} «${(el.textContent || el.value || el.placeholder || '').trim().replace(/\s+/g, ' ').slice(0, 28)}»`;
   const textX = el => { const tn = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-    if (!tn) return null; const rg = document.createRange(); rg.selectNodeContents(tn); const r = rg.getClientRects()[0];
-    return r ? (rtl ? r.right : r.left) : null; };
+    if (!tn) return null; const rg = document.createRange(); rg.selectNodeContents(tn);
+    // 21.12: a line that mixes Arabic with Latin words or numbers («Shimano Altus بـ 7», «60 mm») has several boxes, the
+    // first one is not the start of the line: every such bullet was reported as «desalineada 6…121px» in ar. Take the
+    // outer edge of all boxes of the FIRST line.
+    const rs = [...rg.getClientRects()].filter(r => r.width > 0); if (!rs.length) return null;
+    const top = Math.min(...rs.map(r => r.top)); const line = rs.filter(r => r.top < top + 4);
+    return rtl ? Math.max(...line.map(r => r.right)) : Math.min(...line.map(r => r.left)); };
   const edge = r => rtl ? r.right : r.left;
   const main = document.querySelector('main') || document.body;
   // 1 + 2: stacked siblings
@@ -85,7 +108,11 @@ function audit(SKIPSRC) {
     // edge of the nearest box with border/background
     for (let e = c.parentElement, k = 0; e && e !== main && k < 4; e = e.parentElement, k++) {
       const cs = getComputedStyle(e);
-      const boxed = parseFloat(cs.borderTopWidth) > 0 || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent');
+      // 21.12: a wrapper whose background is the same colour as what is behind it has no visible edge (the charger picker
+      // .mp-gx is white on white, no border): its chips were reported as «pegado al borde (0px)» in every gate.
+      const clear = c0 => !c0 || c0 === 'transparent' || /rgba\(.*,\s*0\)$/.test(c0);
+      const behind = el => { for (let x = el.parentElement; x; x = x.parentElement) { const b0 = getComputedStyle(x).backgroundColor; if (!clear(b0)) return b0; } return 'rgb(255, 255, 255)'; };
+      const boxed = (parseFloat(cs.borderTopWidth) > 0 && !clear(cs.borderTopColor)) || (!clear(cs.backgroundColor) && cs.backgroundColor !== behind(e));
       if (!boxed) continue;
       const r = e.getBoundingClientRect();
       const m = Math.min(rc.left - r.left, r.right - rc.right, rc.top - r.top, r.bottom - rc.bottom);
