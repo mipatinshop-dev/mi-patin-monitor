@@ -44,7 +44,7 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$HERE"/compra.mjs "$HERE"/envio_paises.py "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"
   export LINK_CACHE=/mnt/project-files/mi-patin/audit/gate/.cache/links-ok.json   # full mode asks every link again
@@ -73,6 +73,8 @@ want() { [ -z "$ONLY" ] && return 0; case ",$ONLY," in *,"$1",*) return 0;; esac
   step structure python3 structure.py; cp livecheck-out/structure.md "$OUT/" 2>/dev/null
   step seo python3 seo.py "$OUT"
   step pais python3 pais.py   # T17: country drives content, language only translates
+  # 21.12: real carts per destination (Storefront API): closed countries/regions get no shipping, minimum order MT/CY/TR, free-shipping thresholds
+  if [ "$MODE" = fast ]; then step envio_paises env DESTINOS=ES,ES-PM,ES-GC,PT,FR,DE,IT,MT,CY,TR,MA,US,GB,AD python3 -I envio_paises.py "$OUT"; else step envio_paises python3 -I envio_paises.py "$OUT"; fi
   # R30: regresiones de auditorías en las páginas de la copia (teléfono, correo, 17:00, noindex…); pendientes conocidos = notas
   step regress python3 regress.py "$OUT" --scope tema $RL --baseline "$HERE/regress_baseline.json"
   # GUARDIA SEO (17.12, Alex): la copia no puede perder ni cambiar nada de SEO respecto al vivo (cambios a propósito: seo_aprobado.json)
@@ -128,6 +130,9 @@ lane_b() {
   if want layout; then while [ ! -f "$OUT/check.rc" ]; do sleep 5; done; fi   # layout.mjs needs the locale list from check.py
   step layout node layout.mjs
   step journey node journey.mjs "$OUT"   # 4 checkouts max (Cloudflare)
+  # 21.12 (Alex «запусти тестирование»): buyer journey in a real browser: search -> card -> cart + / − / remove, double click, long name,
+  # sold-out, colour/size tiles, RTL, country selector, account redirect, contact/newsletter validation. No checkout here (journey has 4).
+  step compra env LANGS=es,de,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"
 }
 if [ "${GATE_LANES:-1}" = 2 ]; then lane_a & lane_b & else ( lane_b; lane_a ) & fi
 wait $(jobs -p | grep -vx "${LOCKPID:-x}")
@@ -176,6 +181,10 @@ probs += [f"kit: {x}" for x in section("kitreg.txt", "## Regresiones")]
 notes += [f"kit: {x}" for x in section("kitreg.txt", "### Pendientes")]
 notes += [f"país: {x}" for x in section("pais.txt", "## Avisos")]
 probs += [f"compra: {x}" for x in section("journey.txt", "## Compra")]
+probs += [f"recorrido: {x}" for x in section("compra.txt", "## Compra")]
+notes += [f"recorrido: {x}" for x in section("compra.txt", "## Notas")]
+probs += [f"envío por país: {x}" for x in section("envio_paises.txt", "## Problemas")]
+notes += [f"envío por país: {x}" for x in section("envio_paises.txt", "## Notas")]
 probs += [f"vacíos: {x}" for x in section("vacios.txt", "## Vacíos")]
 notes += [f"vacíos: {x}" for x in section("vacios.txt", "## Avisos vacíos")]
 probs += [f"menú: {x}" for x in section("menu.txt", "## Menú")]
@@ -226,14 +235,14 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "wide", "lcp") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "wide", "lcp", "compra", "envio_paises") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
     if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
     # Fable 17.12: exit code != 0 without any problem line of that script = the script itself broke (17.12 12:48: «Cannot find
     # package playwright» in align.mjs was counted as 0 problems); layout_qa / verstka always exit 0 -> require their last line.
     code = open(rc).read().strip()
-    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas"}.get(f, f) + ":"
+    pref = {"console": "consola", "i18n": "idiomas", "speed": "velocidad", "journey": "compra", "regress": "regresión", "pais": "país", "seo_guard": "guardia SEO", "seo_ref": "estándar SEO", "kitreg": "kit", "vacios": "vacíos", "menu": "menú", "reviews": "reseñas", "compra": "recorrido", "envio_paises": "envío por país"}.get(f, f) + ":"
     if code != "0" and not any(x.startswith(pref) for x in probs):
         probs.append(f"{f}: terminó con código {code} sin informe de problemas: el script se rompió, ver {f}.txt")
     end = {"layout_qa": "PROBLEMS layout_qa:", "verstka": "done ", "vacios": "done vacios"}.get(f)
