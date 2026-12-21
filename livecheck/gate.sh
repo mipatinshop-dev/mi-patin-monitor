@@ -44,7 +44,7 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/mp_net.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/ao_checks.mjs "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/reviews.mjs "$HERE"/mp_net.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 # 21.12: every browser script gets its shop pages through mp_net.mjs (Node fetches them, paced and with retries): headless
 # Chromium asking the shop directly is answered with Cloudflare's challenge / HTTP 429 after a few pages, which made about
@@ -126,6 +126,7 @@ lane_a() {
   step search_voltage python3 -I search_voltage_check.py "$PREVIEW_THEME_ID"   # 21.12 search with explicit voltage shows no other voltage
   step an_checks node an_checks.mjs "$PREVIEW_THEME_ID"   # 21.12 scooter row filled, sticky bar vs footer, online-shop pill on phone, RU/UK day plural
   step logo_min node logo_min.mjs "$PREVIEW_THEME_ID"   # 21.12 ao: logo width >=70 px on phone, 20 langs
+  step ao_checks node ao_checks.mjs "$PREVIEW_THEME_ID"   # 21.12 audit 3: favicon, whole photos in grids, sold-out badge
   step lcp node lcp_check.mjs "$PREVIEW_THEME_ID"   # 20.12 LCP/HTML-size/blocking-script regression guard (lab, phone emulation)
   step chg_langs node chg_langs.mjs "$OUT/chg"          # 18.12 R30: charger picker equal in all languages
   step reviews node reviews.mjs "$OUT/reviews"   # Judge.me widget/badge/translations (category thread, R38)
@@ -207,6 +208,7 @@ probs += [f"spec_es: {l.strip()}" for l in lines("spec_es.txt", None) if l.strip
 probs += [f"search_voltage: {l.strip()}" for l in lines("search_voltage.txt", None) if l.strip() and l.startswith("BAD")]
 probs += [f"an_checks: {l.strip()}" for l in lines("an_checks.txt", None) if l.strip() and re.match(r"(home:|product PC:|pill |ru:|uk:)", l.strip())]
 probs += [f"logo_min: {l.strip()}" for l in lines("logo_min.txt", None) if l.strip().endswith("BAD")]
+probs += [f"ao_checks: {l.strip()}" for l in lines("ao_checks.txt", None) if "BAD" in l]
 probs += [f"wide: {l.strip()}" for l in lines("wide.txt", None) if l.strip() and "0 problems" not in l and not l.startswith(("[agent-proxy]", "If a host", "Use the Read")) and " — connect_rejected" not in l]
 probs += [f"gpsr: {l.strip()}" for l in lines("gpsr.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"lcp: {l.strip()}" for l in lines("lcp.txt", None) if l.strip() and ": LCP " not in l.split("ms")[0][-12:] and ("> " in l or "error" in l)]
@@ -242,7 +244,7 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "wide", "lcp") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "ao_checks", "wide", "lcp") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
     if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
