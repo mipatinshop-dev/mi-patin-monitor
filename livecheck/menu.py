@@ -84,9 +84,15 @@ def main():
         if not m or m.group(1) == "es":
             continue
         lang = m.group(1); T = flat(json.load(open(os.path.join(out, f))))
-        if len(T) != len(F):
+        # a long language (el, ...) can push the last top tabs (Blog, Ayuda) into the theme's overflow tab «More» (no href, no children): not a missing item
+        if len(T) < len(F) and T and not T[-1][2] and " > " not in T[-1][0]:
+            notes.append(f"[{lang}] menú PC: las últimas pestañas ({len(F) - len(T) + 1}) caben en la pestaña desplegable «{T[-1][1]}» (ancho 1280 px)")
+            F2 = F[:len(T) - 1]; T2 = T[:-1]
+        else:
+            F2, T2 = F, T
+        if len(T2) != len(F2):
             errs.append(f"[{lang}] el menú tiene {len(T)} entradas y el español {len(F)}: falta o sobra algo"); continue
-        for (pe, le, he), (pt, lt, ht) in zip(F, T):
+        for (pe, le, he), (pt, lt, ht) in zip(F2, T2):
             if le.strip().lower() in IGUAL.get(lang, ()):
                 continue   # palabra que se escribe igual en ese idioma (comprobado en el sitio vivo 18.12)
             if lt.strip().lower() == le.strip().lower() and re.search(r"[a-záéíóúñ]{3}", le.lower()) and le.lower() not in keep \
