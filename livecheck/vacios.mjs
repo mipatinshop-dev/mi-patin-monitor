@@ -78,7 +78,7 @@ function scan() {   // runs in the page; returns problems of classes 1–3 insid
       const tile = el.closest('product-card, .product-card, [class*="card"], [class*="prod"], li, product-info, .product-details, [class*="buy"]');
       if (!tile || seen.has(tile)) continue; seen.add(tile);
       if (!tile.querySelector('a[href*="/products/"]') && !tile.closest('.product-details, product-info')) continue;
-      const on = [...tile.querySelectorAll('.mp-online')].some(shown);
+      const on = [...tile.querySelectorAll('.mp-online')].some(shown) || !!(tile.closest('.mp-kit, .mp-hk, .mp-gx, .mp-pc') && [...tile.closest('.mp-kit, .mp-hk, .mp-gx, .mp-pc').querySelectorAll('.mp-online--block')].some(shown));   // 18.12: one block-level line above kit buttons is enough
       if (!on) out.push(`precio sin «Precio solo online»: ${nm(tile)} «${text(el).slice(0, 20)}»`);
     }
     // 3. junk text
