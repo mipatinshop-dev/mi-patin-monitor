@@ -8,7 +8,7 @@
 Usage: [PREVIEW_THEME_ID=<id>] [LANGS=es,de,en] [FAM_SAMPLE=40] python3 familias.py OUTDIR
    FAM_SAMPLE=0 = every family (full gate / nightly). Product data are not theme files: the copy shows the same data as live.
 """
-import collections, json, os, random, re, sys, time, urllib.request
+import collections, json, os, random, re, sys, time, urllib.parse, urllib.request
 
 BASE = os.environ.get("STORE", "https://tienda.mi-patin.es")
 PV = os.environ.get("PREVIEW_THEME_ID", "").strip()
@@ -21,7 +21,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "livecheck-out"
 
 
 def get(path, tries=4):
-    url = BASE + path
+    url = BASE + urllib.parse.quote(path, safe="/:?&=%.-_~")   # handles with º etc.: urllib refuses non-ASCII URLs (false «HTTP 0»)
     if PV and ".json" not in path:
         url += ("&" if "?" in url else "?") + "preview_theme_id=" + PV
     for i in range(tries):
