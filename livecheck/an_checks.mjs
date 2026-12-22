@@ -27,7 +27,7 @@ for (const l of ['en', 'de', 'ru', 'fr', 'el', 'pl', 'hu', 'hr', 'tr']) {
   try { await p.goto(`https://tienda.mi-patin.es/${l}/${q}`, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(1200);
     const r = await p.evaluate(() => { const t = document.querySelector('[data-mp-logo-tag]'); if (!t) return null; const w = t.closest('.mp-lgw'); const lg = w.firstElementChild.getBoundingClientRect(); const tg = t.getBoundingClientRect();
       const next = [...document.querySelectorAll('header button, header a, header summary')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !w.contains(e) && Math.abs(r.top - tg.top) < 40 && r.left >= tg.left - 1; }).map(e => e.getBoundingClientRect()).sort((a, b) => a.left - b.left)[0];
-      return { overlap: Math.round(lg.right - tg.left), gap: next ? Math.round(next.left - tg.right) : 99 }; });
+      const inter = Math.min(lg.right, tg.right) > Math.max(lg.left, tg.left) && Math.min(lg.bottom, tg.bottom) > Math.max(lg.top, tg.top); return { overlap: inter ? Math.round(Math.min(lg.bottom, tg.bottom) - Math.max(lg.top, tg.top)) : 0, gap: next ? Math.round(next.left - tg.right) : 99 }; });
     if (r && (r.overlap > 0 || r.gap < 8)) out.push(`pill ${l}: overlap ${r.overlap}px, gap to language button ${r.gap}px`); }
   catch (e) { out.push(`pill ${l}: ${e.message.slice(0, 50)}`); }
   await c.close(); await sleep(2000);
