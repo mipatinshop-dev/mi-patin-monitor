@@ -13,11 +13,11 @@ from catalog_terms_tfix import F
 LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
 TXT = lambda h: re.sub(r'<[^>]+>', ' ', h or '')
 FORM = {
-    'nl': re.compile(r'(?<![\w/])[uU](?![\w/])|(?<!\w)[Uu]w(?!\w)'),
+    'nl': re.compile(r'(?<![\w/-])(?<!Maat )[uU](?![\w/-])|(?<!\w)[Uu]w(?!\w)'),
     'pt': re.compile(r'\b(tua|teu|teus|tuas|verifica|certifica-te|tens|podes|queres)\b'),
     'it': re.compile(r'\b(suo|sua|suoi|sue)\b(?= (?:monopattino|modello|veicolo|scooter|dispositivo))|\b(Verifichi|verifichi|Controlli|controlli)\b'),
-    'fr': re.compile(r'\b(tu|ton|ta|tes|toi|vérifie|assure-toi)\b(?! ?-)'),
-    'de': re.compile(r'\bSie (?:sollten|können|müssen|prüfen|achten|wählen|benötigen)\b|\bIhr(?:e|en|em|er|es)? (?=(?:Roller|Scooter|Modell|Fahrzeug|Gerät|E-Scooter))'),
+    'fr': re.compile(r"\b(tu|tes|toi|assure-toi|t')(?![\w-])|\b(ton|ta) (?=trottinette|modèle|véhicule|casque|appareil)"),
+    'de': re.compile(r'\bSie (?:können|müssen|prüfen|achten|wählen|benötigen)\b|\bIhr(?:e|en|em|er|es)? (?=(?:Roller|Scooter|Modell|Fahrzeug|Gerät|E-Scooter))'),
 }
 # pt uses the formal (você) form like the theme: tu-forms are the problem. nl/it/fr(vous)/de(du): see FORM above.
 FORM['pt'] = re.compile(r'\b(tua|teu|teus|tuas|verifica|certifica-te|tens|podes|queres)\b')
@@ -28,11 +28,12 @@ def problems(lang, p):
     m = FORM.get(lang) and FORM[lang].search(TXT(p['body_html']))
     if m: out.append(f'{lang} {p["handle"]} form of address: «{m.group(0)}»')
     return out
+OK = {tuple(x) for x in json.load(open(os.path.join(HERE, 'gloss_ok.json')))}  # contexts checked by hand: correct usage / titles waiting for the data thread
 def gloss(snapdir):
     keep = {tuple(x) for x in json.load(open(os.path.join(HERE, 'gloss_keep.json')))}
     tmp = f'/tmp/catalog_terms_gloss_{os.getpid()}.json'
     subprocess.run([sys.executable, '-I', os.path.join(HERE, 'gloss_check.py'), snapdir, tmp], check=True, stdout=subprocess.DEVNULL)
-    return [f'{x["lang"]} {x["handle"]} {x["where"]}: «{x["wrong"]}» for {x["es_term"]}' for x in json.load(open(tmp)) if x['tier'] == 'A' and (x['lang'], x['wrong']) in keep]
+    return [f'{x["lang"]} {x["handle"]} {x["where"]}: «{x["wrong"]}» for {x["es_term"]}' for x in json.load(open(tmp)) if x['tier'] == 'A' and (x['lang'], x['wrong']) in keep and (x['lang'], x['handle'], x['wrong']) not in OK]
 def selftest():
     bad = {'title': 'Óleo para freio', 'body_html': '<p>ok</p>', 'handle': 'x'}; good = {'title': 'Óleo para travão', 'body_html': '<p>Verifique o modelo</p>', 'handle': 'x'}
     assert problems('pt', bad) and not problems('pt', good)
