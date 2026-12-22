@@ -44,7 +44,7 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/catalog_titles.py "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/ao_checks.mjs "$HERE"/ar_equip_check.py "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/familias_palabras.json "$HERE"/familias_muestras.json "$HERE"/reviews.mjs "$HERE"/mp_net.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$HERE"/compra.mjs "$HERE"/envio_paises.py "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/catalog_titles.py "$HERE"/catalog_terms.py "$HERE"/catalog_terms_tfix.py "$HERE"/gloss_check.py "$HERE"/gloss_keep.json "$HERE"/gloss_all.json "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/ao_checks.mjs "$HERE"/ar_equip_check.py "$HERE"/wide_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/familias_palabras.json "$HERE"/familias_muestras.json "$HERE"/reviews.mjs "$HERE"/mp_net.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$HERE"/compra.mjs "$HERE"/envio_paises.py "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 # 21.12: every browser script gets its shop pages through mp_net.mjs (Node fetches them, paced and with retries): headless
 # Chromium asking the shop directly is answered with Cloudflare's challenge / HTTP 429 after a few pages, which made about
@@ -120,6 +120,7 @@ lane_a() {
   step logo_tag node logo_tag.mjs "$PREVIEW_THEME_ID"   # 19.12 Alex: «online shop» pill by the logo, 19 langs x phone/PC
   step gpsr python3 -I gpsr_check.py "$PREVIEW_THEME_ID"   # 19.12 GPSR manufacturer block on EWHEEL products, 20 langs
   step catalog_i18n python3 -I catalog_i18n.py --fetch "$W/catalog"   # 20.12 translation quality of the live catalog, 20 langs (audit 2-6)
+  step catalog_terms python3 -I catalog_terms.py "$W/catalog"   # 22.12 testers+glossary: fixed terms, one form of address (nl je, pt formal, it tu, fr vous, de du), unambiguous glossary false friends, 20 langs
   step catalog_titles python3 -I catalog_titles.py "$W/catalog"   # 21.12 titles: numbers = ES, sides, false friends, Spanish words, dups, tails (audits 1+2), 20 langs
   step phone python3 -I phone_check.py "$PREVIEW_THEME_ID"   # R27 personal phone nowhere public, 20 langs
   step laborables python3 -I laborables_check.py "$PREVIEW_THEME_ID"   # 18.12 ES «24 h laborables»
@@ -212,6 +213,7 @@ probs += [f"familias: {x}" for x in section("familias.txt", "## Familias")]
 probs += [f"liquid_errors: {l.strip()}" for l in lines("liquid_errors.txt", None) if l.strip() and not l.startswith("LIQUID OK")]
 probs += [f"logo_tag: {l.strip()}" for l in lines("logo_tag.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"catalog_i18n: {l.strip()}" for l in lines("catalog_i18n.txt", None) if l.strip() and "0 problems" not in l]
+probs += [f"catalog_terms: {l.strip()}" for l in lines("catalog_terms.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"catalog_titles: {l.strip()}" for l in lines("catalog_titles.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"phone: {l.strip()}" for l in lines("phone.txt", None) if l.strip() and "0 problems" not in l]
 probs += [f"laborables: {l.strip()}" for l in lines("laborables.txt", None) if l.strip() and "0 problems" not in l]
@@ -257,7 +259,7 @@ if os.path.exists(rj):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
-for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "catalog_titles", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "ao_checks", "ar_equip", "wide", "lcp", "compra", "envio_paises") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
+for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "catalog_titles", "catalog_terms", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "ao_checks", "ar_equip", "wide", "lcp", "compra", "envio_paises") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
     if only and f not in only: continue
     rc = os.path.join(out, f + ".rc")
     if not os.path.exists(rc): probs.append(f"{f}: no terminó"); continue
