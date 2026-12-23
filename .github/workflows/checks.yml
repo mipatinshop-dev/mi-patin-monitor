@@ -1,7 +1,8 @@
 name: checks
 # Comprobaciones a demanda de páginas públicas (sin secretos). Repo público = minutos ilimitados.
 # Lanzar: editar <herramienta>/run.txt en main (push) o Actions → checks → Run workflow.
-#   livecheck  : tienda.mi-patin.es, 20 idiomas × 9 páginas, 8 países, enlaces + maquetación Chromium 390/1280
+#   livecheck  : tienda.mi-patin.es, 20 idiomas × 9 páginas, 8 países, enlaces, estructura (modelo+tipo, DGT, menú), maquetación,
+#                alineación/espacios; run.txt «preview=<id>» = copia de tema (+ comparación visual), «fast» = 4 idiomas
 #   site-check : mi-patin.es (Tilda) en Chrome real: errores, banner cookies, conversiones, Lighthouse (run.txt: check, lighthouse, probe, lab)
 #   tags-check : etiquetas Google/Meta de mi-patin.es
 # Resultados: rama out-<herramienta> (un solo commit, se sobrescribe) + artefacto.
@@ -30,21 +31,30 @@ jobs:
     needs: pick
     if: needs.pick.outputs.tools != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     strategy: {fail-fast: false, matrix: {tool: "${{ fromJSON(needs.pick.outputs.tools) }}"}}
-    concurrency: {group: "check-${{ matrix.tool }}", cancel-in-progress: true}
+    concurrency: {group: "check-${{ matrix.tool }}-${{ github.ref }}", cancel-in-progress: true}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20}
       - name: livecheck
         if: matrix.tool == 'livecheck'
+        # livecheck/run.txt: a line «preview=<theme id>» checks the unpublished COPY of the theme (gate before publishing),
+        # a line «fast» = languages es,en,ru,ar + 10 model+type pages. Order is sequential on purpose: parallel loads get HTTP 429.
         run: |
-          a=0; b=0; python3 livecheck/check.py || a=$?
-          npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+          P=$(grep -o 'preview=[0-9]*' livecheck/run.txt | head -1 | cut -d= -f2); [ -n "$P" ] && export PREVIEW_THEME_ID=$P
+          grep -qx fast livecheck/run.txt && export LANGS=es,en,ru,ar SAMPLE=10
+          a=0; s=0; b=0; c=0; v=0
+          python3 livecheck/check.py || a=$?
+          python3 livecheck/structure.py || s=$?
+          npm i --no-save playwright@1 pixelmatch@6 pngjs@7 && npx playwright install --with-deps chromium
           node livecheck/layout.mjs || b=$?
+          node livecheck/align.mjs || c=$?
           mkdir -p out && cp -r livecheck-out/* out/
-          test $a = 0 && test $b = 0
+          if [ -n "$P" ]; then node livecheck/visual.mjs out/visual 390,1280 es || v=$?; rm -f out/visual/*_live.png out/visual/*_copy.png; fi
+          echo "check=$a structure=$s layout=$b align=$c visual=$v preview=${P:-live}" | tee out/RESULT.txt
+          test $a = 0 && test $s = 0 && test $b = 0 && test $c = 0 && test $v = 0
       - name: site-check
         if: matrix.tool == 'site-check'
         working-directory: site-check
