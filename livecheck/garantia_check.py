@@ -4,7 +4,7 @@ usage: python3 garantia_check.py <theme id|live> [langs]   (selftest: --selftest
 Pages: home, product (scooter + helmet), category, cart, 20 langs. Text only (scripts/styles/JSON-LD stripped).
 Fails if a «legal» word of the language appears within 45 chars of the digit 3 (or Arabic-Indic ٣).
 """
-import os, re, subprocess, sys, tempfile, time
+import html, os, re, subprocess, sys, tempfile, time
 UA = 'mp-gate/1.0'; BASE = 'https://tienda.mi-patin.es'
 LANGS = 'es en de fr it pt nl el hr bg pl cs hu ro sv ru uk nb tr ar'.split()
 PAGES = ['', 'products/patinete-niu-kqi-300p-es-bk', 'products/qido-urban-negro', 'collections/patinetes-electricos', 'cart']
@@ -16,7 +16,7 @@ LEGAL = {
 def text_of(h):
     h = re.sub(r'(?is)<(script|style|template|noscript)\b.*?</\1>', ' ', h)
     h = re.sub(r'(?s)<[^>]+>', ' ', h)
-    return re.sub(r'\s+', ' ', h)
+    return re.sub(r'\s+', ' ', html.unescape(h))
 
 def check_text(where, lang, t):
     out = []
@@ -37,6 +37,7 @@ def selftest():
     assert check_text('p', 'de', '3 Jahre Garantie') == []
     assert check_text('p', 'fr', 'Garantie 3 ans pour tous les produits de la boutique en ligne, sans exception ni condition. Droit légal de rétractation') == [], 'far apart ok'
     assert check_text('p', 'ru', 'Гарантия 3 года') == []
+    assert check_text('p', 'tr', text_of('<p>Yasal bildirim İletişim Kapat Scooter&#39;lar</p>')) == [], 'entity digit is not a 3'
     print('selftest OK')
 
 def main():
