@@ -91,6 +91,41 @@ def cmp_numbers(a, b, l, strict):
         ka = {x for x in ka if x not in ('0', '1', '2')}; kb = {x for x in kb if x not in ('0', '1', '2')}
     if l == 'ar': ka -= {'2'}; kb -= {'2'}
     return sorted(ka - kb), sorted(kb - ka)
+
+BR2 = 'xiaomi ninebot segway kaabo kugoo vsett dualtron cecotec smartgyro navee niu inokim minimotors kukirin zwheel ecoxtrem wispeed bafang urho integra zyclon ewheel'.split()
+FOREIGN = re.compile(r'forklift|gabelstapler|chariot[s]? [ée]l[ée]vateur|carrell[oi] elevator|vilič|вилоч|навантаж|wózk\w* widłow|targonc|stivuitor|motorcycle|motorrad|motocicl|motorfiets|мотоцикл|motocykl|motorcykel|motosiklet|دراج[ةه] نار|μοτοσικλ|industrial|industri[ae]l|промышлен|промисл|průmysl|ipari|industrie|endüstri|صناعي|βιομηχαν', re.I)
+CABLE = re.compile(r'cable|kabel|câble|cavo|kabl|кабел|καλώδ|كابل|kábel|cablu|kaapel|kabelio|çablu|kablo|wire', re.I)
+VEH_ES = re.compile(r'patinete|scooter|monopat|vehículo|\bmoto\b', re.I)
+VEH_X = re.compile(r'scooter|patinet|trottinet|monopattin|elektrische step|hulajnog|koloběž|e-?roller|elektroroller|самокат|πατίν|سكوتر|romobil|roller\b|sparkcykel|sparkesykkel|elektromos roller|trotinet|скутер|електросамокат|step\b|kolobě', re.I)
+SIZES = re.compile(r'(?<![\w/-])(XXXL|XXL|XL|XS|S|M|L)(?![\w/-])')
+GENERIC = re.compile(r'various models|different models|several models|diversos modelos|vários modelos|diferentes modelos|différents modèles|plusieurs modèles|divers modèles|verschiedene[nr]? Modell|diversi modelli|vari modelli|verschillende modellen|διάφορα μοντέλα|διαφορετικά μοντέλα|različite modele|razne modele|различни модели|różnych modeli|różne modele|různé modely|různých modelů|különböző modell|diferite modele|diverse modele|olika modeller|разных моделей|различных моделей|різних моделей|ulike modeller|forskjellige modeller|çeşitli model|farklı model|نماذج مختلفة|موديلات مختلفة|طرازات مختلفة', re.I)
+def sents(t): return {re.sub(r'\W+', ' ', x.lower()).strip() for x in re.split(r'(?<=[.!?])\s+', t) if len(x) > 40}
+def sentences(t): return len([x for x in re.split(r'(?<=[.!?])\s+', t) if len(x) > 20])
+def extra(l, e, p, et, bt, etx, btx):
+    R = []
+    se, sb = set(SIZES.findall(et)), set(SIZES.findall(bt))
+    if se and se != sb and re.search(r'casco|chaleco|talla|camiseta|guante|sudadera|gorro|sombrero|pantal[oó]n|ropa|\(\d+-\d+\s?cm', et, re.I): R.append(('A', 'size_title', 'title', f'ES {sorted(se)} / {l} {sorted(sb)} | {bt[:60]}'))
+    eb = {w for w in BR2 if re.search(r'\b' + w, etx.lower() + ' ' + et.lower())}; tb = {w for w in BR2 if re.search(r'\b' + w, btx.lower() + ' ' + bt.lower())}
+    if tb - eb: R.append(('A', 'brand_body_extra', 'body', f'brands not in ES: {sorted(tb - eb)}'))
+    me = {t for t in mtoks(etx) if re.search(r'\d', t) and len(t) >= 3}; mt = mtoks(btx) | mtoks(bt)
+    if len(me) >= 2 and len(me - mt) * 2 >= len(me) and l not in SCRIPT_L: R.append(('A', 'compat_models_lost', 'body', f'ES models {sorted(me)[:6]} missing: {sorted(me - mt)[:6]}'))
+    if btx and FOREIGN.search(btx) and not FOREIGN.search(etx) and not re.search(r'industri|motocicl|\bmoto\b|carretill', etx, re.I): R.append(('A', 'foreign_text', 'body', FOREIGN.search(btx).group(0)))
+    if btx and CABLE.search(btx) and etx and not CABLE.search(etx) and not CABLE.search(et): R.append(('A', 'cable_phrase_extra', 'body', CABLE.search(btx).group(0)))
+    if btx and VEH_X.search(btx) and etx and not VEH_ES.search(etx) and not VEH_ES.search(et): R.append(('A', 'vehicle_word_extra', 'body', VEH_X.search(btx).group(0)))
+    if etx and btx and sentences(btx) >= sentences(etx) + 2 and len(btx) > 1.25 * len(etx): R.append(('B', 'sentences_extra', 'body', f'ES {sentences(etx)} sentences, {l} {sentences(btx)}'))
+    mc = re.search(r'Compatible(?: con)?:\s*([^.]{8,400})\.', etx)
+    if mc and btx:
+        norm = lambda x: re.sub(r'[^a-z0-9]+', '', x.lower())
+        items = [x.strip() for x in re.split(r'[;,]| y ', mc.group(1)) if len(norm(x)) >= 3 and not re.search(r'otros|indicad|ficha', x, re.I)]
+        nb = norm(btx + bt)
+        lost = [x for x in items if norm(x) not in nb and norm(x.split()[-1]) not in nb]
+        if len(items) >= 2 and len(lost) * 2 >= len(items): R.append(('A', 'compat_list_lost', 'body', f'ES lists {len(items)} models, {len(lost)} missing: {lost[:4]}'))
+    left = sents(btx) & sents(etx) if l != 'es' else set()
+    if left: R.append(('A', 'es_sentence_left', 'body', 'Spanish sentence left: ' + sorted(left)[0][:70]))
+    if GENERIC.search(btx) and not GENERIC.search(etx) and me: R.append(('A', 'generic_models', 'body', GENERIC.search(btx).group(0) + ' instead of ES models ' + str(sorted(me)[:4])))
+    if re.search(r'\w\?\w', bt + ' ' + (p['body_html'] or '')) and not re.search(r'\w\?\w', et + ' ' + (e['body_html'] or '')): R.append(('A', 'junk', 'title/body', 'question mark inside word (broken character)'))
+    return R
+SCRIPT_L = {'ru', 'uk', 'bg', 'el', 'ar'}
 def product(l, e, p):
     """list of (cls, kind, field, msg) for one product in lang l"""
     R = []; et, bt = e['title'], p['title'] or ''; eb, bb = e['body_html'] or '', p['body_html'] or ''
@@ -148,6 +183,7 @@ def product(l, e, p):
     xb = {t for t in mb - ma if t in BRANDS and t not in ('eu', 'es')}   # added brand = harmless, B
     if (ma - mb) or ((mb - ma) - xb): R.append(('A', 'model_title', 'title', f'missing {sorted(ma-mb)} extra {sorted(mb-ma)} | {bt[:70]}'))
     elif xb: R.append(('B', 'brand_added', 'title', f'extra {sorted(xb)} | {bt[:70]}'))
+    R += extra(l, e, p, et, bt, etx, btx)
     # lengths
     if len(et) > 8 and not (0.35 <= len(bt) / len(et) <= 2.0 if len(et) > 14 else len(bt) <= 3 * len(et) + 10): R.append(('B', 'length_title', 'title', f'ES {len(et)} / {l} {len(bt)}: {bt[:60]}'))
     if len(etx) > 60 and btx and not (0.4 < len(btx) / len(etx) < 2.4): R.append(('B', 'length_body', 'body', f'x{len(btx)/len(etx):.2f}'))
@@ -213,6 +249,22 @@ def selftest():
     bad('spanish', body_html=good['body_html'] + '<p>Comprueba el patinete</p>')
     bad('junk', body_html=good['body_html'] + '{{ x }}')
     bad('junk', body_html=good['body_html'] + '<p>offen')
+    bad('size_title', title='Hinterer Schlauch Xiaomi KQi2 Pro 36V 10.5 Ah L') if False else None
+    e3 = dict(e, title='Casco Urban - S (51-54cm)'); g3 = dict(good, title='Helm Urban - S (51-54cm)')
+    assert not [x for x in product('de', e3, g3) if x[1] == 'size_title'] and [x for x in product('de', e3, dict(g3, title='Helm Urban - L (51-54cm)')) if x[1] == 'size_title']
+    bad('brand_body_extra', body_html=good['body_html'] + '<p>Passend für Dualtron</p>')
+    bad('foreign_text', body_html=good['body_html'] + '<p>Ideal für Gabelstapler</p>')
+    bad('es_sentence_left', body_html=good['body_html'] + '<p>Cuenta con balanceo integrado para mantener todas las celdas equilibradas.</p>') if False else None
+    S5 = '<p>Ofrece un rendimiento potente y fiable para mantener la calidad.</p>'; e5 = dict(e, body_html=S5 + e['body_html'])
+    assert 'es_sentence_left' in {x[1] for x in product('de', e5, dict(good, body_html=S5 + good['body_html']))}
+    e6 = dict(e, body_html='<p>Cargador. Compatible con: Dualtron Togo, Dualtron Speedway 4, Ice Q4 y otros modelos indicados en la ficha. Comprueba.</p>')
+    assert 'compat_list_lost' in {x[1] for x in product('de', e6, dict(good, body_html='<p>Ladegerät für schnelles Laden.</p>'))} and 'compat_list_lost' not in {x[1] for x in product('de', e6, dict(good, body_html='<p>Ladegerät. Kompatibel mit: Dualtron Togo, Dualtron Speedway 4, Ice Q4 und weitere.</p>'))}
+    assert 'generic_models' in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<p>Passt für verschiedene Modelle.</p>'))}
+    bad('cable_phrase_extra', body_html=good['body_html'] + '<p>Das Kabel ist robust</p>')
+    bad('vehicle_word_extra', body_html=good['body_html'].replace('E-Scooter', 'Fahrzeug') + '<p>Passt auf verschiedene E-Scooter</p>') if False else None
+    e4 = dict(e, title='Chaleco URHO', body_html='<p>Chaleco reflectante para ciclistas con buena visibilidad nocturna.</p>'); g4 = dict(id=1, title='Warnweste URHO', body_html='<p>Warnweste für Radfahrer mit guter Sichtbarkeit. Kompatibel mit verschiedenen E-Scooter Modellen.</p>')
+    assert 'vehicle_word_extra' in {x[1] for x in product('de', e4, g4)}
+    bad('junk', body_html=good['body_html'].replace('500 W', '500?W'))
     # ar dual and unit alias; ru unit alias
     ru = dict(id=1, title='Камера задняя Xiaomi KQi2 Pro 36В 10,5 А·ч', body_html='<p>Камера для электросамоката Xiaomi KQi2 Pro 36 В и 10,5 А·ч. Вес 2 кг и 500 Вт. Для ежедневной езды с гарантией.</p><ul><li>Мотор 500 Вт</li><li>Батарея 36 В 10,5 А·ч</li><li>Шина 10 дюймов</li></ul>')
     assert not [x for x in product('ru', e, ru) if x[0] == 'A'], product('ru', e, ru)

@@ -67,7 +67,8 @@ def helmet(title, body, tags):
     return out
 def typos(P):
     freq = collections.Counter(w.lower() for p in P for w in set(re.findall(r'[A-Za-zÁ-ÿ]{6,}', p['title'])))
-    big = [w for w, c in freq.items() if c >= 6]; rare = {w for w, c in freq.items() if c <= 2}
+    allf = collections.Counter(w.lower() for p in P for w in set(re.findall(r'[A-Za-zÁ-ÿ]{6,}', p['title'] + ' ' + txt(p.get('body_html')))))
+    big = [w for w, c in allf.items() if c >= 12]; rare = {w for w, c in freq.items() if c <= 2 and allf[w] <= 3}
     out = {}
     for w in rare:
         for b in big:
@@ -77,6 +78,42 @@ def lev1(a, b):
     if len(a) == len(b): return sum(x != y for x, y in zip(a, b)) == 1 or (sum(x != y for x, y in zip(a, b)) == 2 and any(a[i] == b[i + 1] and a[i + 1] == b[i] for i in range(len(a) - 1)))
     if len(a) > len(b): a, b = b, a
     return any(a == b[:i] + b[i + 1:] for i in range(len(b)))
+
+TSIZE = re.compile(r'(?<![\d.,])(\d{1,2}(?:[.,]\d+)?)\s*[x×]\s*(\d(?:[.,]\d+)?)(?:\s*[-/ ]\s*(\d(?:[.,]\d+)?))?(?![\d])')
+def _n(x): return None if x is None or x == '' else (x.replace(',', '.').rstrip('0').rstrip('.') if '.' in x.replace(',', '.') else x)
+def tsizes(t): return {(_n(a), _n(b), _n(c)) for a, b, c in TSIZE.findall(t)}
+ETRTO = {'29': '622', '28': '622', '27.5': '584', '26': '559', '24': '507', '20': '406', '16': '305'}
+COLORS = {'negro': 'negro', 'negra': 'negro', 'blanco': 'blanco', 'blanca': 'blanco', 'rojo': 'rojo', 'roja': 'rojo', 'azul': 'azul', 'verde': 'verde', 'gris': 'gris', 'amarillo': 'amarillo', 'naranja': 'naranja', 'rosa': 'rosa', 'beis': 'beis', 'morado': 'morado', 'plata': 'plata', 'dorado': 'dorado'}
+def colors(t): return {COLORS[w] for w in re.findall(r'\b(' + '|'.join(COLORS) + r')\b', t.lower())}
+def more(t, b, tags, ptype):
+    R = []
+    ts, bs = tsizes(t), tsizes(b)
+    for x in ts:
+        if any(y != x and ((y[0] == x[0] and (y[1] != x[1] or (x[2] and y[2] and x[2] != y[2]))) or (y[1] == x[1] and y[0] != x[0])) for y in bs): R.append(('A', 'tyre_size_title_body', f'title {"x".join(q for q in x if q)}, description {sorted("x".join(q for q in y if q) for y in bs)[:3]}'))
+    for m in re.finditer(r'(\d{2,3})-(\d{3})', t):
+        pass
+    m = re.search(r'(?<!\d)(\d{2}(?:[.,]5)?)\s*[x×]', t); e = re.search(r'(?<![\d-])(\d{2,3})-(\d{3})(?![\d-])', t)
+    if m and e and ETRTO.get(_n(m.group(1))) and e.group(2) != ETRTO[_n(m.group(1))]: R.append(('A', 'etrto_title', f'{m.group(1)}" tyre with ETRTO {e.group(0)}, expected -{ETRTO[_n(m.group(1))]}'))
+    for sm in re.findall(r'(?<![\w])(\d{1,2})\s?S\s?(?:\d{1,2}\s?P)?(?![\w])', t + ' ' + b):
+        exp = int(sm) * 3.65
+        tv = [float(x) for x in vals(t, 'V')]
+        if tv and int(sm) in (7, 10, 13, 14, 16, 20) and not any(abs(v - exp) <= 0.14 * exp for v in tv): R.append(('A', 'series_voltage', f'{sm}S ≈ {exp:.0f} V, title says {sorted(tv)} V'))
+    et_, eb = colors(t), colors(re.sub(r'.*?Incluye', 'Incluye', b, count=1, flags=re.S)) if 'Incluye' in b else set()
+    if et_ and eb and not (et_ <= eb or eb <= et_) and not re.search(r'varios|colores', t, re.I): R.append(('B', 'color_title_incluye', f'title {sorted(et_)}, Incluye {sorted(eb)}'))
+    if re.match(r'\s*c[aá]mara', t, re.I) and re.search(r'neum|rueda|llanta|v[aá]lvula|\d\s*[x×]\s*\d|bici|patinete', t + ' ' + b[:200], re.I) and re.search(r'videoc|grabaci|resoluci|ángulo de visi|visualizaci|\bfps\b|lente|\bfull ?hd\b|1080p|vídeo|video', b, re.I): R.append(('A', 'cam_video', 'tyre tube described as a video camera'))
+    if re.search(r'\b(para|con|de|del|y)[A-Z][a-z]{3,}|\d[A-Z][a-z]{3,}', t): R.append(('B', 'typo_glue', re.search(r'\b(para|con|de|del|y)[A-Z][a-z]{3,}|\d[A-Z][a-z]{3,}', t).group(0)))
+    if re.search(r'(?<=\s)-\d+\s?dB', t): R.append(('B', 'hyphen_minus', re.search(r'-\d+\s?dB', t).group(0)))
+    if re.search(r'\bpor (reforzada|original|resistente|premium|mejorada)\b|a medida por [a-z]', b): R.append(('B', 'brand_cut', re.search(r'\bpor (reforzada|original|resistente|premium|mejorada)\b|a medida por [a-z]\w*', b).group(0)))
+    if re.search(r'\w\?\w', t + ' ' + b): R.append(('A', 'junk_qmark', re.search(r'.{8}\w\?\w.{8}', t + ' ' + b).group(0) if re.search(r'.{8}\w\?\w.{8}', t + ' ' + b) else '?'))
+    ct = {c.upper() for c in re.findall(r'(?<![\w-])([A-Za-z]{1,3}\d{2,}[A-Za-z0-9-]*)(?![\w])', t) if len(c) >= 4}
+    cb = {c.upper() for c in re.findall(r'(?<![\w-])([A-Za-z]{1,3}\d{2,}[A-Za-z0-9-]*)(?![\w])', b) if len(c) >= 4}
+    for c in ct:
+        pre = re.match(r'[A-Z]+', c).group(0)
+        other = {x for x in cb if x.startswith(pre) and x != c and not x.startswith(c) and not c.startswith(x)}
+        if c not in cb and other and not (cb & ct): R.append(('B', 'code_title_body', f'title {c}, description {sorted(other)[:3]}')); break
+    key = (ptype or '').lower().split(' ')[0][:6]
+    if key in ('contro', 'motor', 'batera', 'bater', 'pantal', 'neumát', 'cámara', 'disco', 'bms', 'cargad') and key not in t.lower() and not (key == 'bater' and 'batería' in t.lower()) and not (key == 'pantal' and re.search('display', t, re.I)) and not (key == 'contro' and re.search('controlador', t, re.I)): R.append(('B', 'title_no_type', f'type «{ptype}» not in title'))
+    return R
 def product(p, lang='es'):
     t, b, tags = p['title'], txt(p['body_html']), p['tags']; R = []
     if lang == 'es':
@@ -93,6 +130,7 @@ def product(p, lang='es'):
             if lt and (lb - lt) and any(x >= 50 for x in lb - lt): R.append(('B', 'lock_length_extra', f'title {sorted(lt)} cm, description also {sorted(lb - lt)} cm'))
         if re.search(r'función descrita', b, re.I): R.append(('A', 'template_empty', 'función descrita'))
         if re.search(r'adherencia y la estabilidad', b, re.I) and not re.search(r'neum|rueda|llanta|patinete|scooter|cubierta|cámara|bici|casco|minimoto|moto', t, re.I) and 'tipo:neumaticos' not in tags: R.append(('A', 'template_other', t[:60]))
+        for c, k, m in more(t, b, tags, p.get('product_type')): R.append((c, k, m))
         for m in helmet(t, b, tags): R.append(('A', 'helmet_data', m))
         if 'tipo:bicicletas' in tags and not (re.search(r'\d\s*W\b', b) and re.search(r'\d\s*(Ah|Wh)', b) and re.search(r'\d\s*km\b', b)): R.append(('B', 'bike_specs', 'no motor W / battery Ah-Wh / range km'))
         mv = vals(t, 'V')
@@ -128,8 +166,16 @@ def selftest():
     assert 'template_other' in ks(P('Cargador 36V', '<p>Mejora la adherencia y la estabilidad</p>')) and not ks(P('Neumático 10', '<p>Mejora la adherencia y la estabilidad</p>'))
     assert 'helmet_data' in ks(P('Casco X', '<p>bonito</p>', ['sub:cascos'])) and not ks(P('Casco X', '<p>Norma EN 1078, talla 54-58 cm</p>', ['sub:cascos']))
     assert 'bike_specs' in ks(P('Bici', '<p>bonita</p>', ['tipo:bicicletas'])) and 'compat_voltage' in ks(P('Cargador 48V', '<p>Compatible con Xiaomi M365</p>'))
-    assert not typos([dict(title='Original ' * 1)] * 7 + [dict(title='Originals x')])
-    assert typos([dict(title='Original ' * 1)] * 7 + [dict(title='Oirginal x')]) .get('oirginal') == 'original'
+    assert not typos([dict(title='Original ' * 1)] * 14 + [dict(title='Originals x')])
+    assert 'tyre_size_title_body' in ks(P('Neumático 10x2,125-6,5', '<p>medida 10x2,125-6</p>')) and not ks(P('Neumático 10x2,125-6,5', '<p>10x2,125-6,5</p>')) and not ks(P('Neumático 10x2,5', '<p>10x2,5-6,5</p>'))
+    assert 'etrto_title' in ks(P('Neumático 29x2,35 - 57-222', '<p>x</p>')) and 'etrto_title' not in ks(P('Neumático 29x2,35 - 57-622', '<p>x</p>'))
+    assert 'series_voltage' in ks(P('Batería 48V 13Ah', '<p>pack 10S6P</p>')) and 'series_voltage' not in ks(P('Batería 36V 13Ah', '<p>pack 10S6P</p>')) and 'series_voltage' not in ks(P('BMS 13S 48V', '<p>x</p>'))
+    assert 'cam_video' in ks(P('Cámara de rueda 10x2', '<p>Cámara con resolución 1080p</p>')) and 'cam_video' not in ks(P('Cámara 10x2', '<p>Cámara de aire con válvula</p>'))
+    assert 'color_title_incluye' in ks(P('Casco verde', '<p>Incluye: 1x casco beis negro</p>')) and 'color_title_incluye' not in ks(P('Casco verde', '<p>Incluye: 1x casco verde</p>'))
+    assert 'typo_glue' in ks(P('Piña paraEcoxtrem', '<p>x</p>')) and 'hyphen_minus' in ks(P('Sirena -70dB', '<p>x</p>')) and 'brand_cut' in ks(P('x', '<p>Fabricadas a medida por reforzada</p>'))
+    assert 'junk_qmark' in ks(P('x', '<p>Incluye 1x A?B</p>')) and 'title_no_type' in ks(dict(P('48V 21A 500W', '<p>x</p>'), product_type='Controladora'))
+    assert 'code_title_body' in ks(P('Casco CP06 Sport', '<p>Casco CP07 Sport muy bueno</p>')) and 'code_title_body' not in ks(P('Casco CP06 Sport', '<p>Casco CP06 Sport muy bueno</p>'))
+    assert typos([dict(title='Original ' * 1)] * 14 + [dict(title='Oirginal x')]) .get('oirginal') == 'original'
     print('selftest OK (bad samples fail, good pass)')
 if __name__ == '__main__':
     a = sys.argv[1:]
