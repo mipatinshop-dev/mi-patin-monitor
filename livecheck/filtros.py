@@ -14,6 +14,7 @@ import html, os, re, subprocess, sys, time, urllib.parse
 
 BASE = (os.environ.get('STORE') or 'https://tienda.mi-patin.es').rstrip('/')
 PV = (os.environ.get('PREVIEW_THEME_ID') or '').strip()
+JAR = '/tmp/filtros_cookies_%d.txt' % os.getpid()   # 23.12: ?preview_theme_id answers 302 + cookie; without -L and a jar the script was blind
 COLS = [c for c in (os.environ.get('COLECCIONES') or 'cascos-chalecos,candados-alarmas,cargadores,frenos').split(',') if c]
 LANGS = [c for c in (os.environ.get('LANGS') or 'es').split(',') if c]
 UA = 'mp-livecheck/1.1'
@@ -114,7 +115,7 @@ def get(path, params):
     q = urllib.parse.urlencode(params + ([('preview_theme_id', PV)] if PV else []), quote_via=urllib.parse.quote)
     url = BASE + path + ('?' + q if q else '')
     for k in range(3):
-        r = subprocess.run(['curl', '-s', '-g', '-m', '40', '-A', UA, '-w', '\n%{http_code}', url], capture_output=True, text=True)
+        r = subprocess.run(['curl', '-s', '-g', '-L', '-b', JAR, '-c', JAR, '-m', '40', '-A', UA, '-w', '\n%{http_code}', url], capture_output=True, text=True)
         time.sleep(1.5)
         body, _, code = r.stdout.rpartition('\n')
         if code == '200' and 'data-results-count' in body:
