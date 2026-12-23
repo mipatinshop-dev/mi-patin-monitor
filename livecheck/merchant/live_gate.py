@@ -5,7 +5,7 @@ B='https://tienda.mi-patin.es'
 ALL=['','en','fr','de','it','pt','nl','pl','cs','hu','ro','bg','el','hr','sv','nb','tr','ru','uk','ar']
 LANGS=[x for x in (sys.argv[1].split(',') if len(sys.argv)>1 else ALL)]
 LEGAL=r'legal|légale|gesetzlich|legale|wettelijk|ustawow|zákonn|törvényes|законн|νόμιμ|νομικ|zakonsk|lagstadgad|lagliga|lovfest|yasal|قانون'
-GARW=r'garanz|garanț|garanţ|garant|warrant|gewährleist|jamstv|jamstw|záruk|garanci|гарант|εγγύη|εγγυη|garanti|ضمان|jotáll|gwarancj|gwarant|zaruk|jamstvo'
+GARW=r'jótáll|jotáll|garanz|garanț|garanţ|garant|warrant|gewährleist|jamstv|jamstw|záruk|garanci|гарант|εγγύη|εγγυη|garanti|ضمان|jotáll|gwarancj|gwarant|zaruk|jamstvo'
 PAGES=['/products/patinete-niu-kqi2-pro-es-gy','/products/cargador-48v-salida-54-6v-2a-conector-gx16','/','/collections/cargadores']
 def get(u):
     for i in range(3):
