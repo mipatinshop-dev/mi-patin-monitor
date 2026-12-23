@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Footer-pages gate: every /pages/* link in the footer of each language home must not say 'legal' guarantee next to '3 years'.
-usage: gate_pages.py selftest | gate_pages.py [langs,comma]  (UA mp-livecheck/1.1, 5 s pause, 40-120 s cooldown on 403/429)"""
+usage: gate_pages.py selftest | gate_pages.py [langs,comma] [quick: home footer + the footer guarantee page only]  (UA mp-livecheck/1.1, 5 s pause, 40-120 s cooldown on 403/429)"""
 import re,sys,time,subprocess,html
 B='https://tienda.mi-patin.es'
 ALL=['','en','fr','de','it','pt','nl','pl','cs','hu','ro','bg','el','hr','sv','nb','tr','ru','uk','ar']
@@ -38,7 +38,9 @@ if sys.argv[1:]==['selftest']:
     assert all(violations(x) for x in bad),[x for x in bad if not violations(x)]
     assert not any(violations(x) for x in good),[x for x in good if violations(x)]
     print('selftest OK'); sys.exit(0)
-langs=sys.argv[1].split(',') if len(sys.argv)>1 else ALL
+QUICK='quick' in sys.argv
+args=[a for a in sys.argv[1:] if a!='quick']
+langs=args[0].split(',') if args else ALL
 bad=[];n=0
 for l in langs:
     p='/'+l if l else ''
@@ -48,6 +50,9 @@ for l in langs:
     for lab in menu_labels(fh): bad.append((l,'footer menu label',lab))
     links=sorted(set(re.findall(r'href="(%s/(?:pages|policies)/[^"#?]+)"'%re.escape(p),fh)))
     links=[x for x in links if '/apps/' not in x]
+    if QUICK:
+        gl=[m.group(1) for m in re.finditer(r'<a[^>]+href="(%s/pages/[^"#?]+)"[^>]*>(.*?)</a>'%re.escape(p),fh,re.S) if re.search(GARW,html.unescape(re.sub(r'<[^>]+>',' ',m.group(2))),re.I)]
+        links=sorted(set(gl))[:1]
     for u in links:
         time.sleep(5); c,b=get(B+u); n+=1
         if c!=200: bad.append((l,u,c)); continue
