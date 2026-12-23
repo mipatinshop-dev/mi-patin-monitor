@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Footer-pages gate: every /pages/* link in the footer of each language home must not say 'legal' guarantee next to '3 years'.
+usage: gate_pages.py selftest | gate_pages.py [langs,comma]  (UA mp-livecheck/1.1, 5 s pause, 40-120 s cooldown on 403/429)"""
+import re,sys,time,subprocess,html
+B='https://tienda.mi-patin.es'
+ALL=['','en','fr','de','it','pt','nl','pl','cs','hu','ro','bg','el','hr','sv','nb','tr','ru','uk','ar']
+LEGAL=r'legal|légal|gesetzlich|legale|wettelijk|ustawow|zákonn|zakonn|törvényes|törvény|законн|законов|закон|νόμιμ|νομικ|zakonsk|lagstadgad|lagliga|lovfest|yasal|قانون|legaal|lagbunden'
+GARW=r'garant|warrant|gewährleist|szavatoss|jotáll|jamstv|jamstw|záruk|zaruk|garanci|гарант|гаранц|εγγύη|εγγυη|garanti|ضمان|gwarancj|gwarant|rękojm'
+NUM=r'(?<!\w)(?:(?<![\d.,])3(?![\d.,])|drei|trois|tres|tre|tri|три|trzy|tři|három|trei|τρία|üç|ثلاث|3-?(?:jährig|letn))(?!\w)'
+def violations(t):
+    out=[]
+    for m in re.finditer(r'.{0,70}'+NUM+r'.{0,12}.{0,70}',t,re.I):
+        s=m.group(0)
+        if re.search(GARW,s,re.I) and re.search(LEGAL,s,re.I): out.append(s)
+    return out
+def menu_labels(fh):
+    out=[]
+    for m in re.finditer(r'<a[^>]*>(.*?)</a>',fh,re.S):
+        lab=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',m.group(1)))).strip()
+        if lab and re.search(GARW,lab,re.I) and re.search(LEGAL,lab,re.I): out.append(lab)
+    return out
+def text(b):
+    b=re.sub(r'<script.*?</script>|<style.*?</style>','',b,flags=re.S)
+    return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',b)))
+def get(u):
+    for w in (0,45,120):
+        time.sleep(w)
+        r=subprocess.run(['curl','-sL','-m','45','-A','mp-livecheck/1.1','-w','\n%{http_code}',u],capture_output=True,text=True).stdout
+        b,_,c=r.rpartition('\n')
+        if c=='200': return 200,b
+    return int(c or 0),b
+if sys.argv[1:]==['selftest']:
+    bad=['3 év törvényes szavatosság minden termékre.','3 години законова гаранция за всички продукти.','3 Jahre gesetzliche Gewährleistung','3 años de garantía legal','Alle producten hebben 3 jaar wettelijke garantie','3 års lagstadgad garanti']
+    good=['3 év garancia minden termékre.','3 години гаранция за всички продукти.','3 Jahre Garantie','Aviso legal 3 días laborables','Informazioni legali 3 prodotti']
+    assert menu_labels('<a href="/pages/garantia">Garantía legal</a>') and menu_labels('<a>Законная гарантия</a>') and menu_labels('<a>Gesetzliche Garantie</a>')
+    assert not menu_labels('<a>Garantía</a><a>Aviso legal</a><a>Garantie</a>')
+    assert not violations('Alicante tribunales de Alicante 3 prodotti') and not violations('Ayuda Garantía legal Preguntas tribunales')
+    assert all(violations(x) for x in bad),[x for x in bad if not violations(x)]
+    assert not any(violations(x) for x in good),[x for x in good if violations(x)]
+    print('selftest OK'); sys.exit(0)
+langs=sys.argv[1].split(',') if len(sys.argv)>1 else ALL
+bad=[];n=0
+for l in langs:
+    p='/'+l if l else ''
+    time.sleep(5); c,h=get(B+p+'/')
+    if c!=200: bad.append((l,'home',c)); continue
+    f=re.search(r'<footer.*?</footer>',h,re.S); fh=f.group(0) if f else h
+    for lab in menu_labels(fh): bad.append((l,'footer menu label',lab))
+    links=sorted(set(re.findall(r'href="(%s/(?:pages|policies)/[^"#?]+)"'%re.escape(p),fh)))
+    links=[x for x in links if '/apps/' not in x]
+    for u in links:
+        time.sleep(5); c,b=get(B+u); n+=1
+        if c!=200: bad.append((l,u,c)); continue
+        for v in violations(text(b)): bad.append((l,u,v[:130]))
+    print(l or 'es','pages',len(links),flush=True)
+print('PAGES CHECKED',n,'PROBLEMS',len(bad))
+for b in bad: print(b)
+sys.exit(1 if bad else 0)
