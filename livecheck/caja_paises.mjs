@@ -24,7 +24,7 @@ const eur = (n) => n == null ? '—' : n.toFixed(2).replace('.', ',') + ' €';
 // texto de la caja (innerText) -> lo que se ve
 export function leer(text) {
   const L = text.split('\n').map(s => s.trim()).filter(Boolean);
-  const after = (label, from = 0) => { const i = L.findIndex((x, k) => k >= from && x === label); return i < 0 ? [null, -1] : [L.slice(i + 1, i + 4), i]; };
+  const after = (label, from = 0) => { const i = L.findIndex((x, k) => k >= from && (x === label || x.startsWith(label + ' · '))); return i < 0 ? [null, -1] : [L.slice(i + 1, i + 4), i]; };
   const iRes = L.findIndex(x => /^Resumen de costos$/i.test(x));
   const [sub] = after('Subtotal', Math.max(iRes, 0)), [env] = after('Envío', Math.max(iRes, 0)), [tot] = after('Total', Math.max(iRes, 0));
   const first = (a) => a ? a.map(num).find(v => v !== null) ?? null : null;
@@ -66,6 +66,7 @@ if (process.env.CAJA_SELFTEST) {
   const ok = leer(txt('29,95 €', 'Envío estándar · 24 h laborables\njue, 24 dic\n3,95 €', '3,95 €', '33,90 €', '33,90 €'));
   let bad = 0; const chk = (name, c) => { if (!c) { bad++; console.log('FALLO', name); } };
   chk('leer', ok.subtotal === 29.95 && ok.envio === 3.95 && ok.total === 33.9 && ok.boton === 33.9 && ok.metodos.length === 1 && ok.metodos[0][1] === 3.95 && ok.tarjeta);
+  chk('subtotal con varios artículos', leer(txt('313,90 €', 'Envío estándar · 3–6 días\n49,95 €', '49,95 €', '363,85 €', '363,85 €').replace('Valor\nSubtotal\n', 'Valor\nSubtotal · 2 artículos\n')).subtotal === 313.9);
   const gratis = leer(txt('1.129,95 €', 'Envío estándar · 24 h laborables\njue, 24 dic\nGratis', 'Gratis', '1.129,95 €', '1.129,95 €'));
   chk('leer gratis', gratis.subtotal === 1129.95 && gratis.envio === 0 && gratis.metodos[0][1] === 0);
   const o = (dest, sub, caja, envio) => ({ key: 'ES', caso: 'normal', view: 1280, dest, cart: { subtotal: sub, envio }, caja });
@@ -119,7 +120,7 @@ for (const [key, dest] of Object.entries(destinos)) {
 }
 let chromium; try { ({ chromium } = await import('playwright')); } catch (e) { ({ chromium } = createRequire('/home/user/')('playwright')); }
 const browser = await chromium.launch();
-const issues = [], notes = [], rows = []; let ok = 0, ciego = 0, n = 0;
+const issues = [], notes = [], rows = []; let ok = 0, ciego = 0, n = 0, pagos = null;
 fs.mkdirSync(OUT, { recursive: true });
 const M = `mutation($l:[CartLineInput!]!,$b:CartBuyerIdentityInput,$d:[CartSelectableAddressInput!],$c:CountryCode) @inContext(language: ES, country: $c){cartCreate(input:{lines:$l,buyerIdentity:$b,delivery:{addresses:$d}}){cart{checkoutUrl cost{subtotalAmount{amount} totalAmount{amount}} deliveryGroups(first:5){nodes{deliveryOptions{title estimatedCost{amount}}}}} userErrors{message}}}`;
 async function caja(url) {
@@ -130,6 +131,14 @@ async function caja(url) {
     for (let i = 0; i < 14; i++) { await sleep(3000); text = await page.evaluate(() => document.body.innerText).catch(() => ''); if (/Resumen de costos/i.test(text) && (/ · /.test(text) || i >= 9)) break; }
     if (VIEW < 700) { await page.locator('button[aria-controls*="disclosure"], button:has-text("Resumen del pedido")').first().click({ timeout: 2500 }).catch(() => {}); await sleep(1200); text = await page.evaluate(() => document.body.innerText).catch(() => text); }
     over = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)).catch(() => 0);
+    // formas de pago que la caja ofrece de verdad (informativo: radios de «Pago», marcas de tarjeta, botones exprés)
+    pagos = await page.evaluate(() => {
+      const t = e => (e.getAttribute('alt') || e.getAttribute('aria-label') || e.getAttribute('title') || e.textContent || '').trim().replace(/\s+/g, ' ');
+      const radios = [...document.querySelectorAll('input[type=radio]')].filter(r => /payment|basic|pago/i.test(r.name + r.id)).map(r => { const l = r.id && document.querySelector(`label[for="${CSS.escape(r.id)}"]`); return { m: l ? l.innerText.trim().split('\n')[0] : r.value, img: l ? [...l.querySelectorAll('img')].map(t).filter(Boolean) : [] }; });
+      const marcas = [...new Set([...document.querySelectorAll('img')].map(t).filter(x => /visa|master|maestro|amex|american|bizum|bancontact|ideal|klarna|paypal|apple|google|shop pay|mb ?way|multibanco|union|discover|diners|jcb|satispay|eps|przelewy|blik/i.test(x)))];
+      const expres = [...document.querySelectorAll('[data-testid*="express" i] iframe, [id*="express" i] iframe, [aria-label*="expr" i] iframe, [data-testid*="express" i] button, [aria-label*="expr" i] button, [aria-label*="expr" i] a')].map(e => e.getAttribute('title') || e.getAttribute('aria-label') || e.getAttribute('name') || e.id || e.tagName).filter(Boolean);
+      return { radios, marcas, expres };
+    }).catch(e => ({ error: String(e).slice(0, 80) }));
     await page.screenshot({ path: `${OUT}/caja-${n}.png`, fullPage: true }).catch(() => {});
   } catch (e) { text = ''; }
   await page.close();
@@ -149,7 +158,7 @@ for (const [key, caso, lo, hi] of plan) {
   let [text, over] = await caja(c.checkoutUrl);
   if (!/Resumen de costos/i.test(text)) { console.log(`  ${key}: la caja no cargó, espera 600 s y repite`); await sleep(600000); [text, over] = await caja(c.checkoutUrl); }
   if (!/Resumen de costos/i.test(text)) { notes.push(`NO VERIFICADO ${key} ${caso}: la caja no cargó (reto de Cloudflare)`); ciego++; continue; }
-  const o = { key, caso, view: VIEW, dest, cart, caja: leer(text), over };
+  const o = { key, caso, view: VIEW, dest, cart, caja: leer(text), over, pagos };
   const P = juzgar(o, recargo);
   if (over > 2) P.push(`[${key} ${caso} ${VIEW}] la caja se sale ${over} px a lo ancho`);
   issues.push(...P); ok++; rows.push(o);
