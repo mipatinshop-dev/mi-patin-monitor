@@ -49,7 +49,7 @@ LR = {'en': ('left', 'right'), 'pt': ('esquerd', 'direit'), 'fr': ('gauche', 'dr
 
 def side_issue(es, tr, lang):
     et, tl = es.lower(), tr.lower()
-    ef, er = 'delanter' in et, 'traser' in et
+    ef, er = 'delanter' in et or 'frontal' in et, 'traser' in et   # «frontal & trasera» = both ends
     f, r = bool(re.search(FR[lang][0], tl)), bool(re.search(FR[lang][1], tl))
     if ef and not er and r and not f: return 'lado: ES delantero, traducción trasero'
     if er and not ef and f and not r: return 'lado: ES trasero, traducción delantero'
@@ -124,6 +124,7 @@ def selftest():
      ('Controladora 36v 350W para Ninebot Max G30', '30 V 350W controller for NINEBOT MAX G30', 'en', 'cifras'),
      ('Llanta delantera 20x4,0 con motor', 'Hinterräder 20x4,0 mit Motor', 'de', 'lado'),
      ('Pinza de freno CT002-M01 mecánica R 50mm', 'Pinza freno L anteriore', 'it', 'cifras'),
+     ('Embellecedor horquilla frontal & trasera [ORIGINAL]', 'Vorder- und hintere Gabelverkleidung [ORIGINAL]', 'de', None),
      ('Inflador manual azul', 'Hand pump blue -', 'en', 'titulo-roto'),
      ('Mástil Niu KQi3', 'Niu KQi3 mast', 'en', 'falso-amigo'),
      ('Mástil Niu KQi3', 'Niu KQi3 stem', 'en', None),
