@@ -37,6 +37,7 @@ GROUP = {'es': {'es', 'pt'}, 'pt': {'pt', 'es'}, 'nb': {'nb', 'sv'}, 'sv': {'sv'
 def wrong_language(expected, text):
     got, s, sc = detect(text)
     if got is None or got == 'cyr': return None
+    if got not in ('ar', 'el', 'ru', 'uk', 'bg') and len(re.findall(r'[^\W\d_]{3,}', text)) < 30: return None   # short texts (numbers/models) are unreliable
     if expected in ('ru', 'uk', 'bg'):
         if got == expected: return None
         _, _, cs = detect(text)
@@ -46,5 +47,5 @@ def wrong_language(expected, text):
     if got == expected: return None
     e = sc.get(expected, 0)
     near = {frozenset(p) for p in (('hr', 'cs'), ('pl', 'cs'), ('nb', 'sv'), ('es', 'pt'), ('hr', 'pl'), ('cs', 'hu'))}
-    if s >= 0.12 and s - e >= (0.14 if frozenset((got, expected)) in near else 0.06): return f'text looks {got} ({s:.2f}), expected {expected} ({e:.2f})'
+    if s >= 0.12 and s >= 2.5 * e and s - e >= (0.14 if frozenset((got, expected)) in near else 0.06): return f'text looks {got} ({s:.2f}), expected {expected} ({e:.2f})'
     return None

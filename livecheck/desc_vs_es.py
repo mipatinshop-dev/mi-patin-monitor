@@ -301,7 +301,7 @@ def selftest():
     e4 = dict(e, title='Chaleco URHO', body_html='<p>Chaleco reflectante para ciclistas con buena visibilidad nocturna.</p>'); g4 = dict(id=1, title='Warnweste URHO', body_html='<p>Warnweste für Radfahrer mit guter Sichtbarkeit. Kompatibel mit verschiedenen E-Scooter Modellen.</p>')
     assert 'vehicle_word_extra' in {x[1] for x in product('de', e4, g4)}
     bad('junk', body_html=good['body_html'].replace('500 W', '500?W'))
-    assert 'wrong_language' in {x[1] for x in product('tr', e, dict(good, title='Manetă de frână cu sonerie Xiaomi', body_html='<p>Manetă de frână cu sonerie, neagră, compatibilă cu scooterul electric Xiaomi. Combină într-o singură piesă maneta cu care acționezi frâna și soneria pentru siguranță.</p>'))}
+    assert 'wrong_language' in {x[1] for x in product('tr', e, dict(good, title='Manetă de frână cu sonerie Xiaomi', body_html='<p>Manetă de frână cu sonerie, neagră, compatibilă cu scooterul electric Xiaomi. Combină într-o singură piesă maneta cu care acționezi frâna și soneria pentru siguranță. Piesa se montează ușor pe ghidonul scooterului, rezistă la utilizare zilnică și se livrează cu toate șuruburile necesare pentru montaj, fără modificări suplimentare ale vehiculului dumneavoastră.</p>'))}
     assert 'wrong_language' not in {x[1] for x in product('de', e, good)}
     assert 'model_extra_body' in {x[1] for x in product('ar', dict(e, title='Botonera Ninebot ZT3 Pro', body_html='<p>Botonera compatible con Ninebot ZT3 Pro</p>'), dict(good, title='لوحة Ninebot ZT3 Pro', body_html='<p>متوافق: Ninebot F3 Pro E</p>'))}
     assert 'bullets_dup' in {x[1] for x in product('pl', e, dict(good, body_html=good['body_html'] + '<ul><li>Elastyczna: a</li><li>Elastyczna: b</li></ul>'))}
