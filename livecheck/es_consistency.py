@@ -136,10 +136,10 @@ def product(p, lang='es'):
         dl = {x for x in lab2 if lab2.count(x) > 1 and 2 < len(x) < 30}
         if dl: R.append(('A', 'bullets_dup', f'repeated bullets: {sorted(dl)[:3]}'))
         ELEC = r'controlad|pantalla|display|botoner|cable bus|bms|electr|acelerador|puerto|cargador|bater|motor|luces|intermit|claxon|sensor'
-        if re.search(r'comunicación estable entre', b, re.I) and not re.search(ELEC, (p.get('product_type') or '') + ' ' + t, re.I): R.append(('A', 'template_phrase_type', 'electronics bullet «comunicación estable entre los componentes» on a non-electronic product'))
-        if re.search(r'bicicleta', b, re.I) and 'catalogo:ebike' not in tags and not re.search(r'bici|bike', t, re.I): R.append(('B', 'bike_word_scooter', 'description speaks about bicycles, product is not for e-bikes'))
+        if re.search(r'comunicación estable entre', b, re.I) and not re.search(ELEC + r'|hall', (p.get('product_type') or '') + ' ' + t, re.I): R.append(('A', 'template_phrase_type', 'electronics bullet «comunicación estable entre los componentes» on a non-electronic product'))
+        if re.search(r'bicicleta', b, re.I) and not re.search(r'casco|chaleco|candado|\bluz|luces|cierre|antirrobo|bolsa|funda', t + ' ' + (p.get('product_type') or ''), re.I) and 'catalogo:ebike' not in tags and not re.search(r'bici|bike', t, re.I): R.append(('B', 'bike_word_scooter', 'description speaks about bicycles, product is not for e-bikes'))
         _ws = [w for w in re.findall(r'[a-záéíóúñü]{5,}', (p.get('product_type') or '').lower()) if w not in ('para', 'tipo')]
-        if len(_ws) >= 2 and not any(w[:5] in t.lower() for w in _ws): R.append(('B', 'type_title_mismatch', f'type «{p.get("product_type")}» vs title «{t[:50]}»'))
+        if len(_ws) >= 2 and not any(w[:4] in (t + ' ' + b).lower() for w in _ws): R.append(('B', 'type_title_mismatch', f'type «{p.get("product_type")}» vs title «{t[:50]}»'))
         for m in helmet(t, b, tags): R.append(('A', 'helmet_data', m))
         if 'tipo:bicicletas' in tags and not (re.search(r'\d\s*W\b', b) and re.search(r'\d\s*(Ah|Wh)', b) and re.search(r'\d\s*km\b', b)): R.append(('B', 'bike_specs', 'no motor W / battery Ah-Wh / range km'))
         mv = vals(t, 'V')
