@@ -215,4 +215,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if '--tabla' in sys.argv:   # la tabla para caja_paises.mjs (una sola fuente de precios)
+        print(json.dumps({'recargo': RECARGO, 'destinos': D})); sys.exit(0)
     sys.exit(selftest() if '--selftest' in sys.argv else main())
