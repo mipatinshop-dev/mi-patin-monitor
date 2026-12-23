@@ -15,7 +15,7 @@ def selftest(d):
     print('selftest', 'OK (bad samples match, good pass)' if not bad else f'{bad} failures'); return bad
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a and a[0] == '--selftest': sys.exit(1 if selftest(a[1]) else 0)
+    if a and a[0] == '--selftest': sys.exit(1 if selftest(a[1] if len(a) > 1 else '/mnt/project-files/mi-patin/translations/revision-1223/out') else 0)
     snap, rd = a[0], a[1]; out = collections.defaultdict(list); tot = collections.Counter()
     for l, rs in load(rd).items():
         f = f'{snap}/products-{l}.json'

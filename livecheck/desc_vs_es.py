@@ -29,6 +29,7 @@ def norm_num(s):
     return s
 def txt(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
 def numset(t):
+    t = re.sub(r'(?<=\d),(?=\dS\b)', ' ', t)   # «M365,1S» = list, not 365.1
     t = re.sub(r'(?<=\d)[\u00a0\u202f](?=\d{3}\b)', '', t.translate(ARD))
     return collections.Counter(norm_num(x) for x in re.findall(r'\d+(?:[.,]\d+)*', t))
 def pairs(t):
@@ -45,6 +46,8 @@ MODS = 'pro max plus lite mini essential sport advance advanced gen2 gen3'.split
 ALIAS = {'smg': 'smartgyro', 'mi': 'mi'}
 def mtoks(title):
     out = set()
+    title = re.sub(r'(?i)\b(mi|m|es|f|g|x|t)\s+(\d)', r'\1\2', title)
+    title = re.sub(r'(?i)\b([a-z]+\d+[a-z]?)(pro|max|plus|lite|mini)\b', r'\1 \2', title)
     for w in re.findall(r"[A-Za-zА-Яа-я0-9+×\-]+", title.translate(ARD)):
         lw = w.lower().replace('×', 'x').strip('-+'); lw = ALIAS.get(lw, lw)
         lw = re.sub(r'(?<=\d)(mm|cm)$', '', lw)
@@ -98,7 +101,7 @@ CABLE = re.compile(r'cable|kabel|câble|cavo|kabl|кабел|καλώδ|كابل
 VEH_ES = re.compile(r'patinete|scooter|monopat|vehículo|\bmoto\b', re.I)
 VEH_X = re.compile(r'scooter|patinet|trottinet|monopattin|elektrische step|hulajnog|koloběž|e-?roller|elektroroller|самокат|πατίν|سكوتر|romobil|roller\b|sparkcykel|sparkesykkel|elektromos roller|trotinet|скутер|електросамокат|step\b|kolobě', re.I)
 SIZES = re.compile(r'(?<![\w/-])(XXXL|XXL|XL|XS|S|M|L)(?![\w/-])')
-GENERIC = re.compile(r'various models|different models|several models|diversos modelos|vários modelos|diferentes modelos|différents modèles|plusieurs modèles|divers modèles|verschiedene[nr]? Modell|diversi modelli|vari modelli|verschillende modellen|διάφορα μοντέλα|διαφορετικά μοντέλα|različite modele|razne modele|различни модели|różnych modeli|różne modele|různé modely|různých modelů|különböző modell|diferite modele|diverse modele|olika modeller|разных моделей|различных моделей|різних моделей|ulike modeller|forskjellige modeller|çeşitli model|farklı model|نماذج مختلفة|موديلات مختلفة|طرازات مختلفة', re.I)
+GENERIC = re.compile(r'(?:various|different|several|verschiedene[nr]?|unterschiedliche[nr]?|différents|plusieurs|diversi|vari|verschillende)\W+(?:[\w-]+\W+){0,3}(?:models?|modèles|modelle|modelli|modellen)|various models|different models|several models|diversos modelos|vários modelos|diferentes modelos|différents modèles|plusieurs modèles|divers modèles|verschiedene[nr]? Modell|diversi modelli|vari modelli|verschillende modellen|διάφορα μοντέλα|διαφορετικά μοντέλα|različite modele|razne modele|различни модели|różnych modeli|różne modele|různé modely|různých modelů|különböző modell|diferite modele|diverse modele|olika modeller|разных моделей|различных моделей|різних моделей|ulike modeller|forskjellige modeller|çeşitli model|farklı model|نماذج مختلفة|موديلات مختلفة|طرازات مختلفة', re.I)
 def sents(t): return {re.sub(r'\W+', ' ', x.lower()).strip() for x in re.split(r'(?<=[.!?])\s+', t) if len(x) > 40}
 def sentences(t): return len([x for x in re.split(r'(?<=[.!?])\s+', t) if len(x) > 20])
 def extra(l, e, p, et, bt, etx, btx):
@@ -109,20 +112,25 @@ def extra(l, e, p, et, bt, etx, btx):
     if tb - eb: R.append(('A', 'brand_body_extra', 'body', f'brands not in ES: {sorted(tb - eb)}'))
     me = {t for t in mtoks(etx) if re.search(r'\d', t) and len(t) >= 3}; mt = mtoks(btx) | mtoks(bt)
     if len(me) >= 2 and len(me - mt) * 2 >= len(me) and l not in SCRIPT_L: R.append(('A', 'compat_models_lost', 'body', f'ES models {sorted(me)[:6]} missing: {sorted(me - mt)[:6]}'))
-    if btx and FOREIGN.search(btx) and not FOREIGN.search(etx) and not re.search(r'industri|motocicl|\bmoto\b|carretill', etx, re.I): R.append(('A', 'foreign_text', 'body', FOREIGN.search(btx).group(0)))
+    if btx and FOREIGN.search(btx) and not FOREIGN.search(etx) and not re.search(r'industri|motocicl|\bmoto\b|carretill', etx, re.I): R.append(('A', 'extra_topic_text', 'body', FOREIGN.search(btx).group(0)))
     if btx and CABLE.search(btx) and etx and not CABLE.search(etx) and not CABLE.search(et): R.append(('A', 'cable_phrase_extra', 'body', CABLE.search(btx).group(0)))
-    if btx and VEH_X.search(btx) and etx and not VEH_ES.search(etx) and not VEH_ES.search(et): R.append(('A', 'vehicle_word_extra', 'body', VEH_X.search(btx).group(0)))
+    etv = re.sub(r'[^.]*(no se indica|no una pieza|no es una pieza)[^.]*\.', '', etx)
+    if btx and VEH_X.search(btx) and etx and not VEH_ES.search(etv) and not VEH_ES.search(et): R.append(('A', 'vehicle_word_extra', 'body', VEH_X.search(btx).group(0)))
     if etx and btx and sentences(btx) >= sentences(etx) + 2 and len(btx) > 1.25 * len(etx): R.append(('B', 'sentences_extra', 'body', f'ES {sentences(etx)} sentences, {l} {sentences(btx)}'))
     mc = re.search(r'Compatible(?: con)?:\s*([^.]{8,400})\.', etx)
     if mc and btx:
         norm = lambda x: re.sub(r'[^a-z0-9]+', '', x.lower())
-        items = [x.strip() for x in re.split(r'[;,]| y ', mc.group(1)) if len(norm(x)) >= 3 and not re.search(r'otros|indicad|ficha', x, re.I)]
+        mc_text = re.sub(r'\([^)]*\)', '', mc.group(1))
+        items = [x.strip() for x in re.split(r'[;,]| y ', mc_text) if len(norm(x)) >= 3 and not re.search(r'otros|indicad|ficha', x, re.I) and x.strip()[:1].isupper()]
         nb = norm(btx + bt)
         lost = [x for x in items if norm(x) not in nb and norm(x.split()[-1]) not in nb]
         if len(items) >= 2 and len(lost) * 2 >= len(items): R.append(('A', 'compat_list_lost', 'body', f'ES lists {len(items)} models, {len(lost)} missing: {lost[:4]}'))
-    left = sents(btx) & sents(etx) if l != 'es' else set()
+    def real_es(x):   # a sentence left in Spanish: enough lowercase words, not a model list («Compatible: ...»)
+        if x.startswith('compatible') or x.startswith('compatibile'): return False
+        return len([w for w in x.split() if w.islower() and not re.search(r'\d', w) and len(w) > 2]) >= 5
+    left = {x for x in sents(btx) & sents(etx) if real_es(x)} if l != 'es' else set()
     if left: R.append(('A', 'es_sentence_left', 'body', 'Spanish sentence left: ' + sorted(left)[0][:70]))
-    if GENERIC.search(btx) and not GENERIC.search(etx) and me: R.append(('A', 'generic_models', 'body', GENERIC.search(btx).group(0) + ' instead of ES models ' + str(sorted(me)[:4])))
+    if GENERIC.search(btx) and not GENERIC.search(etx) and (me or re.search('no se indica', etx, re.I)): R.append(('A', 'generic_models', 'body', GENERIC.search(btx).group(0) + ' instead of ES models ' + str(sorted(me)[:4])))
     if re.search(r'\w\?\w', bt + ' ' + (p['body_html'] or '')) and not re.search(r'\w\?\w', et + ' ' + (e['body_html'] or '')): R.append(('A', 'junk', 'title/body', 'question mark inside word (broken character)'))
     return R
 SCRIPT_L = {'ru', 'uk', 'bg', 'el', 'ar'}
@@ -133,7 +141,7 @@ def product(l, e, p):
     # empty / truncated / untranslated / junk
     if len(bt.strip()) < 6: R.append(('A', 'empty', 'title', f'«{bt}»'))
     if etx and not btx: R.append(('A', 'empty', 'body', 'description empty, ES has text'))
-    if bt.strip() and bt.strip() == et.strip() and len(re.findall(r'\b(de|para|con|del|y|trasero|delantero|cargador|rueda|cámara|freno)\b', et.lower())) >= 1 and l != 'es': R.append(('A', 'untranslated', 'title', bt[:70]))
+    if bt.strip() and bt.strip() == et.strip() and len(re.findall(r'\b(trasero|trasera|delantero|delantera|cargador|rueda|cámara|freno|pastilla|neumático|llave|candado|casco)\b' if l in ('pt', 'it', 'ro', 'fr') else r'\b(de|para|con|del|y|trasero|trasera|delantero|delantera|cargador|rueda|cámara|freno|pastilla|neumático|llave|candado|casco)\b', et.lower())) >= 1 and l != 'es': R.append(('A', 'untranslated', 'title', bt[:70]))
     if btx and etx == btx and len(btx) > 60: R.append(('A', 'untranslated', 'body', btx[:70]))
     if etx and btx and len(etx) > 80:
         lp = lambda h: (lis_p(h) or [txt(h)])[-1]
@@ -253,12 +261,15 @@ def selftest():
     e3 = dict(e, title='Casco Urban - S (51-54cm)'); g3 = dict(good, title='Helm Urban - S (51-54cm)')
     assert not [x for x in product('de', e3, g3) if x[1] == 'size_title'] and [x for x in product('de', e3, dict(g3, title='Helm Urban - L (51-54cm)')) if x[1] == 'size_title']
     bad('brand_body_extra', body_html=good['body_html'] + '<p>Passend für Dualtron</p>')
-    bad('foreign_text', body_html=good['body_html'] + '<p>Ideal für Gabelstapler</p>')
+    bad('extra_topic_text', body_html=good['body_html'] + '<p>Ideal für Gabelstapler</p>')
     bad('es_sentence_left', body_html=good['body_html'] + '<p>Cuenta con balanceo integrado para mantener todas las celdas equilibradas.</p>') if False else None
     S5 = '<p>Ofrece un rendimiento potente y fiable para mantener la calidad.</p>'; e5 = dict(e, body_html=S5 + e['body_html'])
     assert 'es_sentence_left' in {x[1] for x in product('de', e5, dict(good, body_html=S5 + good['body_html']))}
     e6 = dict(e, body_html='<p>Cargador. Compatible con: Dualtron Togo, Dualtron Speedway 4, Ice Q4 y otros modelos indicados en la ficha. Comprueba.</p>')
     assert 'compat_list_lost' in {x[1] for x in product('de', e6, dict(good, body_html='<p>Ladegerät für schnelles Laden.</p>'))} and 'compat_list_lost' not in {x[1] for x in product('de', e6, dict(good, body_html='<p>Ladegerät. Kompatibel mit: Dualtron Togo, Dualtron Speedway 4, Ice Q4 und weitere.</p>'))}
+    assert not [x for x in product('de', dict(e, body_html='<p>Batería Xiaomi M365,1S y Mi3.</p>', title='Bat'), dict(good, title='Bat', body_html='<p>Akku Xiaomi M365, 1S und Mi3.</p>')) if x[1] == 'num_body']
+    assert not [x for x in product('en', dict(e, title='Maneta Xiaomi Mi4pro'), dict(good, title='Brake lever Xiaomi Mi4 Pro')) if x[1] == 'model_title'] and not [x for x in product('ru', dict(e, title='Llave Xiaomi mi3'), dict(good, title='Отвёртка Xiaomi Mi 3')) if x[1] == 'model_title']
+    assert not [x for x in product('pt', dict(e, title='Controladora 60V para Dualtron'), dict(good, title='Controladora 60V para Dualtron')) if x[1] == 'untranslated'] and [x for x in product('pt', dict(e, title='Cargador 60V para Dualtron'), dict(good, title='Cargador 60V para Dualtron')) if x[1] == 'untranslated']
     assert 'generic_models' in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<p>Passt für verschiedene Modelle.</p>'))}
     bad('cable_phrase_extra', body_html=good['body_html'] + '<p>Das Kabel ist robust</p>')
     bad('vehicle_word_extra', body_html=good['body_html'].replace('E-Scooter', 'Fahrzeug') + '<p>Passt auf verschiedene E-Scooter</p>') if False else None
