@@ -258,14 +258,14 @@ GAR_OK = r"(?i)(legal|gesetzlich|gewährleistung|l[ée]gale|statutory|ustawow|r�
 
 
 def r_garantia_legal(url, lang, raw):
-    """seo L5: «3 años de garantía» en la description sin «legal» al lado (DE: Garantie ≠ Gewährleistung)."""
+    """23.12 (Alex R47, «убирай legal»): «3 años de garantía» NO debe llevar «legal» al lado (antes de 23.12 era al revés)."""
     out = []
     for name in ("description", "og:description"):
         d = meta(raw, name) or ""
         for m in re.finditer(GAR, d):
             w = d[max(0, m.start() - 45): m.end() + 45]
-            if re.search(TRES, w) and not re.search(GAR_OK, w):
-                out.append(("gar", "description promete «garantía 3» sin «legal»: «%s»" % w.strip()[:110]))
+            if re.search(TRES, w) and re.search(GAR_OK, w):
+                out.append(("gar", "description promete «garantía 3» CON «legal»: «%s»" % w.strip()[:110]))
                 return out
     return out
 
@@ -1337,7 +1337,7 @@ def selftest():
         ("og-https", r_og_https, ("/", "es", '<meta property="og:image" content="http://cdn/x.png">'), ("/", "es", '<meta property="og:image" content="https://cdn/x.png">')),
         ("page-2", r_page2, ("/collections/frenos?page=2", "es", "<title>Frenos – Page 2 – Mi</title>"), ("/collections/frenos?page=2", "es", "<title>Frenos – Página 2</title>")),
         ("descuento", r_descuento, ("/", "es", "<label>Código de descuento</label>"), ("/", "es", "<p>Precio solo online</p>")),
-        ("garantia-legal", r_garantia_legal, ("/de/x", "de", '<meta name="description" content="Bremsen mit 3 Jahre Garantie">'), ("/de/x", "de", '<meta name="description" content="3 Jahre gesetzliche Gewährleistung">')),
+        ("garantia-legal", r_garantia_legal, ("/de/x", "de", '<meta name="description" content="3 Jahre gesetzliche Garantie">'), ("/de/x", "de", '<meta name="description" content="Bremsen mit 3 Jahre Garantie">')),
         ("destinos", r_destinos, ("/pages/envios", "es", "<table><tr><td>Canarias</td><td>12,00 €</td></tr></table>"), ("/pages/envios", "es", "<table><tr><td>Baleares</td><td>8 €</td></tr></table><p>Canarias: no disponible</p>")),
         ("menu-texto", r_menu_texto, ("/", "es", "<header><a>Mi patinete</a></header><p>Búscalo en el menú Compatibles</p>"), ("/", "es", "<header><a>Compatibles</a></header><p>Búscalo en el menú Compatibles</p>")),
         ("cookies-enlace", r_cookies, ("/pages/politica-de-cookies", "es", "<main>Pulsa Configurar cookies en el pie</main><footer><a>Aviso legal</a></footer>"), ("/pages/politica-de-cookies", "es", "<main>Pulsa Configurar cookies en el pie</main><footer><button>Configurar cookies</button></footer>")),
