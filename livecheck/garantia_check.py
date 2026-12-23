@@ -30,6 +30,15 @@ def check_text(where, lang, t):
         if re.search(r'[3٣]', ctx): out.append(f'{where}/{lang}: «{ctx.strip()}»')
     return out
 
+GARW = r'garant|warrant|gewährleist|jamstv|jamstw|záruk|zaruk|garanci|garanz|garanț|garanţ|гарант|εγγύη|garanti|ضمان|jotáll|gwarancj'
+def check_label(lang, footer_html):
+    """Footer/menu link names that say both a guarantee word and the «legal» word of the language (e.g. «Garantía legal»)."""
+    rx = LEGAL.get(lang); out = []
+    for m in re.finditer(r'(?is)<a\b[^>]*>(.*?)</a>', footer_html):
+        lab = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m.group(1)))).strip()
+        if rx and re.search(GARW, lab, re.I) and re.search(rx, lab, re.I): out.append(lab)
+    return out
+
 def selftest():
     assert check_text('p', 'es', 'Envío rápido y 3 años de garantía legal.'), 'must fail'
     assert check_text('p', 'de', '3 Jahre gesetzliche Gewährleistung'), 'must fail'
@@ -42,9 +51,12 @@ def selftest():
     assert check_text('p', 'tr', text_of('<p>Yasal bildirim İletişim Kapat Scooter&#39;lar</p>')) == [], 'entity digit is not a 3'
     assert check_text('p', 'de', text_of('<meta name="description" content="mit App und 3 Jahren gesetzlicher Gewährleistung"><p>x</p>')), 'meta description must be read'
     assert check_text('p', 'de', text_of('<meta name="description" content="mit App und 3 Jahren Garantie"><p>x</p>')) == []
-    # footer link «Garantía legal» (name of the legal page, no «3 años» next to it) is allowed (coordinator 23.12)
-    assert check_text('p', 'es', 'Ayuda Envíos Devoluciones Garantía legal Preguntas frecuentes Contacto') == []
-    assert check_text('p', 'de', 'Hilfe Versand Rücksendungen Gesetzliche Gewährleistung Häufige Fragen') == []
+    # footer link name: «Garantía legal» is now FORBIDDEN (coordinator 23.12 11:17: item renamed to «Garantía» in 20 languages)
+    assert check_label('es', '<a href="/pages/garantia">Garantía legal</a>'), 'must fail'
+    assert check_label('de', '<a>Gesetzliche Gewährleistung</a>'), 'must fail'
+    assert check_label('ru', '<a>Законная гарантия</a>'), 'must fail'
+    assert check_label('es', '<a>Garantía</a><a>Aviso legal</a>') == [], 'Garantía and Aviso legal are fine'
+    assert check_label('de', '<a>Garantie</a>') == []
     print('selftest OK')
 
 def main():
@@ -67,7 +79,8 @@ def main():
                 time.sleep(15)
             else:
                 probs.append(f'{p or "home"}/{l}: SCRIPT CIEGO'); continue
-            probs += check_text(p or 'home', l, text_of(h)); time.sleep(1.2)
+            probs += check_text(p or 'home', l, text_of(h))
+            probs += [f'{p or "home"}/{l}: footer/menu link name «{x}»' for x in check_label(l, h)]; time.sleep(1.2)
     print('## Problemas'); [print('- ' + x) for x in probs]; print(f'problems {len(probs)}')
     sys.exit(1 if probs else 0)
 main()
