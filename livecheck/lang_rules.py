@@ -4,7 +4,7 @@ Usage: python3 lang_rules.py <snapdir> <rules dir> [out.json] | --selftest <rule
 import json, re, sys, os, glob, html, collections
 def load(d):
     R = {}
-    for f in glob.glob(f'{d}/*_reglas.json'): R[os.path.basename(f)[:2]] = json.load(open(f))
+    for f in glob.glob(f'{d}/[a-z][a-z]_reglas.json'): R[os.path.basename(f)[:2]] = json.load(open(f))
     return R
 def selftest(d):
     bad = 0
