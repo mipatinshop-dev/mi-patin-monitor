@@ -5,8 +5,8 @@ import re,sys,time,subprocess,html
 B='https://tienda.mi-patin.es'
 ALL=['','en','fr','de','it','pt','nl','pl','cs','hu','ro','bg','el','hr','sv','nb','tr','ru','uk','ar']
 LEGAL=r'legal|légal|gesetzlich|legale|wettelijk|ustawow|zákonn|zakonn|törvényes|törvény|законн|законов|закон|νόμιμ|νομικ|zakonsk|lagstadgad|lagliga|lovfest|yasal|قانون|legaal|lagbunden'
-GARW=r'garant|warrant|gewährleist|szavatoss|jotáll|jamstv|jamstw|záruk|zaruk|garanci|гарант|гаранц|εγγύη|εγγυη|garanti|ضمان|gwarancj|gwarant|rękojm'
-NUM=r'(?<!\w)(?:(?<![\d.,])3(?![\d.,])|drei|trois|tres|tre|tri|три|trzy|tři|három|trei|τρία|üç|ثلاث|3-?(?:jährig|letn))(?!\w)'
+GARW=r'garanz|garanț|garanţ|garant|garancj|warrant|gewährleist|szavatoss|jotáll|jamstv|jamstw|záruk|zaruk|garanci|гарант|гаранц|εγγύη|εγγυη|garanti|ضمان|gwarancj|gwarant|rękojm'
+NUM=r'(?:(?<!\w)(?:(?<![\d.,])3(?![\d.,])|drei|trois|tres|tre|tri|три|trzy|tři|három|trei|τρία|üç|ثلاث)(?!\w)|dreij\w*|3-?jähr\w*|trzylet\w*|tříletá|tříletý|tříletou|hároméves|három\s?éves|trogodišnj\w*|treårig\w*|driejarig\w*|driejaar\w*|trienal\w*|triennal\w*|trien\w*|üç\s?yıllık|трёхлетн\w*|трехлетн\w*|трирічн\w*|тригодишн\w*|τριετ\w*|τριών ετών|3-?letn\w*|3-?ann\w*|trianual\w*)'
 def violations(t):
     out=[]
     for m in re.finditer(r'.{0,70}'+NUM+r'.{0,12}.{0,70}',t,re.I):
@@ -30,8 +30,8 @@ def get(u):
         if c=='200': return 200,b
     return int(c or 0),b
 if sys.argv[1:]==['selftest']:
-    bad=['3 év törvényes szavatosság minden termékre.','3 години законова гаранция за всички продукти.','3 Jahre gesetzliche Gewährleistung','3 años de garantía legal','Alle producten hebben 3 jaar wettelijke garantie','3 års lagstadgad garanti']
-    good=['3 év garancia minden termékre.','3 години гаранция за всички продукти.','3 Jahre Garantie','Aviso legal 3 días laborables','Informazioni legali 3 prodotti']
+    bad=['3 anni di garanzia legale','3 ani garanție legală','Dreijährige gesetzliche Garantie','trzyletnia gwarancja ustawowa','dreijährige Garantie ist gesetzlich','tříletá zákonná záruka','három éves törvényes szavatosság','trogodišnje zakonsko jamstvo','treårig lagstadgad garanti','de driejarige wettelijke garantie','трёхлетняя законная гарантия','трирічна законна гарантія','тригодишна законова гаранция','τριετής νόμιμη εγγύηση','üç yıllık yasal garanti','garantie légale de trois ans','3 év törvényes szavatosság minden termékre.','3 години законова гаранция за всички продукти.','3 Jahre gesetzliche Gewährleistung','3 años de garantía legal','Alle producten hebben 3 jaar wettelijke garantie','3 års lagstadgad garanti']
+    good=['3 anni di garanzia','3 ani garanție','Dreijährige Garantie','trzyletnia gwarancja','tříletá záruka','garantie de trois ans','3 év garancia minden termékre.','3 години гаранция за всички продукти.','3 Jahre Garantie','Aviso legal 3 días laborables','Informazioni legali 3 prodotti']
     assert menu_labels('<a href="/pages/garantia">Garantía legal</a>') and menu_labels('<a>Законная гарантия</a>') and menu_labels('<a>Gesetzliche Garantie</a>')
     assert not menu_labels('<a>Garantía</a><a>Aviso legal</a><a>Garantie</a>')
     assert not violations('Alicante tribunales de Alicante 3 prodotti') and not violations('Ayuda Garantía legal Preguntas tribunales')
