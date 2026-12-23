@@ -192,10 +192,34 @@ def product(l, e, p):
     if (ma - mb) or ((mb - ma) - xb): R.append(('A', 'model_title', 'title', f'missing {sorted(ma-mb)} extra {sorted(mb-ma)} | {bt[:70]}'))
     elif xb: R.append(('B', 'brand_added', 'title', f'extra {sorted(xb)} | {bt[:70]}'))
     R += extra(l, e, p, et, bt, etx, btx)
+    import lang_id
+    wl = lang_id.wrong_language(l, bt + ' . ' + (p['body_html'] or ''))
+    if wl: R.append(('A', 'wrong_language', 'title/body', wl))
+    mb_extra = {t for t in mtoks(btx) if re.fullmatch(r'[a-z]{1,3}\d+[a-z]?', t) and len(t) >= 2} - {t for t in mtoks(etx + ' ' + et)} - {t for t in mtoks(et)}
+    mb_extra = {t for t in mb_extra if not any(x.startswith(t) or t.startswith(x) for x in mtoks(etx + ' ' + et))}
+    if mb_extra and btx and etx: R.append(('A', 'model_extra_body', 'body', f'models not in ES text: {sorted(mb_extra)[:5]}'))
+    lab = [re.split(r'[:：]', x, 1)[0].strip().lower() for x in lis(p['body_html'] or '') if re.search(r'[:：]', x[:40])]
+    dl = {x for x in lab if lab.count(x) > 1 and len(x) > 2}
+    if dl: R.append(('A', 'bullets_dup', 'body', f'repeated bullet labels: {sorted(dl)[:3]}'))
     # lengths
     if len(et) > 8 and not (0.35 <= len(bt) / len(et) <= 2.0 if len(et) > 14 else len(bt) <= 3 * len(et) + 10): R.append(('B', 'length_title', 'title', f'ES {len(et)} / {l} {len(bt)}: {bt[:60]}'))
     if len(etx) > 60 and btx and not (0.4 < len(btx) / len(etx) < 2.4): R.append(('B', 'length_body', 'body', f'x{len(btx)/len(etx):.2f}'))
     return R
+def type_issues(ES, langs, snap):
+    """translated product_type must be the same for all products of one ES type (majority vote)"""
+    out = collections.defaultdict(list)
+    for l in langs:
+        f = f'{snap}/products-{l}.json'
+        if not os.path.exists(f): continue
+        P = {p['id']: p for p in json.load(open(f))}; grp = collections.defaultdict(list)
+        for i, e in ES.items():
+            if i in P and e.get('product_type'): grp[e['product_type']].append((i, P[i].get('product_type', '')))
+        for t, items in grp.items():
+            c = collections.Counter(x for _, x in items); top, n = c.most_common(1)[0]
+            if len(items) >= 5 and n / len(items) >= 0.6:
+                for i, x in items:
+                    if x != top: out[l].append(dict(cls='A', kind='type_inconsistent', field='product_type', id=i, handle=ES[i]['handle'], msg=f'ES «{t}»: «{x}» but {n} of {len(items)} products have «{top}»'))
+    return out
 def es_internal(e):
     R = []; et, bt = e['title'], txt(e['body_html'])
     if not bt: return R
@@ -218,6 +242,7 @@ def run(snap, langs=LANGS, only=None):
     c = collections.Counter(e['title'].strip().lower() for e in ES.values())
     for e in ES.values():
         if c[e['title'].strip().lower()] > 1: out.setdefault('es', []).append(dict(cls='B', kind='es_dup_title', field='title', id=e['id'], handle=e['handle'], msg=e['title'][:70]))
+    for l, v in type_issues(ES, langs, snap).items(): out.setdefault(l, []).extend(v)
     for l in langs:
         f = f'{snap}/products-{l}.json'
         if not os.path.exists(f): out.setdefault(l, []).append(dict(cls='A', kind='empty', field='file', id=0, handle='', msg='snapshot file missing')); continue
@@ -276,6 +301,10 @@ def selftest():
     e4 = dict(e, title='Chaleco URHO', body_html='<p>Chaleco reflectante para ciclistas con buena visibilidad nocturna.</p>'); g4 = dict(id=1, title='Warnweste URHO', body_html='<p>Warnweste für Radfahrer mit guter Sichtbarkeit. Kompatibel mit verschiedenen E-Scooter Modellen.</p>')
     assert 'vehicle_word_extra' in {x[1] for x in product('de', e4, g4)}
     bad('junk', body_html=good['body_html'].replace('500 W', '500?W'))
+    assert 'wrong_language' in {x[1] for x in product('tr', e, dict(good, title='Manetă de frână cu sonerie Xiaomi', body_html='<p>Manetă de frână cu sonerie, neagră, compatibilă cu scooterul electric Xiaomi. Combină într-o singură piesă maneta cu care acționezi frâna și soneria pentru siguranță.</p>'))}
+    assert 'wrong_language' not in {x[1] for x in product('de', e, good)}
+    assert 'model_extra_body' in {x[1] for x in product('ar', dict(e, title='Botonera Ninebot ZT3 Pro', body_html='<p>Botonera compatible con Ninebot ZT3 Pro</p>'), dict(good, title='لوحة Ninebot ZT3 Pro', body_html='<p>متوافق: Ninebot F3 Pro E</p>'))}
+    assert 'bullets_dup' in {x[1] for x in product('pl', e, dict(good, body_html=good['body_html'] + '<ul><li>Elastyczna: a</li><li>Elastyczna: b</li></ul>'))}
     # ar dual and unit alias; ru unit alias
     ru = dict(id=1, title='Камера задняя Xiaomi KQi2 Pro 36В 10,5 А·ч', body_html='<p>Камера для электросамоката Xiaomi KQi2 Pro 36 В и 10,5 А·ч. Вес 2 кг и 500 Вт. Для ежедневной езды с гарантией.</p><ul><li>Мотор 500 Вт</li><li>Батарея 36 В 10,5 А·ч</li><li>Шина 10 дюймов</li></ul>')
     assert not [x for x in product('ru', e, ru) if x[0] == 'A'], product('ru', e, ru)

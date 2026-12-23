@@ -25,6 +25,7 @@ BAD = [
  ('p5-55', '62463-01', 'de', {'length_body', 'bullets_count'}), ('p5-56', '8643-86', 'de', {'compat_list_lost'}), ('p5-57a', '18688-08', 'de', {'extra_topic_text'}),
  ('p5-57b', '8643-50', 'en', {'extra_topic_text'}), ('p5-58', 'EWF311', 'hu', {'spanish', 'es_sentence_left'}), ('p5-58b', 'CMM521', 'ro', {'es_sentence_left'}), ('p5-58c', 'CMM564', 'ro', {'es_sentence_left'}), ('p5-58d', 'EWF311', 'hu', {'es_sentence_left'}),
  ('p5-59', '83261-03', 'es', {'typo_title'}), ('p2-21', 'RCC-002', 'es', {'cam_video'}),
+ ('p7-tr', 'EW5492', 'tr', {'wrong_language'}), ('p7-pl', 'RND028', 'es', {'template_phrase_type', 'bullets_dup'}),
 ]
 # not in the public catalogue (draft/hidden): AAL-001 (p4-46, 13 languages), EW5484 el / EW5485 hr (p4-50): need Admin API, cannot be checked from the snapshot
 FIXED = [('p5-54e', 'EWF156', 'es', {'code_title_body'}), ('p5-54f', 'CMM973', 'es', {'code_title_body', 'elec_title_body'}), ('p5-44', 'CMM983', 'es', {'size_title', 'helmet_data'}), ('p5-53b-es', 'EWM701', 'es', {'elec_title_body', 'elec_body_extra'})]   # fixed in the shop before the snapshot: must NOT be flagged (no false alarm)

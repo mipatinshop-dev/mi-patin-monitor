@@ -131,6 +131,15 @@ def product(p, lang='es'):
         if re.search(r'función descrita', b, re.I): R.append(('A', 'template_empty', 'función descrita'))
         if re.search(r'adherencia y la estabilidad', b, re.I) and not re.search(r'neum|rueda|llanta|patinete|scooter|cubierta|cámara|bici|casco|minimoto|moto', t, re.I) and 'tipo:neumaticos' not in tags: R.append(('A', 'template_other', t[:60]))
         for c, k, m in more(t, b, tags, p.get('product_type')): R.append((c, k, m))
+        lab = [re.split(r'[:：]', x, 1)[0].strip().lower() for x in re.findall(r'<li[^>]*>(.*?)</li>', p['body_html'] or '', re.S) if re.search(r'[:：]', x[:40])]
+        lab2 = [re.sub(r'<[^>]+>', '', x).strip().split(',')[0].split(':')[0].strip().lower() for x in re.findall(r'<li[^>]*>(.*?)</li>', p['body_html'] or '', re.S)]
+        dl = {x for x in lab2 if lab2.count(x) > 1 and 2 < len(x) < 30}
+        if dl: R.append(('A', 'bullets_dup', f'repeated bullets: {sorted(dl)[:3]}'))
+        ELEC = r'controlad|pantalla|display|botoner|cable bus|bms|electr|acelerador|puerto|cargador|bater|motor|luces|intermit|claxon|sensor'
+        if re.search(r'comunicación estable entre', b, re.I) and not re.search(ELEC, (p.get('product_type') or '') + ' ' + t, re.I): R.append(('A', 'template_phrase_type', 'electronics bullet «comunicación estable entre los componentes» on a non-electronic product'))
+        if re.search(r'bicicleta', b, re.I) and 'catalogo:ebike' not in tags and not re.search(r'bici|bike', t, re.I): R.append(('B', 'bike_word_scooter', 'description speaks about bicycles, product is not for e-bikes'))
+        _ws = [w for w in re.findall(r'[a-záéíóúñü]{5,}', (p.get('product_type') or '').lower()) if w not in ('para', 'tipo')]
+        if len(_ws) >= 2 and not any(w[:5] in t.lower() for w in _ws): R.append(('B', 'type_title_mismatch', f'type «{p.get("product_type")}» vs title «{t[:50]}»'))
         for m in helmet(t, b, tags): R.append(('A', 'helmet_data', m))
         if 'tipo:bicicletas' in tags and not (re.search(r'\d\s*W\b', b) and re.search(r'\d\s*(Ah|Wh)', b) and re.search(r'\d\s*km\b', b)): R.append(('B', 'bike_specs', 'no motor W / battery Ah-Wh / range km'))
         mv = vals(t, 'V')
@@ -175,6 +184,9 @@ def selftest():
     assert 'typo_glue' in ks(P('Piña paraEcoxtrem', '<p>x</p>')) and 'hyphen_minus' in ks(P('Sirena -70dB', '<p>x</p>')) and 'brand_cut' in ks(P('x', '<p>Fabricadas a medida por reforzada</p>'))
     assert 'junk_qmark' in ks(P('x', '<p>Incluye 1x A?B</p>')) and 'title_no_type' in ks(dict(P('48V 21A 500W', '<p>x</p>'), product_type='Controladora'))
     assert 'code_title_body' in ks(P('Casco CP06 Sport', '<p>Casco CP07 Sport muy bueno</p>')) and 'code_title_body' not in ks(P('Casco CP06 Sport', '<p>Casco CP06 Sport muy bueno</p>'))
+    assert 'bullets_dup' in ks(P('Funda', '<ul><li>Flexible: a</li><li>Flexible: b</li></ul>')) and 'bullets_dup' not in ks(P('Funda', '<ul><li>Flexible: a</li><li>Seguro: b</li></ul>'))
+    assert 'template_phrase_type' in ks(dict(P('Funda de tela', '<p>Confiable: asegura una comunicación estable entre los componentes electrónicos</p>'), product_type='Cubre cable')) and 'template_phrase_type' not in ks(dict(P('Controladora 48V', '<p>comunicación estable entre los componentes</p>'), product_type='Controladora'))
+    assert 'bike_word_scooter' in ks(P('Intermitente Xiaomi', '<p>Ideal para bicicletas</p>', ['catalogo:patinete'])) and 'bike_word_scooter' not in ks(P('Intermitente Xiaomi', '<p>Ideal para bicicletas</p>', ['catalogo:ebike']))
     assert typos([dict(title='Original ' * 1)] * 14 + [dict(title='Oirginal x')]) .get('oirginal') == 'original'
     print('selftest OK (bad samples fail, good pass)')
 if __name__ == '__main__':
