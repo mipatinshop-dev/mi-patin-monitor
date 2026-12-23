@@ -12,6 +12,7 @@ Kinds (A = error, must be 0; B = warning, list for review):
  A dup_title              same title for products whose ES titles differ
  B length_title / length_body   very different length;   B es_* = contradictions INSIDE the Spanish text (title vs body)"""
 import json, re, sys, os, collections, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # works also under python3 -I
 LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
 FR = {'en': ('front', 'rear|back'), 'pt': ('diant|frontal|frente', 'tras'), 'fr': ('avant', 'arrière'), 'de': ('vorder|vorne|front', 'hinter|hinten|heck|rück'), 'it': ('anterior|davanti', 'posterior|dietro'), 'nl': ('voor', 'achter'), 'el': ('μπροστ|εμπρός|εμπρόσ|πρόσθι', 'πίσω|οπίσθ'), 'hr': ('prednj', 'stražnj'), 'bg': ('предн', 'задн'), 'pl': ('przed|przód', 'tyln|tył'), 'cs': ('předn', 'zadn'), 'hu': ('első|elülső|elöl', 'hátsó|hátul'), 'ro': ('față|faţă|frontal|fata', 'spate|posterior'), 'sv': ('fram|front', 'bak'), 'ru': ('передн', 'задн'), 'uk': ('передн', 'задн'), 'nb': ('foran|fremre|front', 'bak'), 'tr': (r'\bön', 'arka'), 'ar': ('أمام|امام|أمامي', 'خلف|خلفي')}
 LR = {'en': ('left', 'right'), 'pt': ('esquerd', 'direit'), 'fr': ('gauche', 'droit'), 'de': ('link', 'recht'), 'it': ('sinistr', 'destr'), 'nl': ('link', 'recht'), 'el': ('αριστερ', 'δεξι'), 'hr': ('lijev', 'desn'), 'bg': ('ляв|лев', 'десен|дясн|десн'), 'pl': ('lew', 'praw'), 'cs': ('lev', 'prav'), 'hu': (r'\bbal', 'jobb'), 'ro': ('stâng|stang', 'drept|dreapt'), 'sv': ('vänster', 'höger'), 'ru': ('лев', 'прав'), 'uk': ('лів', 'прав'), 'nb': ('venstre', 'høyre'), 'tr': (r'\bsol', r'\bsağ'), 'ar': ('يسار|أيسر|يسرى|اليسار', 'يمين|أيمن|يمنى|اليمين')}
@@ -31,7 +32,7 @@ def txt(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h o
 def numset(t):
     t = re.sub(r'(?<=\d),(?=\dS\b)', ' ', t)   # «M365,1S» = list, not 365.1
     t = re.sub(r'(?<=\d)[\u00a0\u202f](?=\d{3}\b)', '', t.translate(ARD))
-    return collections.Counter(norm_num(x) for x in re.findall(r'\d+(?:[.,]\d+)*', t))
+    return collections.Counter(norm_num(x) for x in re.findall(r'(?<![A-Za-z]0)(?<![A-Za-z]00)\d+(?:[.,]\d+)*', re.sub(r'(?<=[A-Za-z])0\d+', ' ', t)))
 def pairs(t):
     t = re.sub(r'(?<=\d)[\u00a0\u202f](?=\d{3}\b)', '', t.translate(ARD)); out = set()
     for m in PAIR.finditer(t):
@@ -305,6 +306,7 @@ def selftest():
     assert 'wrong_language' not in {x[1] for x in product('de', e, good)}
     assert 'model_extra_body' in {x[1] for x in product('ar', dict(e, title='Botonera Ninebot ZT3 Pro', body_html='<p>Botonera compatible con Ninebot ZT3 Pro</p>'), dict(good, title='لوحة Ninebot ZT3 Pro', body_html='<p>متوافق: Ninebot F3 Pro E</p>'))}
     assert 'bullets_dup' in {x[1] for x in product('pl', e, dict(good, body_html=good['body_html'] + '<ul><li>Elastyczna: a</li><li>Elastyczna: b</li></ul>'))}
+    assert numset('pastilla RT009 S') == numset('pastilla RT009 S'.replace('RT009', 'RT010')) and '9' not in numset('RT009') and '009' not in numset('RT009')
     # ar dual and unit alias; ru unit alias
     ru = dict(id=1, title='Камера задняя Xiaomi KQi2 Pro 36В 10,5 А·ч', body_html='<p>Камера для электросамоката Xiaomi KQi2 Pro 36 В и 10,5 А·ч. Вес 2 кг и 500 Вт. Для ежедневной езды с гарантией.</p><ul><li>Мотор 500 Вт</li><li>Батарея 36 В 10,5 А·ч</li><li>Шина 10 дюймов</li></ul>')
     assert not [x for x in product('ru', e, ru) if x[0] == 'A'], product('ru', e, ru)
