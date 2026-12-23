@@ -14,9 +14,11 @@ LEGAL = {
  'sv': 'lagstadgad', 'ru': 'законн', 'uk': 'законн', 'nb': 'lovfestet|lovpålagt', 'tr': 'yasal', 'ar': 'قانوني|قانونية'}
 
 def text_of(h):
+    meta = ' '.join(re.findall(r'(?is)<meta\b[^>]*?(?:name|property)=["\'](?:description|og:description|twitter:description|og:title)["\'][^>]*?content=["\']([^"\']*)', h))
+    meta += ' ' + ' '.join(re.findall(r'(?is)<title[^>]*>(.*?)</title>', h))
     h = re.sub(r'(?is)<(script|style|template|noscript)\b.*?</\1>', ' ', h)
     h = re.sub(r'(?s)<[^>]+>', ' ', h)
-    return re.sub(r'\s+', ' ', html.unescape(h))
+    return re.sub(r'\s+', ' ', html.unescape(h + ' ' + meta))
 
 def check_text(where, lang, t):
     out = []
@@ -38,6 +40,8 @@ def selftest():
     assert check_text('p', 'fr', 'Garantie 3 ans pour tous les produits de la boutique en ligne, sans exception ni condition. Droit légal de rétractation') == [], 'far apart ok'
     assert check_text('p', 'ru', 'Гарантия 3 года') == []
     assert check_text('p', 'tr', text_of('<p>Yasal bildirim İletişim Kapat Scooter&#39;lar</p>')) == [], 'entity digit is not a 3'
+    assert check_text('p', 'de', text_of('<meta name="description" content="mit App und 3 Jahren gesetzlicher Gewährleistung"><p>x</p>')), 'meta description must be read'
+    assert check_text('p', 'de', text_of('<meta name="description" content="mit App und 3 Jahren Garantie"><p>x</p>')) == []
     print('selftest OK')
 
 def main():
