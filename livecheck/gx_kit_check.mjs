@@ -25,7 +25,7 @@ for(const w of [390,1280]){
   const tiles=await pg.$$eval('.mp-gx__c button',a=>a.length); if(tiles<5) pr.push('tiles rendered: '+tiles);
   let data=null; try{data=await pg.evaluate(()=>JSON.parse(document.querySelector('[data-mp-gx] script[type="application/json"]').textContent));}catch(e){pr.push('kit JSON not parseable in browser: kit does not work');}
   if(data){
-  for(const x of [...data.c,...data.a]){ const r=await pg.evaluate(async u=>{const r=await fetch(u.replace(/^\/(en|de|fr|it|pt|nl|pl|ru|uk|cs|hu|ro|bg|el|hr|sv|nb|tr|ar)\//,'/')+'.js');return r.status},x.u); if(r!==200) pr.push(`kit product ${x.u} -> ${r}`); }
+  for(const x of [...data.c,...data.a]){ const r=await pg.evaluate(async u=>{const r=await fetch(u);return r.status},x.u); if(r!==200) pr.push(`kit product ${x.u} -> ${r}`); }
   }
   if(l==='es'&&w===390&&data){
     await pg.evaluate(()=>fetch('/cart/clear.js',{method:'POST'}));
