@@ -34,7 +34,7 @@ def numset(t):
     t = re.sub(r'(?<=\d)[\u00a0\u202f](?=\d{3}\b)', '', t.translate(ARD))
     return collections.Counter(norm_num(x) for x in re.findall(r'(?<![A-Za-z]0)(?<![A-Za-z]00)\d+(?:[.,]\d+)*', re.sub(r'(?<=[A-Za-z])0\d+', ' ', t)))
 _GP = False
-_PRE = r'para|for|pour|für|fuer|per|voor|dla|pro|pentru|för|til|για|для|de|con|with|avec|mit|met|y|and|et|und'
+_PRE = r'para|for|pour|für|fuer|per|voor|dla|(?-i:pro)|pentru|för|til|για|для|de|con|with|avec|mit|met|y|and|et|und'
 TRUNC_LI = re.compile(r'(?i)\b(?:' + _PRE + r')\s*(?:&amp;amp;|&amp;|&)\s+\d*x?\s|(?:\b(?:' + _PRE + r')|[,&;:])\s*$|(?:&amp;amp;|&amp;)\s*$')
 _ATT = set()
 GEAR = re.compile(r'(?i)cas{1,2}ett?e|kassette|cassetta|kazet|касс|casete|pi[ñn]on|palanca de cambio|cambio|desviador|velocidades|speed|fach|vitesses|marce|biegów|rychlost|växl|ritm|szintű|transmisi')
@@ -239,6 +239,7 @@ def product(l, e, p):
     if dl and len(efw) == len(set(efw)): R.append(('B', 'bullets_dup', 'body', f'repeated bullet labels: {sorted(dl)[:3]}'))
     TLI = TRUNC_LI
     tb_ = [x for x in lis(p['body_html'] or '') if TLI.search(x)]
+    if l == 'nl' and re.search(r'(?i)(?:delanter|traser)\w*\s*(?:&amp;amp;|&amp;|&)', e['body_html'] or ''): tb_ = [x for x in tb_ if not re.search(r'(?i)\b(?:voor|achter)\s*(?:&amp;amp;|&amp;|&)', x)]   # nl voor/achter = front/rear
     if tb_ and not [x for x in lis(e['body_html'] or '') if TLI.search(x)]: R.append(('A', 'truncated_li', 'body', tb_[0][:90]))
     # lengths
     if len(et) > 8 and not (0.35 <= len(bt) / len(et) <= 2.0 if len(et) > 14 else len(bt) <= 3 * len(et) + 10): R.append(('B', 'length_title', 'title', f'ES {len(et)} / {l} {len(bt)}: {bt[:60]}'))
@@ -356,6 +357,7 @@ def selftest():
     assert numset('pastilla RT009 S') == numset('pastilla RT009 S'.replace('RT009', 'RT010')) and '9' not in numset('RT009') and '009' not in numset('RT009')
     assert 'no_ul' in {x[1] for x in product('de', e, dict(good, body_html='<p>' + txt(good['body_html']) + '</p>'))} and 'no_ul' not in {x[1] for x in product('de', e, good)}
     assert 'truncated_li' in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para &amp;amp; 1x Caja Individual</li></ul>'))}
+    assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Kit KuKirin G3 Pro &amp;amp; 1x Caja</li></ul>'))}
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para Ecoxtrem &amp;amp; 1x Caja Individual</li></ul>'))}
     eb = dict(e, title='Llanta 6,5" y bisel 52mm'); assert 'unit' not in {x[1] for x in product('en', eb, dict(good, title='Rim 6.5" B52'))}
     assert 'unit' not in {x[1] for x in product('de', dict(e, title='Hinterer Akku 500W y 800W', body_html=e['body_html']), dict(good, title='Hinterer Akku 500–800 W'))}
