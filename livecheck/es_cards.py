@@ -6,6 +6,7 @@ Kinds: A tag_cortado (tag cut at a comma: «5 Phoenix»), compat_cortada (list c
 plantilla_luz_otra_pieza (lighting template on a non-light part), seo_keywords (bullet = list of keywords), vineta_repetida (two bullets with the same text),
 B modelo_titulo_sin_tag (model in title is in no model tag), posicion_no_indicada (title has no front/rear, body says one)."""
 import json, re, sys, html, collections
+import os as _os; sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))   # works under python3 -I
 def txt(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
 def lis(h): return [txt(x) for x in re.findall(r'<li[^>]*>(.*?)</li>', h or '', re.S)]
 OTHER = re.compile(r'smartphone|tel[eé]fono m[oó]vil|m[oó]viles?\b|fotograf[ií]a|grabaci[oó]n de v[ií]deo|rob[oó]tica|sector automotriz|recepci[oó]n y emisi[oó]n de se[ñn]al', re.I)

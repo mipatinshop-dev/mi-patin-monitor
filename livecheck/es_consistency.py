@@ -13,6 +13,7 @@ Usage: python3 es_consistency.py <snapdir> [out.json] [--langs es,de] | --selfte
  B typo_title        a rare word one letter away from a frequent word of other titles (Oirginal, Dualton, resitencia)
  B compat_voltage    charger/battery of 48 V+ whose compatibility text names Xiaomi/Ninebot ES/Max (36 V scooters)"""
 import json, re, sys, os, collections, html
+import os as _os; sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))   # works under python3 -I
 LANGS = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
 txt = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
 N = r'(\d+(?:[.,]\d+)?)'

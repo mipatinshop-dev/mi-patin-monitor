@@ -4,6 +4,7 @@ check(p) -> [(cls,kind,msg)]. Kinds A: texto_otro_modelo (intro names a model nu
 texto_otro_codigo (title product code differs from the body's code of the same family), texto_otra_medida (single measure in title, other value of same unit in body intro).
 Bad samples: audit/fotos-texto-1224/HALLAZGOS-FINAL.md T1,T2,T7,T8,T10. Selftest: --selftest ; load check on snapshot: --eval <snap>"""
 import re, sys, json, html
+import os as _os; sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))   # works under python3 -I
 def txt(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
 MODEL = re.compile(r'\b(?:kqi\s?(\d)\s?(sport|pro|max|plus|lite)?|mi\s?(\d)\s?(pro|lite|max|go)?|ninebot\s+(?:max\s+)?g\s?(\d+)\w*)\b', re.I)
 def models(s):

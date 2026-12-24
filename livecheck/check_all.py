@@ -16,7 +16,7 @@ def main(a):
         for t in ('desc_vs_es.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py'):
             r = subprocess.run([sys.executable, '-I', f'{H}/{t}', '--selftest'], capture_output=True, text=True)
             if r.returncode: print('SELFTEST FAILED', t, r.stdout[-300:], r.stderr[-300:]); rc = 2
-        r = subprocess.run([sys.executable, '-I', f'{H}/verify_findings.py', snap], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, '-I', f'{H}/verify_findings.py', '--selftest'], capture_output=True, text=True)
         if r.returncode: print('verify_findings FAILED', r.stdout[-300:]); rc = 2
     if rc == 2: print('STOP: a check does not work, results would not be trustworthy'); return 2
     import desc_vs_es as dv, es_consistency as ec
