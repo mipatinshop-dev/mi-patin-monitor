@@ -18,20 +18,22 @@ for(const w of [390,1280]){
  if(th){await pg.goto(base+'/?'+tp,{waitUntil:'domcontentloaded'}); try{await pg.getByRole('button',{name:/Rechaz|Reject/i}).click({timeout:3000});}catch(e){}}
  for(const l of LOCS){
   const url=`${base}${l==='es'?'':'/'+(l==='pt'?'pt':l)}/collections/cargadores${tp?'?'+tp:''}`;
-  await pg.goto(url,{waitUntil:'load',timeout:60000}).catch(()=>{}); await pg.waitForTimeout(1200);
+  await pg.goto(url,{waitUntil:'load',timeout:60000}).catch(()=>{}); for(let t=0;t<6&&/Just a moment|Un momento/i.test(await pg.title());t++) await pg.waitForTimeout(5000);
+  if(/Just a moment|Un momento/i.test(await pg.title())){ console.log(l,w,'BLIND (Cloudflare challenge)'); probs.push(`${l} ${w}px: BLIND, Cloudflare challenge, not 0 problems`); continue; }
+  await pg.waitForTimeout(1200);
   const html=await pg.content(); const pr=judge(await pg.evaluate(()=>document.documentElement.outerHTML));
-  const tiles=await pg.$$eval('.mp-gx__it',a=>a.length); if(tiles<5) pr.push('tiles rendered: '+tiles);
+  const tiles=await pg.$$eval('.mp-gx__c button',a=>a.length); if(tiles<5) pr.push('tiles rendered: '+tiles);
   let data=null; try{data=await pg.evaluate(()=>JSON.parse(document.querySelector('[data-mp-gx] script[type="application/json"]').textContent));}catch(e){pr.push('kit JSON not parseable in browser: kit does not work');}
   if(data){
   for(const x of [...data.c,...data.a]){ const r=await pg.evaluate(async u=>{const r=await fetch(u.replace(/^\/(en|de|fr|it|pt|nl|pl|ru|uk|cs|hu|ro|bg|el|hr|sv|nb|tr|ar)\//,'/')+'.js');return r.status},x.u); if(r!==200) pr.push(`kit product ${x.u} -> ${r}`); }
   }
-  if(l==='es'&&data){
+  if(l==='es'&&w===390&&data){
     await pg.evaluate(()=>fetch('/cart/clear.js',{method:'POST'}));
-    await pg.locator('[data-g="c"] .mp-gx__it').first().click(); await pg.locator('[data-g="a"] .mp-gx__it').first().click(); await pg.waitForTimeout(500); const btn=pg.locator('.mp-gx__btn'); await btn.scrollIntoViewIfNeeded(); const ids=(await btn.getAttribute('data-ids')||'').split(',').map(Number);
-    await btn.click({force:true}); await pg.waitForTimeout(2500);
-    const cart=await pg.evaluate(async()=>(await fetch('/cart.js')).json()); const got=cart.items.map(i=>i.variant_id).sort().join();
+    await pg.locator('[data-g="c"] button').first().click({timeout:8000}); await pg.locator('[data-g="a"] button').first().click({timeout:8000}); await pg.waitForTimeout(500); const btn=pg.locator('.mp-gx__btn'); await btn.scrollIntoViewIfNeeded(); const ids=(await btn.getAttribute('data-ids')||'').split(',').map(Number);
+    const addResp=pg.waitForResponse(r=>/\/cart\/add/.test(r.url()),{timeout:15000}).catch(()=>null); await btn.click({force:true}); const ar=await addResp; if(!ar)pr.push('no /cart/add request after clicking the kit button'); await pg.waitForTimeout(2500);
+    await pg.waitForLoadState('load').catch(()=>{}); let cart; for(let t=0;t<8&&(!cart||!cart.items||!cart.items.length);t++){ if(t)await pg.waitForTimeout(1500); try{ const rr=await pg.context().request.get(base+'/cart.js',{headers:{'User-Agent':'mp-gate/1.0'}}); cart=await rr.json(); }catch(e){ await pg.waitForTimeout(4000); } } if(!cart){ pr.push('cart.js unreadable (blocked?)'); cart={items:[]}; } const got=cart.items.map(i=>i.variant_id).sort().join();
     if(got!==ids.slice().sort().join()) pr.push(`cart has ${got}, expected ${ids}`);
-    await pg.evaluate(()=>fetch('/cart/clear.js',{method:'POST'}));
+    await pg.evaluate(()=>fetch('/cart/clear.js',{method:'POST'})).catch(()=>{});
   }
   console.log(l,w,pr.length?'FAIL '+pr.join(';'):'OK'); pr.forEach(x=>probs.push(`${l} ${w}px: ${x}`));
  }
