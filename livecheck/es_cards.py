@@ -37,6 +37,7 @@ def plantilla_otra_pieza(title, body_txt):
 
 # 24.12 typos seen in ES cards (Opus titulo_mal_escrito/texto_roto, verified by the corrector): word -> correct. Whole word, case-insensitive.
 TYPOS = {'kurin': 'kukirin', 'ousider': 'outsider', 'disipaión': 'disipación', 'exclusivamentes': 'exclusivamente', 'frenno': 'freno', 'téton': 'tetón', 'izquiera': 'izquierda', 'instrucciónes': 'instrucciones', 'mastil': 'mástil', 'delandero': 'delantero', 'caballate': 'caballete', 'xioami': 'xiaomi', 'xiami': 'xiaomi', 'amperage': 'amperaje', 'materiais': 'materiales', 'thuner': 'thunder', 'guardabrros': 'guardabarros', 'guadabarros': 'guardabarros', 'reflactante': 'reflectante', 'lanta': 'llanta', 'clable': 'cable', 'dimensions': 'dimensiones', 'dsiplay': 'display', 'bicletas': 'bicicletas', 'cityeye': 'cityneye', 'vicktory': 'viketory', 'cubrieta': 'cubierta', 'telescopica': 'telescópica', 'extraibles': 'extraíbles', 'suspension': 'suspensión', 'eléctronica': 'electrónica', 'alínéala': 'alinéala'}
+def _noacc(x): return x.translate(str.maketrans('áéíóúñ', 'aeioun'))
 _TYPO_RX = re.compile(r'(?<![\wáéíóúñ])(' + '|'.join(map(re.escape, TYPOS)) + r')(?![\wáéíóúñ])', re.I)
 _BROKEN = [  # texto_roto: mechanical breaks
     (re.compile(r'[a-zñáéíóú]{3,}[.;][A-ZÁÉÍÓÚ][a-záéíóú]+'), 'no space after full stop'),
@@ -55,7 +56,7 @@ def check(p):
     if re.search(r'Volution 8,(?!\d)', bt) or re.search(r'\b\d,\s*$', bt): R.append(('A', 'compat_cortada', 'list cut at «8,»'))
     if OTHER.search(bt) and 'tipo:' in ' '.join(tags) and not OTHER.search(t) and not re.search(r'c[aá]mara|m[oó]vil|soporte de m[oó]vil|tel[eé]fono|gopro|holder', t + ty, re.I): R.append(('A', 'cuerpo_otro_vehiculo', OTHER.search(bt).group(0)))
     if LIGHT_TPL.search(bt) and not LIGHT_TYPE.search(t + ' ' + ty): R.append(('A', 'plantilla_luz_otra_pieza', LIGHT_TPL.search(bt).group(0)))
-    mm = _TYPO_RX.search(t + ' ' + bt)
+    mm = next((m for m in _TYPO_RX.finditer(t + ' ' + bt) if not (m.group(1).isupper() and _noacc(m.group(1).lower()) == _noacc(TYPOS[m.group(1).lower()]))), None)   # an ALL-CAPS name without accent is style, not a typo
     if mm: R.append(('A', 'titulo_mal_escrito', f'«{mm.group(1)}» -> «{TYPOS[mm.group(1).lower()]}»'))
     for rx_, why in _BROKEN:
         mb = rx_.search(bt) or rx_.search(t)
@@ -89,6 +90,7 @@ def selftest():
     assert 'modelo_titulo_sin_tag' in ks(P('Botonera Ninebot ZT3 Pro', '<p>x</p>', ['modelo:Ninebot F3 Pro E'])) and 'modelo_titulo_sin_tag' not in ks(P('Botonera Ninebot ZT3 Pro', '<p>x</p>', ['modelo:Ninebot ZT3 Pro EU']))
     assert 'plantilla_otra_pieza' in ks(P('Cable bus Xiaomi Mi4 display', '<ul><li>Funcional: permite controlar los modos de conducción y supervisar el estado.</li></ul>')) and 'plantilla_otra_pieza' not in ks(P('Pantalla display Xiaomi Mi4', '<ul><li>Funcional: permite controlar los modos de conducción y supervisar el estado.</li></ul>'))
     assert 'plantilla_otra_pieza' in ks(P('Cámara de aire 14x2,5', '<ul><li>Cómodo: ayuda a absorber mejor las irregularidades del terreno.</li></ul>')) and 'plantilla_otra_pieza' not in ks(P('Neumático tubeless 10x2', '<ul><li>Cómodo: ayuda a absorber mejor las irregularidades del terreno.</li></ul>'))
+    assert 'titulo_mal_escrito' not in ks(P('Raptor EVO SUSPENSIÓN', '<p>El SMG RAPTOR EVO SUSPENSION está diseñado</p>')) and 'titulo_mal_escrito' in ks(P('Raptor EVO suspension', '<p>x</p>'))
     assert 'titulo_mal_escrito' in ks(P('Soporte de guadabarros trasero', '<p>x</p>')) and 'titulo_mal_escrito' not in ks(P('Soporte de guardabarros trasero', '<p>x</p>'))
     assert 'texto_roto' in ks(P('Cable', '<p>Mejora la funcionalidad.Su diseño es sólido.</p>')) and 'texto_roto' in ks(P('Cable', '<p>Neumático plegable 20x4.0,diseñado para uso.</p>')) and 'texto_roto' in ks(P('Cable', '<ul><li>Compatible con, según indica el título del producto</li></ul>')) and 'texto_roto' not in ks(P('Cable', '<p>Mejora la funcionalidad. Su diseño es sólido, 1.5m, v2.0 y 3,5.</p>'))
     assert 'cuerpo_otro_vehiculo' in ks(P('Pinza de freno Xiaomi', '<p>Apto para bicicletas de montaña y otros vehículos de dos ruedas.</p>')) and 'cuerpo_otro_vehiculo' not in ks(P('Pinza de freno bicicleta MTB', '<p>Apto para bicicletas de montaña.</p>'))
