@@ -12,9 +12,10 @@ def main():
     env = dict(os.environ, DECISIONS_JSON=f'{T}/dec.json')
     r = run(snap, f'{T}/o1', env); assert 'suspects' in r.stdout, r.stdout + r.stderr
     sus = list(csv.DictReader(open(f'{T}/o1/sospechas.tsv'), delimiter='\t')); assert sus, 'no suspect found in the bad sample'
-    ans = [dict(key=s['key'], verdict='false', reason='test') for s in sus]; json.dump(ans, open(f'{T}/ans.json', 'w'))
+    errs = list(csv.DictReader(open(f'{T}/o1/todo.tsv'), delimiter='\t')); ans = [dict(key=s['key'], verdict='false', reason='test') for s in sus] + [dict(key=x['key'], verdict='accepted', reason='eWheel source defect, asked', source='eWheel ES text: «quote»') for x in errs]; json.dump(ans, open(f'{T}/ans.json', 'w'))
     p = subprocess.run([sys.executable, '-I', f'{H}/review_pack.py', 'apply', f'{T}/o1', snap, f'{T}/ans.json'], capture_output=True, text=True, env=env); assert 'decisions total' in p.stdout, p.stdout + p.stderr
     r = run(snap, f'{T}/o2', env); assert not list(csv.DictReader(open(f'{T}/o2/sospechas.tsv'), delimiter='\t')), 'false verdicts must hide the suspects'
+    assert len(list(csv.DictReader(open(f'{T}/o2/todo.tsv'), delimiter='\t'))) < len(errs) or not errs, 'accepted verdicts must hide errors too'
     json.dump([dict(es, title='Freno de disco 165 mm')] , open(f'{T}/x.json', 'w'))
     for l in ['es']: pass
     en2 = dict(en, body_html=en['body_html'].replace('motorcycle', 'moped')); d = [dict(en2) for _ in range(1)]

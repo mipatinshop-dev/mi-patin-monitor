@@ -90,6 +90,8 @@ def more(t, b, tags, ptype):
     R = []
     ts, bs = tsizes(t), tsizes(b)
     for x in ts:
+        if x in bs: continue   # the description also names the title's own size: the other size is a comparison/alternative, not a contradiction
+        if re.search(r'(?i)conector|\bdc\b|puerto|jack|cargador', t) and x[0] in ('5.5', '3.5', '2.1', '2.5'): continue   # plug sizes 5,5x2,5 are not tyre sizes
         if any(y != x and ((y[0] == x[0] and (y[1] != x[1] or (x[2] and y[2] and x[2] != y[2]))) or (y[1] == x[1] and y[0] != x[0])) for y in bs): R.append(('A', 'tyre_size_title_body', f'title {"x".join(q for q in x if q)}, description {sorted("x".join(q for q in y if q) for y in bs)[:3]}'))
     for m in re.finditer(r'(\d{2,3})-(\d{3})', t):
         pass
@@ -183,6 +185,7 @@ def selftest():
     assert 'helmet_data' in ks(P('Casco X', '<p>bonito</p>', ['sub:cascos'])) and not ks(P('Casco X', '<p>Norma EN 1078, talla 54-58 cm</p>', ['sub:cascos']))
     assert 'bike_specs' in ks(P('Bici', '<p>bonita</p>', ['tipo:bicicletas'])) and 'compat_voltage' in ks(P('Cargador 48V', '<p>Compatible con Xiaomi M365</p>'))
     assert not typos([dict(title='Original ' * 1)] * 14 + [dict(title='Originals x')])
+    assert not ks(P('Neumático 10x2,125-6,5', '<p>medida 10x2,125-6,5; el modelo de 10x2,125-6 es distinto.</p>')) and not ks(P('Cargador conector DC 5,5x2,5mm', '<p>conector 5,5x2,5 o 5,5x2,1</p>'))
     assert 'tyre_size_title_body' in ks(P('Neumático 10x2,125-6,5', '<p>medida 10x2,125-6</p>')) and not ks(P('Neumático 10x2,125-6,5', '<p>10x2,125-6,5</p>')) and not ks(P('Neumático 10x2,5', '<p>10x2,5-6,5</p>'))
     assert 'etrto_title' in ks(P('Neumático 29x2,35 - 57-222', '<p>x</p>')) and 'etrto_title' not in ks(P('Neumático 29x2,35 - 57-622', '<p>x</p>'))
     assert 'series_voltage' in ks(P('Batería 48V 13Ah', '<p>pack 10S6P</p>')) and 'series_voltage' not in ks(P('Batería 36V 13Ah', '<p>pack 10S6P</p>')) and 'series_voltage' not in ks(P('BMS 13S 48V', '<p>x</p>'))

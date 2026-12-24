@@ -84,6 +84,7 @@ def main(a):
     kc = collections.Counter(r[3] for r in errs); sc = collections.Counter(r[3] for r in susp)
     with open(f'{out}/resumen.md', 'w') as f:
         f.write(f'# check_all {snap}\nerrors {len(errs)}, suspects to review {len(susp)}, hidden by earlier false verdicts {hidden}, weakened rules {len(weak)}; products blocked {len(blk)}\n\n## errors by kind\n' + ''.join(f'- {k}: {n}\n' for k, n in kc.most_common()) + '\n## suspects by kind\n' + ''.join(f'- {k}: {n}\n' for k, n in sc.most_common()))
+    print(f'ошибок {len(errs)}, закрыто решениями {hidden}')
     print(f'errors {len(errs)}, suspects {len(susp)}, hidden {hidden}, weakened rules {len(weak)}; products blocked {len(blk)}; {out}/todo.tsv sospechas.tsv blocked.json resumen.md')
     return 2 if weak else (1 if (errs or susp) else 0)
 
