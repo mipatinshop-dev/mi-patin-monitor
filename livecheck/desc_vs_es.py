@@ -37,7 +37,7 @@ _GP = False
 _PRE = r'para|for|pour|für|fuer|per|voor|dla|pro|pentru|för|til|για|для|de|con|with|avec|mit|met|y|and|et|und'
 TRUNC_LI = re.compile(r'(?i)\b(?:' + _PRE + r')\s*(?:&amp;amp;|&amp;|&)\s+\d*x?\s|(?:\b(?:' + _PRE + r')|[,&;:])\s*$|(?:&amp;amp;|&amp;)\s*$')
 _ATT = set()
-GEAR = re.compile(r'(?i)casse?tte|kassette|cassetta|kazet|касс|casete|pi[ñn]on|palanca de cambio|cambio|desviador|velocidades|speed|fach|vitesses|marce|biegów|rychlost|växl|ritm|szintű|transmisi')
+GEAR = re.compile(r'(?i)cas{1,2}ett?e|kassette|cassetta|kazet|касс|casete|pi[ñn]on|palanca de cambio|cambio|desviador|velocidades|speed|fach|vitesses|marce|biegów|rychlost|växl|ritm|szintű|transmisi')
 def unit_near(n, k, t):
     """number n is in the text and a unit of kind k follows within 14 chars (ranges «500–800 W», «от 500 до 800 W»)."""
     t = t.translate(ARD)
@@ -183,9 +183,9 @@ def product(l, e, p):
         mi, ex = cmp_numbers(numset(etx), numset(btx), l, False)
         if l == 'ar': mi = [x for x in mi if not (x.isdigit() and int(x) <= 12)]   # Arabic writes small counts as words («أربعة»)
         if mi or ex: R.append(('A', 'num_body', 'body', f'missing {mi[:8]} extra {ex[:8]}'))
-        _nb = numset(btx); _pb = {n for n, u in pairs(btx)}; miss = sorted(x for x in pairs(etx) - pairs(btx) if not unit_near(x[0], x[1], btx) and not (x[1] == 'mm' and re.search(r'(?i)\bB' + re.escape(x[0]) + r'\b', btx + ' ' + bt)) and not (x[1] == 'in' and x[0] in _nb and x[0] not in _pb))   # inch sign may be dropped; number present without its unit sign (6.5 vs 6,5") = not a lost fact
+        _nb = numset(btx); _pb = {n for n, u in pairs(btx)}; miss = sorted(x for x in pairs(etx) - pairs(btx) if not unit_near(x[0], x[1], btx) and not (x[1] == 'mm' and re.search(r'(?i)\bB' + re.escape(x[0]) + r'(?!\d)', btx + ' ' + bt)) and not (x[1] == 'in' and x[0] in _nb and x[0] not in _pb))   # inch sign may be dropped; number present without its unit sign (6.5 vs 6,5") = not a lost fact
         if miss: R.append(('A', 'unit', 'body', 'ES pairs missing: ' + ' '.join(f'{n}{u}' for n, u in miss[:8])))
-    _nt = numset(bt); _pt = {n for n, u in pairs(bt)}; mp = sorted(x for x in pairs(et) - pairs(bt) if not unit_near(x[0], x[1], bt) and not (x[1] == 'mm' and re.search(r'(?i)\bB' + re.escape(x[0]) + r'\b', bt)) and not (x[1] == 'in' and x[0] in _nt and x[0] not in _pt))
+    _nt = numset(bt); _pt = {n for n, u in pairs(bt)}; mp = sorted(x for x in pairs(et) - pairs(bt) if not unit_near(x[0], x[1], bt) and not (x[1] == 'mm' and re.search(r'(?i)\bB' + re.escape(x[0]) + r'(?!\d)', bt)) and not (x[1] == 'in' and x[0] in _nt and x[0] not in _pt))
     if mp: R.append(('A', 'unit', 'title', 'ES pairs missing: ' + ' '.join(f'{n}{u}' for n, u in mp[:6]) + ' | ' + bt[:60]))
     # bullets
     a, b = lis(eb), lis(bb)
