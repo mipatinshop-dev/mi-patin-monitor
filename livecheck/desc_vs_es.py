@@ -88,7 +88,7 @@ def check_side(l, es, t):
     ef, er = bool(re.search(r'delanter|frontal', el)), 'traser' in el
     f, r = bool(re.search(FR[l][0], tl)), bool(re.search(FR[l][1], tl))
     if ef != er and ((ef and r and not f) or (er and f and not r)): out.append('delantero/trasero cambiado')
-    eL = bool(re.search(r'izquierd|(?<![\w])L(?![\w])', es)); eR = bool(re.search(r'derech|(?<![\w])R(?![\w])', es))
+    eL = bool(re.search(r'izquierd', el) or re.search(r'(?<![\w])L(?![\w])', es)); eR = bool(re.search(r'derech', el) or re.search(r'(?<![\w])R(?![\w])', es))
     tL = bool(re.search(LR[l][0], tl) or re.search(r'(?<![\w])L(?![\w])', t) or (l in ('ru', 'uk', 'bg') and re.search(r'(?<!\w)Л(?!\w)', t))); tR = bool(re.search(LR[l][1], tl) or re.search(r'(?<![\w])R(?![\w])', t) or (l == 'pl' and re.search(r'(?<!\w)P(?!\w)', t)) or (l in ('ru', 'uk', 'bg') and re.search(r'(?<!\w)П(?!\w)', t)))
     if eL != eR and ((eL and tR and not tL) or (eR and tL and not tR)): out.append('izquierdo/derecho cambiado')
     return out
@@ -111,7 +111,7 @@ def cmp_numbers(a, b, l, strict):
 BR2 = 'xiaomi ninebot segway kaabo kugoo vsett dualtron cecotec smartgyro navee niu inokim minimotors kukirin zwheel ecoxtrem wispeed bafang urho zyclon ewheel'.split()
 FOREIGN = re.compile(r'forklift|gabelstapler|chariot[s]? [ée]l[ée]vateur|carrell[oi] elevator|vilič|вилоч|навантажувач|wózk\w* widłow|targonc|stivuitor|motorcycle|motorrad|motocicl|motorfiets|мотоцикл|motocykl|motorcykel|motosiklet|دراج[ةه] نار|μοτοσικλ|industrial|industri[ae]l|промышлен|промисл|průmysl|\bipari|industrie|endüstri|صناعي|βιομηχαν', re.I)
 CABLE = re.compile(r'cable|kabel(?!los)|câble|cavo|(?<![a-z])kabl(?!osuz)|кабел|καλώδ|كابل|kábel|cablu|kaapel|kabelio|çablu|kablo(?!suz)|\bwire(?!less)', re.I)
-VEH_ES = re.compile(r'patín|patin\b|patinete|scooter|monopat|vehículo|\bmoto\b', re.I)
+VEH_ES = re.compile(r'patín|patin\b|patinet[ae]|scooter|monopat|vehículo|\bmoto\b', re.I)
 VEH_X = re.compile(r'scooter|patinet|trottinet|monopattin|elektrische step|hulajnog|koloběž|e-?roller|elektroroller|самокат|πατίν|سكوتر|\bromobil|(?<![a-z])roller\b|sparkcykel|sparkesykkel|elektromos roller|trotinet|скутер|електросамокат|step\b|kolobě', re.I)
 SIZES = re.compile(r'(?<![\w/-])(XXXL|XXL|XL|XS|S|M|L)(?![\w/-])')
 GENERIC = re.compile(r'(?:various|different|several|verschiedene[nr]?|unterschiedliche[nr]?|différents|plusieurs|diversi|vari|verschillende)[^\w.]+(?:[\w-]+[^\w.]+){0,3}(?:models?|modèles|modelle|modelli|modellen)|various models|different models|several models|diversos modelos|vários modelos|diferentes modelos|différents modèles|plusieurs modèles|divers modèles|verschiedene[nr]? Modell|diversi modelli|vari modelli|verschillende modellen|διάφορα μοντέλα|διαφορετικά μοντέλα|različite modele|razne modele|различни модели|różnych modeli|różne modele|různé modely|různých modelů|különböző modell|diferite modele|diverse modele|olika modeller|разных моделей|различных моделей|різних моделей|ulike modeller|forskjellige modeller|çeşitli model|farklı model|نماذج مختلفة|موديلات مختلفة|طرازات مختلفة', re.I)
@@ -146,7 +146,7 @@ def extra(l, e, p, et, bt, etx, btx):
         return len([w for w in x.split() if w.islower() and not re.search(r'\d', w) and len(w) > 2]) >= 5
     left = {x for x in sents(btx) & sents(etx) if real_es(x)} if l != 'es' else set()
     if left: R.append(('A', 'es_sentence_left', 'body', 'Spanish sentence left: ' + sorted(left)[0][:70]))
-    if GENERIC.search(btx) and not GENERIC.search(etx) and not re.search(r'varios modelos|distintos modelos|diferentes modelos|diversos modelos|otros modelos|varios patinetes|m[uú]ltiples modelos|diversas? marcas|diversas? (?:de )?marcas|distintas marcas', etx, re.I) and (me or re.search('no se indica', etx, re.I)): R.append(('A', 'generic_models', 'body', GENERIC.search(btx).group(0) + ' instead of ES models ' + str(sorted(me)[:4])))
+    if GENERIC.search(btx) and not GENERIC.search(etx) and not re.search(r'varios modelos|distintos modelos|diferentes modelos|diversos modelos|variedad de (?:modelos|patinetes)|(?:varios|diversos|distintos|diferentes|m[uú]ltiples) (?:\w+ )?(?:frenos|patinetes|monopatines|scooters)|otros modelos|varios patinetes|m[uú]ltiples modelos|diversas? marcas|diversas? (?:de )?marcas|distintas marcas', etx, re.I) and (me or re.search('no se indica', etx, re.I)): R.append(('A', 'generic_models', 'body', GENERIC.search(btx).group(0) + ' instead of ES models ' + str(sorted(me)[:4])))
     if re.search(r'\w\?\w', bt + ' ' + (p['body_html'] or '')) and not re.search(r'\w\?\w', et + ' ' + (e['body_html'] or '')): R.append(('A', 'junk', 'title/body', 'question mark inside word (broken character)'))
     return R
 SCRIPT_L = {'ru', 'uk', 'bg', 'el', 'ar'}
@@ -200,7 +200,8 @@ def product(l, e, p):
     if etx and btx and len(etx) > 40:
         for s in check_side(l, etx, btx): R.append(('A', 'side_body', 'body', s))
     # model tokens
-    ma, mb = mtoks(et), mtoks(bt)
+    _mx = lambda x: re.sub(r'(?i)(?<!\w)(?:m[aá]x|maks|макс|μεγ)\.', ' ', x)   # «max.» = maximum (abbreviation with a full stop), not the Max model
+    ma, mb = mtoks(_mx(et)), mtoks(_mx(bt))
     if l in PRO_PREP and 'pro' not in ma: mb.discard('pro')
     for t in list(mb - ma):   # agglutinated suffix («Mi3-hoz», «K2-höz»)
         b = t.split('-')[0]
@@ -228,7 +229,8 @@ def product(l, e, p):
     import lang_id
     wl = lang_id.wrong_language(l, bt + ' . ' + (p['body_html'] or ''))
     if wl: R.append(('A', 'wrong_language', 'title/body', wl))
-    mb_extra = {t for t in mtoks(btx) if re.fullmatch(r'[a-z]{1,3}\d+[a-z]?', t) and len(t) >= 2} - {t for t in mtoks(etx + ' ' + et)} - {t for t in mtoks(et)}
+    btx_m = re.sub(r'(?i)\b[a-z]\s?\d+(?:[.,]\d+)?\s?(?:cm|mm|kg)\b', ' ', btx)   # «T 30,5 cm» = a size, not a model
+    mb_extra = {t for t in mtoks(btx_m) if re.fullmatch(r'[a-z]{1,3}\d+[a-z]?', t) and len(t) >= 2} - {t for t in mtoks(etx + ' ' + et)} - {t for t in mtoks(et)}
     mb_extra = {t for t in mb_extra if not any(x.startswith(t) or t.startswith(x) for x in mtoks(etx + ' ' + et))}
     _es_flat = re.sub(r'\s+', '', (etx + et).lower()); mb_extra = {t for t in mb_extra if t not in _es_flat and not (re.fullmatch(r'm\d{1,2}', t) and re.search(r'\d\s?mm', etx + et))}
     if mb_extra and btx and etx: R.append(('A', 'model_extra_body', 'body', f'models not in ES text: {sorted(mb_extra)[:5]}'))
@@ -344,6 +346,13 @@ def selftest():
     assert not [x for x in product('de', dict(e, body_html='<p>Batería Xiaomi M365,1S y Mi3.</p>', title='Bat'), dict(good, title='Bat', body_html='<p>Akku Xiaomi M365, 1S und Mi3.</p>')) if x[1] == 'num_body']
     assert not [x for x in product('en', dict(e, title='Maneta Xiaomi Mi4pro'), dict(good, title='Brake lever Xiaomi Mi4 Pro')) if x[1] == 'model_title'] and not [x for x in product('ru', dict(e, title='Llave Xiaomi mi3'), dict(good, title='Отвёртка Xiaomi Mi 3')) if x[1] == 'model_title']
     assert not [x for x in product('pt', dict(e, title='Controladora 60V para Dualtron'), dict(good, title='Controladora 60V para Dualtron')) if x[1] == 'untranslated'] and [x for x in product('pt', dict(e, title='Cargador 60V para Dualtron'), dict(good, title='Cargador 60V para Dualtron')) if x[1] == 'untranslated']
+    assert not [x for x in product('en', dict(e, body_html='<p>Luz de la patineta.</p>'), dict(good, body_html='<p>Light of the electric scooter.</p>')) if x[1] == 'vehicle_word_extra']
+    assert [x for x in product('en', dict(e, body_html='<p>Luz de la pieza.</p>'), dict(good, body_html='<p>Light of the electric scooter.</p>')) if x[1] == 'vehicle_word_extra']
+    assert not [x for x in product('de', dict(e, title='Motor original 48V 600W max. Niu KQi2 pro'), dict(good, title='Original Motor 48V 600W max. Niu KQi2 Pro')) if x[1] == 'model_title']
+    assert not [x for x in product('el', dict(e, title='Pinza de freno Izquierda-delantera o derecha-trasera'), dict(good, title='Δαγκάνα φρένου Αριστερό-μπροστινό ή δεξί-πίσω')) if x[1] == 'side_title']
+    assert [x for x in product('el', dict(e, title='Pinza de freno izquierda'), dict(good, title='Δαγκάνα φρένου δεξιά')) if x[1] == 'side_title']
+    assert not [x for x in product('pl', dict(e, body_html='<p>Mango en forma de T de 30,5 cm.</p>'), dict(good, body_html='<p>Uchwyt w kształcie T 30,5 cm.</p>')) if x[1] == 'model_extra_body']
+    assert not [x for x in product('en', dict(e, body_html='<p>Compatible con una variedad de modelos Xiaomi M365 y Mi3.</p>'), dict(good, body_html='<p>Compatible with various models Xiaomi M365 and Mi3.</p>')) if x[1] == 'generic_models']
     assert 'generic_models' in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<p>Passt für verschiedene Modelle.</p>'))}
     bad('cable_phrase_extra', body_html=good['body_html'] + '<p>Das Kabel ist robust</p>')
     bad('vehicle_word_extra', body_html=good['body_html'].replace('E-Scooter', 'Fahrzeug') + '<p>Passt auf verschiedene E-Scooter</p>') if False else None
