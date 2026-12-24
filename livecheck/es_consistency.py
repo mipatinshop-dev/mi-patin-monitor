@@ -140,6 +140,8 @@ def product(p, lang='es'):
         if re.search(r'bicicleta', b, re.I) and not re.search(r'casco|chaleco|candado|\bluz|luces|cierre|antirrobo|bolsa|funda', t + ' ' + (p.get('product_type') or ''), re.I) and 'catalogo:ebike' not in tags and not re.search(r'bici|bike', t, re.I): R.append(('B', 'bike_word_scooter', 'description speaks about bicycles, product is not for e-bikes'))
         _ws = [w for w in re.findall(r'[a-záéíóúñü]{5,}', (p.get('product_type') or '').lower()) if w not in ('para', 'tipo')]
         if len(_ws) >= 2 and not any(w[:4] in (t + ' ' + b).lower() for w in _ws): R.append(('B', 'type_title_mismatch', f'type «{p.get("product_type")}» vs title «{t[:50]}»'))
+        import es_cards as _ec
+        for c_, k_, m_ in _ec.check(p): R.append((c_, k_, m_))
         import desc_vs_es as _dv
         for x in _dv.lis(p['body_html'] or ''):
             if _dv.TRUNC_LI.search(x): R.append(('A', 'truncated_li', x[:90])); break

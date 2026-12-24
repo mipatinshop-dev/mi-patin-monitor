@@ -25,6 +25,7 @@ BAD = [
  ('p5-55', '62463-01', 'de', {'length_body', 'bullets_count'}), ('p5-56', '8643-86', 'de', {'compat_list_lost'}), ('p5-57a', '18688-08', 'de', {'extra_topic_text'}),
  ('p5-57b', '8643-50', 'en', {'extra_topic_text'}), ('p5-58', 'EWF311', 'hu', {'spanish', 'es_sentence_left'}), ('p5-58b', 'CMM521', 'ro', {'es_sentence_left'}), ('p5-58c', 'CMM564', 'ro', {'es_sentence_left'}), ('p5-58d', 'EWF311', 'hu', {'es_sentence_left'}),
  ('p5-59', '83261-03', 'es', {'typo_title'}), ('p2-21', 'RCC-002', 'es', {'cam_video'}),
+ ('p8-a', 'EWF930', 'es', {'cuerpo_otro_vehiculo'}), ('p8-b', 'MGS-017', 'es', {'plantilla_luz_otra_pieza'}), ('p8-c', 'CFK145', 'es', {'compat_cortada'}), ('p8-d', '92769', 'es', {'seo_keywords'}), ('p8-e', 'EW5680', 'es', {'vineta_repetida'}),
  ('p7-tr', 'EW5492', 'tr', {'wrong_language'}), ('p7-pl', 'RND028', 'es', {'template_phrase_type', 'bullets_dup'}),
 ]
 # not in the public catalogue (draft/hidden): AAL-001 (p4-46, 13 languages), EW5484 el / EW5485 hr (p4-50): need Admin API, cannot be checked from the snapshot
