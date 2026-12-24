@@ -140,6 +140,9 @@ def product(p, lang='es'):
         if re.search(r'bicicleta', b, re.I) and not re.search(r'casco|chaleco|candado|\bluz|luces|cierre|antirrobo|bolsa|funda', t + ' ' + (p.get('product_type') or ''), re.I) and 'catalogo:ebike' not in tags and not re.search(r'bici|bike', t, re.I): R.append(('B', 'bike_word_scooter', 'description speaks about bicycles, product is not for e-bikes'))
         _ws = [w for w in re.findall(r'[a-záéíóúñü]{5,}', (p.get('product_type') or '').lower()) if w not in ('para', 'tipo')]
         if len(_ws) >= 2 and not any(w[:4] in (t + ' ' + b).lower() for w in _ws): R.append(('B', 'type_title_mismatch', f'type «{p.get("product_type")}» vs title «{t[:50]}»'))
+        import desc_vs_es as _dv
+        for x in _dv.lis(p['body_html'] or ''):
+            if _dv.TRUNC_LI.search(x): R.append(('A', 'truncated_li', x[:90])); break
         for m in helmet(t, b, tags): R.append(('A', 'helmet_data', m))
         if 'tipo:bicicletas' in tags and not (re.search(r'\d\s*W\b', b) and re.search(r'\d\s*(Ah|Wh)', b) and re.search(r'\d\s*km\b', b)): R.append(('B', 'bike_specs', 'no motor W / battery Ah-Wh / range km'))
         mv = vals(t, 'V')
@@ -187,6 +190,7 @@ def selftest():
     assert 'bullets_dup' in ks(P('Funda', '<ul><li>Flexible: a</li><li>Flexible: b</li></ul>')) and 'bullets_dup' not in ks(P('Funda', '<ul><li>Flexible: a</li><li>Seguro: b</li></ul>'))
     assert 'template_phrase_type' in ks(dict(P('Funda de tela', '<p>Confiable: asegura una comunicación estable entre los componentes electrónicos</p>'), product_type='Cubre cable')) and 'template_phrase_type' not in ks(dict(P('Controladora 48V', '<p>comunicación estable entre los componentes</p>'), product_type='Controladora'))
     assert 'bike_word_scooter' in ks(P('Intermitente Xiaomi', '<p>Ideal para bicicletas</p>', ['catalogo:patinete'])) and 'bike_word_scooter' not in ks(P('Intermitente Xiaomi', '<p>Ideal para bicicletas</p>', ['catalogo:ebike']))
+    assert 'truncated_li' in ks(P('Motor', '<ul><li>Incluye: 1x Motor para &amp;amp; 1x Caja</li></ul>')) and 'truncated_li' not in ks(P('Motor', '<ul><li>Incluye: 1x Motor para Ecoxtrem &amp;amp; 1x Caja</li></ul>'))
     assert typos([dict(title='Original ' * 1)] * 14 + [dict(title='Oirginal x')]) .get('oirginal') == 'original'
     print('selftest OK (bad samples fail, good pass)')
 if __name__ == '__main__':
