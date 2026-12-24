@@ -24,7 +24,16 @@ function run(url) {
       CLS: a['cumulative-layout-shift'].displayValue, TBT: a['total-blocking-time'].displayValue, kb: Math.round(a['total-byte-weight'].numericValue / 1024) };
   } catch (e) { return { err: String(e.message || e).slice(0, 120) }; }
 }
-const u = (p, copy) => BASE + p + (copy ? (p.includes('?') ? '&' : '?') + 'preview_theme_id=' + PV : '');
+const CTL = (process.env.SPEED_CONTROL || '').trim();   // 24.12: id of the LIVE theme; measured through ?preview_theme_id too, so the preview overhead (+~620 KB, LCP +3 s) is on both sides
+const u = (p, copy) => BASE + p + (copy || CTL ? (p.includes('?') ? '&' : '?') + 'preview_theme_id=' + (copy ? PV : CTL) : '');
+// pure decision, selftest below: errors for one page given reference L and copy C
+export const judge = (p, L, C) => { const e = [];
+  if (C && !L.err && !C.err && L.perf - C.perf > 10) e.push(`${p}: velocidad móvil ${L.perf} → ${C.perf} en la copia (−${L.perf - C.perf} puntos)`);
+  if (C && !C.err && C.kb > L.kb * 1.3 && C.kb - L.kb > 150) e.push(`${p}: peso ${L.kb} KB → ${C.kb} KB en la copia`); return e; };
+if (process.argv.includes('--selftest')) {
+  const ok = [judge('/', { perf: 75, kb: 2000 }, { perf: 59, kb: 2000 }).length === 1, judge('/', { perf: 60, kb: 2000 }, { perf: 60, kb: 2700 }).length === 1,
+    judge('/', { perf: 60, kb: 2700 }, { perf: 58, kb: 2740 }).length === 0].every(Boolean);
+  console.log(ok ? 'selftest ok' : 'selftest FAILED'); process.exit(ok ? 0 : 1); }
 const rows = [], errors = [];
 for (const p of PAGES) {
   let L = run(u(p, false)), C = PV ? run(u(p, true)) : null;
@@ -35,8 +44,7 @@ for (const p of PAGES) {
   rows.push({ p, L, C });
   if (L.err) errors.push(`${p}: Lighthouse falló en el tema publicado (${L.err})`);
   if (C && C.err) errors.push(`${p}: Lighthouse falló en la copia (${C.err})`);
-  if (C && !L.err && !C.err && L.perf - C.perf > 10) errors.push(`${p}: velocidad móvil ${L.perf} → ${C.perf} en la copia (−${L.perf - C.perf} puntos)`);
-  if (C && !C.err && C.kb > L.kb * 1.3 && C.kb - L.kb > 150) errors.push(`${p}: peso ${L.kb} KB → ${C.kb} KB en la copia`);
+  errors.push(...judge(p, L, C));
 }
 const f = r => r ? (r.err ? 'ERROR ' + r.err : `${r.perf} pts · LCP ${r.LCP} · CLS ${r.CLS} · TBT ${r.TBT} · ${r.kb} KB`) : '-';
 const md = [`## Velocidad Lighthouse móvil${PV ? ' publicado vs copia ' + PV : ''}`, `### Errores (${errors.length})`, ...errors.map(e => '- ' + e),
