@@ -37,6 +37,9 @@ def plantilla_otra_pieza(title, body_txt):
 
 # 24.12 typos seen in ES cards (Opus titulo_mal_escrito/texto_roto, verified by the corrector): word -> correct. Whole word, case-insensitive.
 TYPOS = {'kurin': 'kukirin', 'ousider': 'outsider', 'disipaión': 'disipación', 'exclusivamentes': 'exclusivamente', 'frenno': 'freno', 'téton': 'tetón', 'izquiera': 'izquierda', 'instrucciónes': 'instrucciones', 'mastil': 'mástil', 'delandero': 'delantero', 'caballate': 'caballete', 'xioami': 'xiaomi', 'xiami': 'xiaomi', 'amperage': 'amperaje', 'materiais': 'materiales', 'thuner': 'thunder', 'guardabrros': 'guardabarros', 'guadabarros': 'guardabarros', 'reflactante': 'reflectante', 'lanta': 'llanta', 'clable': 'cable', 'dimensions': 'dimensiones', 'dsiplay': 'display', 'bicletas': 'bicicletas', 'cityeye': 'cityneye', 'vicktory': 'viketory', 'cubrieta': 'cubierta', 'telescopica': 'telescópica', 'extraibles': 'extraíbles', 'suspension': 'suspensión', 'eléctronica': 'electrónica', 'alínéala': 'alinéala'}
+# one spelling of model names across the catalogue (eWheel majority, 24.12 p1/norm_models.py): variant -> canonical
+_MODELOS = [(re.compile(r'(?<![\w])G30LEII(?![\w])'), 'G30LE II'), (re.compile(r'(?<![\w])E-?rider ?360(?![\w])', re.I), 'eRIDER360'),
+            (re.compile(r'(?<![\w])EWGA[ ]002(?![\w])'), 'EWGA-002'), (re.compile(r'(?<![\w])mi ?3 ?lite(?![\w])', re.I), 'Mi 3 Lite')]
 def _noacc(x): return x.translate(str.maketrans('áéíóúñ', 'aeioun'))
 _TYPO_RX = re.compile(r'(?<![\wáéíóúñ])(' + '|'.join(map(re.escape, TYPOS)) + r')(?![\wáéíóúñ])', re.I)
 _BROKEN = [  # texto_roto: mechanical breaks
@@ -58,6 +61,9 @@ def check(p):
     if LIGHT_TPL.search(bt) and not LIGHT_TYPE.search(t + ' ' + ty): R.append(('A', 'plantilla_luz_otra_pieza', LIGHT_TPL.search(bt).group(0)))
     mm = next((m for m in _TYPO_RX.finditer(t + ' ' + bt) if not (m.group(1).isupper() and _noacc(m.group(1).lower()) == _noacc(TYPOS[m.group(1).lower()]))), None)   # an ALL-CAPS name without accent is style, not a typo
     if mm: R.append(('A', 'titulo_mal_escrito', f'«{mm.group(1)}» -> «{TYPOS[mm.group(1).lower()]}»'))
+    for rx_, canon in _MODELOS:
+        mv = next((m for m in rx_.finditer(t + ' ' + bt) if m.group(0) != canon), None)
+        if mv: R.append(('B', 'modelo_escritura_variante', f'«{mv.group(0)}» -> «{canon}» (one spelling, eWheel majority)')); break
     for rx_, why in _BROKEN:
         mb = rx_.search(bt) or rx_.search(t)
         if mb: R.append(('A', 'texto_roto', f'{why}: «{mb.group(0)[:50]}»'))
@@ -90,6 +96,7 @@ def selftest():
     assert 'modelo_titulo_sin_tag' in ks(P('Botonera Ninebot ZT3 Pro', '<p>x</p>', ['modelo:Ninebot F3 Pro E'])) and 'modelo_titulo_sin_tag' not in ks(P('Botonera Ninebot ZT3 Pro', '<p>x</p>', ['modelo:Ninebot ZT3 Pro EU']))
     assert 'plantilla_otra_pieza' in ks(P('Cable bus Xiaomi Mi4 display', '<ul><li>Funcional: permite controlar los modos de conducción y supervisar el estado.</li></ul>')) and 'plantilla_otra_pieza' not in ks(P('Pantalla display Xiaomi Mi4', '<ul><li>Funcional: permite controlar los modos de conducción y supervisar el estado.</li></ul>'))
     assert 'plantilla_otra_pieza' in ks(P('Cámara de aire 14x2,5', '<ul><li>Cómodo: ayuda a absorber mejor las irregularidades del terreno.</li></ul>')) and 'plantilla_otra_pieza' not in ks(P('Neumático tubeless 10x2', '<ul><li>Cómodo: ayuda a absorber mejor las irregularidades del terreno.</li></ul>'))
+    assert 'modelo_escritura_variante' in ks(P('Cargador Ninebot Max G30LEII', '<p>x</p>')) and 'modelo_escritura_variante' in ks(P('Cámara Xiaomi mi3 lite', '<p>x</p>')) and not ks(P('Cámara Ninebot Max G30LE II eRIDER360 Mi 3 Lite EWGA-002', '<p>x</p>')) & {'modelo_escritura_variante'}
     assert 'titulo_mal_escrito' not in ks(P('Raptor EVO SUSPENSIÓN', '<p>El SMG RAPTOR EVO SUSPENSION está diseñado</p>')) and 'titulo_mal_escrito' in ks(P('Raptor EVO suspension', '<p>x</p>'))
     assert 'titulo_mal_escrito' in ks(P('Soporte de guadabarros trasero', '<p>x</p>')) and 'titulo_mal_escrito' not in ks(P('Soporte de guardabarros trasero', '<p>x</p>'))
     assert 'texto_roto' in ks(P('Cable', '<p>Mejora la funcionalidad.Su diseño es sólido.</p>')) and 'texto_roto' in ks(P('Cable', '<p>Neumático plegable 20x4.0,diseñado para uso.</p>')) and 'texto_roto' in ks(P('Cable', '<ul><li>Compatible con, según indica el título del producto</li></ul>')) and 'texto_roto' not in ks(P('Cable', '<p>Mejora la funcionalidad. Su diseño es sólido, 1.5m, v2.0 y 3,5.</p>'))
