@@ -49,10 +49,11 @@ def pairs(t):
         n = norm_num(m.group(1)); lim = {'v': 200, 'w': 20000, 'ah': 200, 'wh': 20000}.get(k, 10**9)
         if float(n) <= lim and not (k == 'v' and re.search(r'(?i)\d\s*v\b(?!olt)', m.group(0)) and _GP): out.add((n, k))
     return out
-_LAB = lambda t: bool(re.match(r'^[^:<>\d]{3,25}:\s', t))
+_LAB = lambda t: bool(re.match(r'^[^:<>\d.]{3,25}:\s', t))
+_LAB45 = lambda t: bool(re.match(r'^[^:<>\d.]{3,45}:', t))   # a label in the first 45 chars: ES labels may be longer than the translated ones
 def bullet_stale(a, b):
     """old bullet of a previous product version: the translated li (not one of the last two) has a «Label: » where the ES li at the same index has none."""
-    return [('A', 'li_stale', 'body', f'bullet {k+1}: {y[:60]}') for k, (x, y) in enumerate(zip(a, b)) if k < len(a) - 2 and _LAB(y) and not _LAB(x)][:1]
+    return [('A', 'li_stale', 'body', f'bullet {k+1}: {y[:60]}') for k, (x, y) in enumerate(zip(a, b)) if k < len(a) - 2 and _LAB(y) and not _LAB45(x) and ':' not in x[:45]][:1]
 _MT = lambda t: collections.Counter(w.lower() for w in re.findall(r'(?<![A-Za-z0-9])(?:[A-Z][A-Za-z0-9]{2,}|[A-Za-z]*\d[A-Za-z0-9]*)', t.replace('&amp;', '')))
 def compat_extra(a, b):
     """«Compatible» bullet: a model token appears more often in the translation than in the ES list (models added from a stale list)."""
@@ -399,6 +400,8 @@ def selftest():
     assert not [x for x in product('nl', dict(e, title='Display Niu KQi300P (DE)'), dict(good, title='Display Niu KQi300P (DE)')) if x[1] == 'untranslated']
     es_l = '<ul><li>Seguro: a</li><li>Absorbe golpes</li><li>Compatible: SmartGyro Crossover Dual Pro, Rockway V2.0, SpeedWay PRO.</li><li>Incluye: 1x Kit</li></ul>'
     ok_l = '<ul><li>Safe: a</li><li>Absorbs shocks</li><li>Compatible: SmartGyro Crossover Dual Pro, Rockway V2.0, SpeedWay PRO.</li><li>Includes: 1x Kit</li></ul>'
+    es_l2 = es_l.replace('<li>Seguro: a</li>', '<li>Comprueba antes de comprar: es un juego de piezas</li>')
+    assert 'li_stale' not in {x[1] for x in product('de', dict(e, title='Kit', body_html=es_l2), dict(good, title='Kit', body_html=ok_l.replace('<li>Safe: a</li>', '<li>Prüfe vor dem Kauf: es ist ein Satz</li>').replace('Absorbs shocks', 'Absorbs shocks')))}
     kk = lambda h: {x[1] for x in product('en', dict(e, title='Kit', body_html=es_l), dict(good, title='Kit', body_html=h))}
     assert not ({'li_stale', 'compat_models_extra'} & kk(ok_l))
     assert 'li_stale' in kk(ok_l.replace('<li>Absorbs shocks</li>', '<li>Durable: shocks</li>'))
