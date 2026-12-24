@@ -30,10 +30,18 @@ for(const w of [390,1280]){
   if(l==='es'&&w===390&&data){
     await pg.evaluate(()=>fetch('/cart/clear.js',{method:'POST'}));
     await pg.locator('[data-g="c"] button').first().click({timeout:8000}); await pg.locator('[data-g="a"] button').first().click({timeout:8000}); await pg.waitForTimeout(500); const btn=pg.locator('.mp-gx__btn'); await btn.scrollIntoViewIfNeeded(); const ids=(await btn.getAttribute('data-ids')||'').split(',').map(Number);
-    const addResp=pg.waitForResponse(r=>/\/cart\/add/.test(r.url()),{timeout:15000}).catch(()=>null); await btn.click({force:true}); const ar=await addResp; if(!ar)pr.push('no /cart/add request after clicking the kit button'); await pg.waitForTimeout(2500);
+    const addResp=pg.waitForResponse(r=>/\/cart\/add/.test(r.url()),{timeout:15000}).catch(()=>null); await btn.click({force:true}); const ar=await addResp; if(!ar)pr.push('no /cart/add request after clicking the kit button'); else if(ar.status()!==200){ let bd=''; try{bd=(await ar.text()).slice(0,160)}catch(e){} pr.push(`/cart/add.js returned ${ar.status()}: ${bd}`); } await pg.waitForTimeout(2500);
     await pg.waitForLoadState('load').catch(()=>{}); let cart; for(let t=0;t<8&&(!cart||!cart.items||!cart.items.length);t++){ if(t)await pg.waitForTimeout(1500); try{ const rr=await pg.context().request.get(base+'/cart.js',{headers:{'User-Agent':'mp-gate/1.0'}}); cart=await rr.json(); }catch(e){ await pg.waitForTimeout(4000); } } if(!cart){ pr.push('cart.js unreadable (blocked?)'); cart={items:[]}; } const got=cart.items.map(i=>i.variant_id).sort().join();
     if(got!==ids.slice().sort().join()) pr.push(`cart has ${got}, expected ${ids}`);
     await pg.evaluate(()=>fetch('/cart/clear.js',{method:'POST'})).catch(()=>{});
+    // failure path: add-to-cart answers 429 -> buyer must see an error message, not silence
+    await pg.goto(pg.url().includes('/collections/')?pg.url():base+'/collections/cargadores?'+tp,{waitUntil:'load'}).catch(()=>{});
+    await pg.route(/\/cart\/add/,r=>r.fulfill({status:429,body:'{"status":429}'}));
+    try{ await pg.locator('[data-g="c"] button').first().click({timeout:8000}); await pg.locator('[data-g="a"] button').first().click({timeout:8000});
+      await pg.locator('.mp-gx__btn').click({force:true,timeout:8000}); await pg.waitForSelector('.mp-gx__err',{timeout:12000});
+      const em=(await pg.textContent('.mp-gx__err')||'').trim(); if(em.length<10) pr.push('kit error message empty when add-to-cart fails');
+    }catch(e){ pr.push('kit shows no error message when add-to-cart fails (429)'); }
+    await pg.unroute(/\/cart\/add/).catch(()=>{});
   }
   console.log(l,w,pr.length?'FAIL '+pr.join(';'):'OK'); pr.forEach(x=>probs.push(`${l} ${w}px: ${x}`));
  }
