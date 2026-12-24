@@ -3,17 +3,34 @@
   python3 -I check_all.py <snapdir> <outdir> [--ids id1,id2] [--no-selftest]
 snapdir = products-<lang>.json (es + 19 langs), real or a simulation (live + staged bodies).
 Runs: selftests of the text checks + verify_findings, desc_vs_es (19 langs x title/body vs ES), es_consistency (+ es_cards, es_texto_otro).
-Writes: outdir/todo.tsv (id, handle, lang, kind, field, fragment — class A only), outdir/blocked.json {id: [[lang, kind], ...]}, outdir/resumen.md.
-Exit 1 if any class-A error (= do not write). A write script must refuse every id in blocked.json (see write_guard.py)."""
-import sys, os, json, subprocess, collections
+Writes: outdir/todo.tsv (ERRORS: precise rules, class A), outdir/sospechas.tsv (SUSPECTS: noisy rules, must be reviewed once; a «false» verdict in decisions.json hides it while text, ES original and rule version are unchanged),
+  outdir/blocked.json {id: [[lang, kind, tier], ...]} (errors + unreviewed suspects), outdir/resumen.md, outdir/regla_debilitada.json (a past «real» verdict that the rule no longer catches).
+Options: --only-changed <prev snapshot> (judge only products whose text differs from it; cross-product checks like dup_title are then skipped).
+Exit 1 if any error or unreviewed suspect, 2 if a check is broken or a rule got weaker (= do not write). A write script must refuse every id in blocked.json (see write_guard.py)."""
+import sys, os, json, subprocess, collections, tempfile, shutil
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 def main(a):
     ids = None
     if '--ids' in a: i = a.index('--ids'); ids = {int(x) for x in a[i + 1].split(',')}; del a[i:i + 2]
+    prev = None
+    if '--only-changed' in a: i = a.index('--only-changed'); prev = a[i + 1]; del a[i:i + 2]
     st = '--no-selftest' not in a; a = [x for x in a if x != '--no-selftest']
     snap, out = a[0], a[1]; os.makedirs(out, exist_ok=True); rc = 0
+    if prev:   # only products whose title/body/tags differ from the previous snapshot in ANY language are judged again (second and later rounds)
+        ch = set(); LG = ['es'] + [x for x in ('en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar'.split())]
+        for l in LG:
+            f0, f1 = f'{prev}/products-{l}.json', f'{snap}/products-{l}.json'
+            old = {p['id']: (p.get('title'), p.get('body_html'), tuple(p.get('tags') or [])) for p in json.load(open(f0))} if os.path.exists(f0) else {}
+            if os.path.exists(f1):
+                for p in json.load(open(f1)):
+                    if old.get(p['id']) != (p.get('title'), p.get('body_html'), tuple(p.get('tags') or [])): ch.add(p['id'])
+        tmp = tempfile.mkdtemp(prefix='ca-changed-')
+        for l in LG:
+            f1 = f'{snap}/products-{l}.json'
+            if os.path.exists(f1): json.dump([p for p in json.load(open(f1)) if p['id'] in ch], open(f'{tmp}/products-{l}.json', 'w'), ensure_ascii=False)
+        print(f'only-changed: {len(ch)} products differ from {prev}'); snap_real = snap; snap = tmp
     if st:
-        for t in ('desc_vs_es.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py'):
+        for t in ('desc_vs_es.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py', 'decisions.py', 'decisions_e2e.py'):
             r = subprocess.run([sys.executable, '-I', f'{H}/{t}', '--selftest'], capture_output=True, text=True)
             if r.returncode: print('SELFTEST FAILED', t, r.stdout[-300:], r.stderr[-300:]); rc = 2
         r = subprocess.run([sys.executable, '-I', f'{H}/verify_findings.py', '--selftest'], capture_output=True, text=True)
@@ -39,15 +56,35 @@ def main(a):
         for pid, sku, mod, msg in ca: rows.append((pid, bysku.get(sku, {}).get('handle', ''), 'es', 'carga_sobre_bateria', 'tags', f'{sku} / {mod}: {msg}'))
         json.dump([list(x) for x in cb], open(f'{out}/cargadores_sin_fuente.json', 'w'))
     if ids is not None: rows = [r for r in rows if r[0] in ids]
-    rows.sort(key=lambda r: (str(r[0]), r[2], r[3]))
-    with open(f'{out}/todo.tsv', 'w') as f:
-        f.write('id\thandle\tlang\tkind\tfield\tfragment\n')
-        for r in rows: f.write('\t'.join(str(x).replace('\t', ' ').replace('\n', ' ')[:200] for x in r) + '\n')
+    import decisions as dc
+    P = {l: {p['id']: p for p in json.load(open(f'{snap}/products-{l}.json'))} for l in dv.LANGS if os.path.exists(f'{snap}/products-{l}.json')}; P['es'] = {p['id']: p for p in ES}
+    idx = dc.index(dc.load()); errs = []; susp = []; hidden = 0; cur = set()
+    for r in rows:
+        pid, handle, lang, kind, field, msg = r; es = P['es'].get(pid); tg = P.get(lang, {}).get(pid)
+        h = dc.text_hash(kind, es, tg if lang != 'es' else es); cur.add(dc.key(kind, pid, lang, field)); v = dc.verdict(idx, kind, pid, lang, field, h)
+        if v == 'false': hidden += 1; continue
+        t = 'error' if v == 'real' else dc.tier(kind)
+        (errs if t == 'error' else susp).append(r + (dc.key(kind, pid, lang, field), h))
+    weak = []   # a text that was judged REAL still has the same hash, but the rule no longer fires: the rule got weaker
+    for d in idx.values():
+        if d['verdict'] != 'real': continue
+        k = dc.key(d['rule'], d['id'], d['lang'], d.get('field', ''))
+        es = P['es'].get(int(d['id'])); tg = P.get(d['lang'], {}).get(int(d['id']))
+        if es is not None and k not in cur and dc.text_hash(d['rule'], es, tg if d['lang'] != 'es' else es) == d['hash']: weak.append(d)
+    json.dump(weak, open(f'{out}/regla_debilitada.json', 'w'), ensure_ascii=False)
+    def tsv(fn, L):
+        with open(fn, 'w') as f:
+            f.write('id\thandle\tlang\tkind\tfield\tfragment\tkey\thash\n')
+            for r in sorted(L, key=lambda r: (str(r[0]), r[2], r[3])): f.write('\t'.join(str(x).replace('\t', ' ').replace('\n', ' ')[:200] for x in r) + '\n')
+    tsv(f'{out}/todo.tsv', errs); tsv(f'{out}/sospechas.tsv', susp)
     blk = collections.defaultdict(list)
-    for r in rows: blk[str(r[0])].append([r[2], r[3]])
+    for tier_, L in (('error', errs), ('suspect', susp)):
+        for r in L: blk[str(r[0])].append([r[2], r[3], tier_])
     json.dump(blk, open(f'{out}/blocked.json', 'w'), ensure_ascii=False)
-    kc = collections.Counter(r[3] for r in rows); lc = collections.Counter(r[2] for r in rows)
+    kc = collections.Counter(r[3] for r in errs); sc = collections.Counter(r[3] for r in susp)
     with open(f'{out}/resumen.md', 'w') as f:
-        f.write(f'# check_all {snap}\nclass A errors: {len(rows)} in {len(blk)} products\n\n## by kind\n' + ''.join(f'- {k}: {n}\n' for k, n in kc.most_common()) + '\n## by language\n' + ''.join(f'- {k}: {n}\n' for k, n in lc.most_common()))
-    print(f'A errors {len(rows)}, products {len(blk)}; {out}/todo.tsv blocked.json resumen.md'); return 1 if rows else 0
+        f.write(f'# check_all {snap}\nerrors {len(errs)}, suspects to review {len(susp)}, hidden by earlier false verdicts {hidden}, weakened rules {len(weak)}; products blocked {len(blk)}\n\n## errors by kind\n' + ''.join(f'- {k}: {n}\n' for k, n in kc.most_common()) + '\n## suspects by kind\n' + ''.join(f'- {k}: {n}\n' for k, n in sc.most_common()))
+    print(f'errors {len(errs)}, suspects {len(susp)}, hidden {hidden}, weakened rules {len(weak)}; products blocked {len(blk)}; {out}/todo.tsv sospechas.tsv blocked.json resumen.md')
+    return 2 if weak else (1 if (errs or susp) else 0)
+
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
