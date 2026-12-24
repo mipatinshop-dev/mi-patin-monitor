@@ -15,14 +15,51 @@ POS_T = re.compile(r'delanter|trasero|trasera|frontal|izquierd|derech|\bL\b|\bR\
 POS_PARTS = re.compile(r'guardabarros|pinza|disco de freno|llanta|rueda|neum[aá]tic|horquilla|intermitente|luz|faro|amortiguador|suspensi[oó]n|reflector|catadi[oó]ptrico|eje', re.I)
 def mtok(s): return re.sub(r'[^a-z0-9]', '', (s or '').lower())
 MODEL_IN_TITLE = re.compile(r'\b(?:Niu KQ\w+|KQi\s?\w+|Mi ?\d\w*(?: ?(?:Pro|Max|Lite|Go|Ultra|Plus))?|Zt3 ?pro|ZT3 ?Pro|Ninebot (?:Max )?G\d\w*|Max G\d\w*|F\d{2}\w*|M365|1S)\b', re.I)
+
+# 24.12 Opus found 774 cards with generic template bullets («Etiqueta: frase») on a part they do not fit. Each template -> words that must be in the first 4 words of the title.
+_DISP = r'display|pantalla|panel|cuadro|lcd|kit electr'
+_LIGHT = r'luz|luces|led|faro|piloto|intermitente|reflect|catadi|foco|botonera|kit de luces'
+_TYRE = r'neum|rueda|cubierta|llanta'
+_CAB = r'cable|cubre|funda|manguera|acelerador|alargador|extensi'
+TEMPLATES = [
+    ('Funcional: permite controlar', _DISP), ('Intuitivo: manejo sencillo', _DISP), ('Claro: muestra de forma', _DISP),
+    ('Confiable: asegura una comunicaci', r'cable|cargador|acelerador|alargador|extensi|adaptador|conector'),
+    ('Eficiente: iluminaci', _LIGHT), ('Segura: aumenta la visibilidad', _LIGHT + '|chaleco'), ('Cómodo: ayuda a absorber', _TYRE), ('Seguro: mejora la adherencia', _TYRE),
+    ('Flexible: longitud y dise', _CAB), ('Protector: ayuda a reducir salpicaduras', r'guardabarros|aleta|soporte'),
+]
+def plantilla_otra_pieza(title, body_txt):
+    w = title.lower().replace('-', ' ').split(); L = []
+    for pref, rx in TEMPLATES:
+        head = ' '.join(w[:2] if rx == _DISP else w[:4])
+        if pref.lower() in body_txt.lower() and not re.search(rx, head): L.append(pref)
+    return L
+
+# 24.12 typos seen in ES cards (Opus titulo_mal_escrito/texto_roto, verified by the corrector): word -> correct. Whole word, case-insensitive.
+TYPOS = {'kurin': 'kukirin', 'ousider': 'outsider', 'disipaión': 'disipación', 'exclusivamentes': 'exclusivamente', 'frenno': 'freno', 'téton': 'tetón', 'izquiera': 'izquierda', 'instrucciónes': 'instrucciones', 'mastil': 'mástil', 'delandero': 'delantero', 'caballate': 'caballete', 'xioami': 'xiaomi', 'xiami': 'xiaomi', 'amperage': 'amperaje', 'materiais': 'materiales', 'thuner': 'thunder', 'guardabrros': 'guardabarros', 'guadabarros': 'guardabarros', 'reflactante': 'reflectante', 'lanta': 'llanta', 'clable': 'cable', 'dimensions': 'dimensiones', 'dsiplay': 'display', 'bicletas': 'bicicletas', 'cityeye': 'cityneye', 'vicktory': 'viketory', 'cubrieta': 'cubierta', 'telescopica': 'telescópica', 'extraibles': 'extraíbles', 'suspension': 'suspensión', 'eléctronica': 'electrónica', 'alínéala': 'alinéala'}
+_TYPO_RX = re.compile(r'(?<![\wáéíóúñ])(' + '|'.join(map(re.escape, TYPOS)) + r')(?![\wáéíóúñ])', re.I)
+_BROKEN = [  # texto_roto: mechanical breaks
+    (re.compile(r'[a-zñáéíóú]{3,}[.;][A-ZÁÉÍÓÚ][a-záéíóú]+'), 'no space after full stop'),
+    (re.compile(r',[a-záéíóúñ]{3,}'), 'no space after comma'),
+    (re.compile(r'\b(?:para|con|del|los|las|por|sin)[A-Z][a-z]{3,}'), 'two words glued'),
+    (re.compile(r'(?i)seg[uú]n (?:indica|se indica|su nombre)[^.]{0,30}(?:t[ií]tulo|descripci[oó]n|nombre)|no se indica una lista de modelos|no es una pieza de patinete'), 'writer note left in text'),
+    (re.compile(r'(?i)\b(?:para|de|con|y|el|la|los|las|un|una|del|al|en)\s+(?:para|de|con|y|el|la|los|las|un|una|del|al|en)\s+(?:para|de|con|y|el|la)\b'), 'doubled little words'),
+]
+_BIKE = re.compile(r'bicicletas? de (?:monta[ñn]a|carretera)|ciclistas|motoristas|otros veh[ií]culos|veh[ií]culos de dos ruedas|reparaci[oó]n de m[oó]viles|frenos de bicicleta', re.I)
 def check(p):
     t, b, tags, ty = p['title'] or '', p['body_html'] or '', p.get('tags') or [], p.get('product_type') or ''
     bt = txt(b); L = lis(b); R = []
     for g in tags:
         if ':' not in g and re.match(r'^\d+ ', g) and g != 'ewheel': R.append(('A', 'tag_cortado', f'tag «{g}» (a model name was split at a comma)')); break
+    if _BIKE.search(bt) and not re.search(r'bici|ebike|bike|mtb|ciclis|moto', t + ' ' + ty + ' ' + ' '.join(tags), re.I): R.append(('A', 'cuerpo_otro_vehiculo', _BIKE.search(bt).group(0)))
     if re.search(r'Volution 8,(?!\d)', bt) or re.search(r'\b\d,\s*$', bt): R.append(('A', 'compat_cortada', 'list cut at «8,»'))
     if OTHER.search(bt) and 'tipo:' in ' '.join(tags) and not OTHER.search(t) and not re.search(r'c[aá]mara|m[oó]vil|soporte de m[oó]vil|tel[eé]fono|gopro|holder', t + ty, re.I): R.append(('A', 'cuerpo_otro_vehiculo', OTHER.search(bt).group(0)))
     if LIGHT_TPL.search(bt) and not LIGHT_TYPE.search(t + ' ' + ty): R.append(('A', 'plantilla_luz_otra_pieza', LIGHT_TPL.search(bt).group(0)))
+    mm = _TYPO_RX.search(t + ' ' + bt)
+    if mm: R.append(('A', 'titulo_mal_escrito', f'«{mm.group(1)}» -> «{TYPOS[mm.group(1).lower()]}»'))
+    for rx_, why in _BROKEN:
+        mb = rx_.search(bt) or rx_.search(t)
+        if mb: R.append(('A', 'texto_roto', f'{why}: «{mb.group(0)[:50]}»'))
+    for pf in plantilla_otra_pieza(t, bt): R.append(('A', 'plantilla_otra_pieza', f'template «{pf}…» on «{t[:40]}»'))
     for x in L:
         parts = [s.strip() for s in x.rstrip('.').split(',')]
         if len(parts) >= 4 and all(len(s.split()) <= 5 and s[:1].islower() for s in parts) and not re.search(r'\b(es|son|para|con)\b', x): R.append(('A', 'seo_keywords', x[:90])); break
@@ -49,6 +86,11 @@ def selftest():
     assert 'vineta_repetida' in ks(P('Disco', '<ul><li>Comprueba el modelo de tu patinete antes de comprar para asegurar compatibilidad.</li><li>Comprueba el modelo de tu patinete antes de comprar para asegurar compatibilidad.</li></ul>')) and 'vineta_repetida' not in ks(P('Disco', '<ul><li>Comprueba el modelo de tu patinete antes de comprar.</li><li>Resistente al uso diario y a la lluvia ligera.</li></ul>'))
     assert 'posicion_no_indicada' in ks(P('Kit guardabarros Xiaomi Mi4 Go', '<p>Kit con guardabarros trasero.</p>')) and 'posicion_no_indicada' not in ks(P('Kit guardabarros trasero Xiaomi', '<p>Kit con guardabarros trasero.</p>'))
     assert 'modelo_titulo_sin_tag' in ks(P('Botonera Ninebot ZT3 Pro', '<p>x</p>', ['modelo:Ninebot F3 Pro E'])) and 'modelo_titulo_sin_tag' not in ks(P('Botonera Ninebot ZT3 Pro', '<p>x</p>', ['modelo:Ninebot ZT3 Pro EU']))
+    assert 'plantilla_otra_pieza' in ks(P('Cable bus Xiaomi Mi4 display', '<ul><li>Funcional: permite controlar los modos de conducción y supervisar el estado.</li></ul>')) and 'plantilla_otra_pieza' not in ks(P('Pantalla display Xiaomi Mi4', '<ul><li>Funcional: permite controlar los modos de conducción y supervisar el estado.</li></ul>'))
+    assert 'plantilla_otra_pieza' in ks(P('Cámara de aire 14x2,5', '<ul><li>Cómodo: ayuda a absorber mejor las irregularidades del terreno.</li></ul>')) and 'plantilla_otra_pieza' not in ks(P('Neumático tubeless 10x2', '<ul><li>Cómodo: ayuda a absorber mejor las irregularidades del terreno.</li></ul>'))
+    assert 'titulo_mal_escrito' in ks(P('Soporte de guadabarros trasero', '<p>x</p>')) and 'titulo_mal_escrito' not in ks(P('Soporte de guardabarros trasero', '<p>x</p>'))
+    assert 'texto_roto' in ks(P('Cable', '<p>Mejora la funcionalidad.Su diseño es sólido.</p>')) and 'texto_roto' in ks(P('Cable', '<p>Neumático plegable 20x4.0,diseñado para uso.</p>')) and 'texto_roto' in ks(P('Cable', '<ul><li>Compatible con, según indica el título del producto</li></ul>')) and 'texto_roto' not in ks(P('Cable', '<p>Mejora la funcionalidad. Su diseño es sólido, 1.5m, v2.0 y 3,5.</p>'))
+    assert 'cuerpo_otro_vehiculo' in ks(P('Pinza de freno Xiaomi', '<p>Apto para bicicletas de montaña y otros vehículos de dos ruedas.</p>')) and 'cuerpo_otro_vehiculo' not in ks(P('Pinza de freno bicicleta MTB', '<p>Apto para bicicletas de montaña.</p>'))
     print('selftest OK (bad samples fail, good pass)')
 if __name__ == '__main__' and '--selftest' in sys.argv: selftest(); sys.exit(0)
 if __name__ == '__main__' and '--eval' in sys.argv:
