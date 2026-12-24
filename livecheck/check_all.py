@@ -13,7 +13,7 @@ def main(a):
     st = '--no-selftest' not in a; a = [x for x in a if x != '--no-selftest']
     snap, out = a[0], a[1]; os.makedirs(out, exist_ok=True); rc = 0
     if st:
-        for t in ('desc_vs_es.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py'):
+        for t in ('desc_vs_es.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py'):
             r = subprocess.run([sys.executable, '-I', f'{H}/{t}', '--selftest'], capture_output=True, text=True)
             if r.returncode: print('SELFTEST FAILED', t, r.stdout[-300:], r.stderr[-300:]); rc = 2
         r = subprocess.run([sys.executable, '-I', f'{H}/verify_findings.py', '--selftest'], capture_output=True, text=True)
@@ -27,6 +27,11 @@ def main(a):
     for l, v in ec.run(snap).items():
         for x in v:
             if x['cls'] == 'A': rows.append((x['id'], x.get('handle', ''), l, x['kind'], x.get('field', ''), x['msg']))
+    import cargadores_voltaje as cv   # charger output voltage vs the models it is listed for (thread «Довести магазин до работы без ошибок», 24.12)
+    ES = json.load(open(f'{snap}/products-es.json')); bysku = {(p['variants'][0].get('sku') if p.get('variants') else None): p for p in ES}
+    for sku, n in cv.check(ES).items():
+        p = bysku.get(sku)
+        if p: rows.append((p['id'], p.get('handle', ''), 'es', 'cargador_voltaje', 'tags', f'{sku}: output voltage class differs from the majority of chargers for the same model ({n} model(s))'))
     if ids is not None: rows = [r for r in rows if r[0] in ids]
     rows.sort(key=lambda r: (str(r[0]), r[2], r[3]))
     with open(f'{out}/todo.tsv', 'w') as f:
