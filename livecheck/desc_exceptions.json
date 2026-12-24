@@ -1,0 +1,40 @@
+[
+ {
+  "id": 16937896968537,
+  "kind": "untranslated",
+  "langs": [
+   "en",
+   "de",
+   "nl",
+   "sv",
+   "nb"
+  ],
+  "reason": "ES title «Display Niu KQi300P (DE)» is only brand/model + word Display, same in these languages"
+ },
+ {
+  "id": 16937851355481,
+  "kind": "side_body",
+  "langs": [
+   "bg",
+   "nb"
+  ],
+  "reason": "ES text has no front/rear word; checker matched «багажник/bagasjerom» (trunk) — false positive"
+ },
+ {
+  "id": 16937673490777,
+  "kind": "wrong_language",
+  "langs": [
+   "pl",
+   "hu"
+  ],
+  "reason": "text verified: correct Polish/Hungarian; detector confused by model names"
+ },
+ {
+  "id": 16937877700953,
+  "kind": "extra_topic_text",
+  "langs": [
+   "de"
+  ],
+  "reason": "ES text itself says «configuraciones de ciclismo y motos»; German is faithful"
+ }
+]
