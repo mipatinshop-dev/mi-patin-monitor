@@ -139,8 +139,9 @@ def extra(l, e, p, et, bt, etx, btx):
         mc_text = re.sub(r'\([^)]*\)', '', mc.group(1))
         items = [x.strip() for x in re.split(r'[;,]| y ', mc_text) if len(norm(x)) >= 3 and not re.search(r'otros|indicad|ficha', x, re.I) and x.strip()[:1].isupper()]
         nb = norm(btx + bt)
-        lost = [x for x in items if norm(x) not in nb and norm(x.split()[-1]) not in nb]
+        lost = [x for x in items if norm(x) not in nb and norm(x.split()[-1]) not in nb and norm(re.split(r'\s(?:con|para|sin|en|de)\s', x)[0]) not in nb]
         if len(items) >= 2 and len(lost) * 2 >= len(items): R.append(('A', 'compat_list_lost', 'body', f'ES lists {len(items)} models, {len(lost)} missing: {lost[:4]}'))
+    # (selftest in selftest(): «K2 Pro y K2 XL con conexión de 5 pines» → items cut before «con …»)
     def real_es(x):   # a sentence left in Spanish: enough lowercase words, not a model list («Compatible: ...»)
         if x.startswith('compatible') or x.startswith('compatibile'): return False
         return len([w for w in x.split() if w.islower() and not re.search(r'\d', w) and len(w) > 2]) >= 5
@@ -154,7 +155,7 @@ def product(l, e, p):
     global _GP, _ATT; _GP = bool(GEAR.search(e.get('title') or '')); _ATT = {n for n, u in pairs(txt(e['body_html'] or '')) | pairs(txt(p['body_html'] or '')) | pairs(e['title'] or '') | pairs(p['title'] or '')} | set(re.findall(r'(?<![\w.,])(\d+)[ \u00a0]?(?:[AaАаVvВвWw]|Вт|мм|mm|cm|kg|кг)\b', txt(e['body_html'] or '') + ' ' + txt(p['body_html'] or '')))
     """list of (cls, kind, field, msg) for one product in lang l"""
     R = []; et, bt = e['title'], p['title'] or ''; eb, bb = e['body_html'] or '', p['body_html'] or ''
-    _en = set(re.findall(r'\d{4,}', et + ' ' + txt(eb)))   # «2 000» (thousands with a plain space, sv/ru/cs...) = ES «2000»: joined only when ES has exactly that number
+    _en = set(re.findall(r'\d{4,}', re.sub(r'(?<=\d)\.(?=\d{3}(?!\d))', '', et + ' ' + txt(eb))))   # «2 000» (thousands with a plain space, sv/ru/cs...) = ES «2000»: joined only when ES has exactly that number
     _th = lambda t: re.sub(r'(?<![\w.,])(\d{1,3}) (\d{3})(?![\d\w])', lambda m: m.group(1) + m.group(2) if (m.group(1) + m.group(2)) in _en else m.group(0), t)
     if _en: bt, bb = _th(bt), _th(bb); p = dict(p, title=bt, body_html=bb)
     etx, btx = txt(eb), txt(bb)
@@ -348,6 +349,8 @@ def selftest():
     S5 = '<p>Ofrece un rendimiento potente y fiable para mantener la calidad.</p>'; e5 = dict(e, body_html=S5 + e['body_html'])
     assert 'es_sentence_left' in {x[1] for x in product('de', e5, dict(good, body_html=S5 + good['body_html']))}
     e6 = dict(e, body_html='<p>Cargador. Compatible con: Dualtron Togo, Dualtron Speedway 4, Ice Q4 y otros modelos indicados en la ficha. Comprueba.</p>')
+    e7 = dict(e6, body_html='<p>Compatible con: SmartGyro K2 Pro y K2 XL con conexión de 5/4 pines.</p>')
+    assert 'compat_list_lost' not in {x[1] for x in product('en', e7, dict(good, body_html='<p>Compatible with: SmartGyro K2 Pro and K2 XL with 5-pin connection.</p>'))} and 'compat_list_lost' in {x[1] for x in product('en', e7, dict(good, body_html='<p>Charger for fast charging.</p>'))}
     assert 'compat_list_lost' in {x[1] for x in product('de', e6, dict(good, body_html='<p>Ladegerät für schnelles Laden.</p>'))} and 'compat_list_lost' not in {x[1] for x in product('de', e6, dict(good, body_html='<p>Ladegerät. Kompatibel mit: Dualtron Togo, Dualtron Speedway 4, Ice Q4 und weitere.</p>'))}
     assert not [x for x in product('de', dict(e, body_html='<p>Batería Xiaomi M365,1S y Mi3.</p>', title='Bat'), dict(good, title='Bat', body_html='<p>Akku Xiaomi M365, 1S und Mi3.</p>')) if x[1] == 'num_body']
     assert not [x for x in product('en', dict(e, title='Maneta Xiaomi Mi4pro'), dict(good, title='Brake lever Xiaomi Mi4 Pro')) if x[1] == 'model_title'] and not [x for x in product('ru', dict(e, title='Llave Xiaomi mi3'), dict(good, title='Отвёртка Xiaomi Mi 3')) if x[1] == 'model_title']
@@ -375,6 +378,7 @@ def selftest():
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Kit para Mi4 pro &amp;amp; 1x Caja Individual</li></ul>'))}
     assert 'truncated_li' in {x[1] for x in product('cs', e, dict(good, body_html=good['body_html'] + '<ul><li>Obsahuje: 1x Motor pro &amp;amp; 1x Krabice</li></ul>'))}
     assert 'truncated_li' not in {x[1] for x in product('cs', e, dict(good, body_html=good['body_html'] + '<ul><li>Obsahuje: 1x Sada pro Mi4 pro &amp;amp; 1x Krabice</li></ul>'))}
+    assert not [x for x in product('sv', dict(e, title='Motor', body_html='<ul><li>Hasta 2.000 veces</li></ul>'), dict(good, title='Motor', body_html='<ul><li>Upp till 2 000 gånger</li></ul>')) if x[1] in ('bullets_num', 'num_body')]
     assert not [x for x in product('sv', dict(e, title='Motor 2000 W', body_html='<p>Motor 2000 W</p>'), dict(good, title='Motor 2 000 W', body_html='<p>Motor 2 000 W</p>')) if x[1] in ('num_title', 'num_body')]
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Kit KuKirin G3 Pro &amp;amp; 1x Caja</li></ul>'))}
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para Ecoxtrem &amp;amp; 1x Caja Individual</li></ul>'))}
