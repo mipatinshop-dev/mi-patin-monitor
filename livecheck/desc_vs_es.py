@@ -49,6 +49,20 @@ def pairs(t):
         n = norm_num(m.group(1)); lim = {'v': 200, 'w': 20000, 'ah': 200, 'wh': 20000}.get(k, 10**9)
         if float(n) <= lim and not (k == 'v' and re.search(r'(?i)\d\s*v\b(?!olt)', m.group(0)) and _GP): out.add((n, k))
     return out
+_LAB = lambda t: bool(re.match(r'^[^:<>\d]{3,25}:\s', t))
+def bullet_stale(a, b):
+    """old bullet of a previous product version: the translated li (not one of the last two) has a «Label: » where the ES li at the same index has none."""
+    return [('A', 'li_stale', 'body', f'bullet {k+1}: {y[:60]}') for k, (x, y) in enumerate(zip(a, b)) if k < len(a) - 2 and _LAB(y) and not _LAB(x)][:1]
+_MT = lambda t: collections.Counter(w.lower() for w in re.findall(r'(?<![A-Za-z0-9])(?:[A-Z][A-Za-z0-9]{2,}|[A-Za-z]*\d[A-Za-z0-9]*)', t.replace('&amp;', '')))
+def compat_extra(a, b):
+    """«Compatible» bullet: a model token appears more often in the translation than in the ES list (models added from a stale list)."""
+    out = []
+    for x, y in zip(a, b):
+        if not re.match(r'(?i)compatible', x): continue
+        ex, ty = _MT(x), _MT(y)
+        more = sorted(t for t in ty if ty[t] > ex[t] and ex[t] >= 1 and len(t) >= 3)
+        if more: out.append(('A', 'compat_models_extra', 'body', f'models added vs ES: {more[:6]} | {y[:60]}')); break
+    return out
 def lis_p(h): return [txt(x) for x in re.findall(r'<p[^>]*>(.*?)</p>', h or '', re.S)]
 def lis(h): return [txt(x) for x in re.findall(r'<li[^>]*>(.*?)</li>', h or '', re.S)]
 BRANDS = 'xiaomi ninebot segway kaabo kugoo vsett dualtron cecotec smartgyro navee niu zero inokim minimotors kukirin ewheel pure apollo wispeed nami eu es mi mijia lidl ducati fiido'.split()
@@ -199,6 +213,7 @@ def product(l, e, p):
             for i, (x, y) in enumerate(zip(a, b)):
                 mi, ex = cmp_numbers(numset(x), numset(y), l, False)
                 if mi or ex: R.append(('A', 'bullets_num', 'body', f'bullet {i+1}: missing {mi} extra {ex} | {y[:60]}')); break
+            R += bullet_stale(a, b) + compat_extra(a, b)
     # sides
     for s in check_side(l, et, bt): R.append(('A', 'side_title', 'title', f'{s}: {bt[:70]}'))
     if etx and btx and len(etx) > 40:
@@ -382,6 +397,12 @@ def selftest():
     assert not [x for x in product('de', dict(e, title='Neumático 80/65-6', body_html='<p>Cubierta de medida 80/65-6 válida para vehículos.</p>'), dict(good, title='Reifen 80/65-6', body_html='<p>Reifen 80/65-6 für Fahrzeuge.</p>')) if x[1] == 'unit']
     assert not [x for x in product('fr', dict(e, title='Junta 20M - 80mm', body_html='<p>x</p>'), dict(good, title='Joint 20x80mm', body_html='<p>x</p>')) if x[1] == 'unit'] and [x for x in product('fr', dict(e, title='Junta 20M - 80mm', body_html='<p>x</p>'), dict(good, title='Joint 20x60mm', body_html='<p>x</p>')) if x[1] == 'unit']
     assert not [x for x in product('nl', dict(e, title='Display Niu KQi300P (DE)'), dict(good, title='Display Niu KQi300P (DE)')) if x[1] == 'untranslated']
+    es_l = '<ul><li>Seguro: a</li><li>Absorbe golpes</li><li>Compatible: SmartGyro Crossover Dual Pro, Rockway V2.0, SpeedWay PRO.</li><li>Incluye: 1x Kit</li></ul>'
+    ok_l = '<ul><li>Safe: a</li><li>Absorbs shocks</li><li>Compatible: SmartGyro Crossover Dual Pro, Rockway V2.0, SpeedWay PRO.</li><li>Includes: 1x Kit</li></ul>'
+    kk = lambda h: {x[1] for x in product('en', dict(e, title='Kit', body_html=es_l), dict(good, title='Kit', body_html=h))}
+    assert not ({'li_stale', 'compat_models_extra'} & kk(ok_l))
+    assert 'li_stale' in kk(ok_l.replace('<li>Absorbs shocks</li>', '<li>Durable: shocks</li>'))
+    assert 'compat_models_extra' in kk(ok_l.replace('Rockway V2.0,', 'Rockway, Rockway V2.0, Crossover Dual,'))
     assert not [x for x in product('sv', dict(e, title='Motor 2000 W', body_html='<p>Motor 2000 W</p>'), dict(good, title='Motor 2 000 W', body_html='<p>Motor 2 000 W</p>')) if x[1] in ('num_title', 'num_body')]
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Kit KuKirin G3 Pro &amp;amp; 1x Caja</li></ul>'))}
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para Ecoxtrem &amp;amp; 1x Caja Individual</li></ul>'))}
