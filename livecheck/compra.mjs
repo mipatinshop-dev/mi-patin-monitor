@@ -24,7 +24,7 @@ const LONG = process.env.LONG || 'accesorios-para-ensamblaje-de-bateria-terram-r
 const CHECKOUT = process.env.CHECKOUT === '1';
 const OUT = process.argv[2] || 'livecheck-out';
 // los 24 países con envío (regla T11; cambiar junto con los mercados de Shopify y journey.mjs)
-const COUNTRIES = 'AT BE BG CH CY CZ DE ES FI FR GR HR HU IE IT LU MA MT NL PL PT RO SE TR'.split(' ');
+const COUNTRIES = 'AT BE BG CH CY CZ DE EE ES FI FR GR HR HU IE IT LT LU LV MA MK MT NL PL PT RO RS SE SK TR'.split(' ');
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const money = (cents) => { const s = (cents / 100).toFixed(2); return [s, s.replace('.', ','), s.replace(/\.00$/, ''), s.replace('.', ',').replace(/,00$/, '')]; };
 const norm = (t) => String(t || '').replace(/[\u00a0\u202f\u2009\s.]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫', ',');
