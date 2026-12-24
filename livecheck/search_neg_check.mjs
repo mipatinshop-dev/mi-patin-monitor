@@ -1,0 +1,22 @@
+import { chromium } from 'playwright';
+const EXP={"ar": ["لا توجد نتائج لبحثك. منتجات أخرى من المتجر:", "اختر طراز السكوتر الخاص بك وسترى قطع الغيار المتوافقة"], "bg": ["Няма резултати за вашето търсене. Други продукти от магазина:", "Изберете модела на тротинетката си и ще видите съвместимите резервни части"], "cs": ["Pro vaše hledání nic nenalezeno. Další produkty z obchodu:", "Vyberte model své koloběžky a uvidíte kompatibilní náhradní díly"], "de": ["Keine Ergebnisse für deine Suche. Weitere Produkte aus dem Shop:", "Wähle das Modell deines Rollers und du siehst die passenden Ersatzteile"], "el": ["Δεν βρέθηκαν αποτελέσματα για την αναζήτησή σας. Άλλα προϊόντα του καταστήματος:", "Επιλέξτε το μοντέλο του πατινιού σας και θα δείτε τα συμβατά ανταλλακτικά"], "en": ["No results for your search. Other products from the shop:", "Choose your scooter model and you will see the compatible parts"], "fr": ["Aucun résultat pour votre recherche. Autres produits de la boutique :", "Choisissez le modèle de votre trottinette pour voir les pièces compatibles"], "hr": ["Nema rezultata za vaše pretraživanje. Ostali proizvodi iz trgovine:", "Odaberite model svog romobila i vidjet ćete kompatibilne dijelove"], "hu": ["Nincs találat a keresésre. A bolt egyéb termékei:", "Válaszd ki a rollered modelljét, és megjelennek a kompatibilis alkatrészek"], "it": ["Nessun risultato per la tua ricerca. Altri prodotti del negozio:", "Scegli il modello del tuo monopattino e vedrai i ricambi compatibili"], "nb": ["Ingen treff på søket ditt. Andre produkter fra butikken:", "Velg modellen på sparkesykkelen din, så ser du de kompatible delene"], "nl": ["Geen resultaten voor je zoekopdracht. Andere producten uit de winkel:", "Kies het model van je step en je ziet de passende onderdelen"], "pl": ["Brak wyników dla Twojego wyszukiwania. Inne produkty ze sklepu:", "Wybierz model swojej hulajnogi, a zobaczysz kompatybilne części"], "pt-PT": ["Sem resultados para a sua pesquisa. Outros produtos da loja:", "Escolha o modelo da sua trotinete e verá as peças compatíveis"], "ro": ["Niciun rezultat pentru căutarea ta. Alte produse din magazin:", "Alege modelul trotinetei tale și vei vedea piesele compatibile"], "ru": ["По вашему запросу ничего не найдено. Другие товары магазина:", "Выберите модель самоката, и вы увидите совместимые запчасти"], "sv": ["Inga resultat för din sökning. Andra produkter i butiken:", "Välj modell på din sparkcykel så ser du de kompatibla delarna"], "tr": ["Aramanız için sonuç bulunamadı. Mağazadaki diğer ürünler:", "Scooter modelinizi seçin, uyumlu parçaları görün"], "uk": ["За вашим запитом нічого не знайдено. Інші товари магазину:", "Оберіть модель самоката, і ви побачите сумісні запчастини"], "es": ["Sin resultados para tu búsqueda. Otros productos de la tienda:", "Elige el modelo de tu patinete y verás los recambios compatibles"]};
+export function judge(loc,text){const e=EXP[loc]; const p=[]; if(!text.includes(e[0].replace(/:$/,'').trim()) ) p.push('heading missing/not translated'); if(!text.includes(e[1])) p.push('model hint missing/not translated'); return p;}
+if(process.argv[2]==='--selftest'){
+  const good=EXP.de.join(' '); const bad=EXP.es.join(' ');
+  const a=judge('de',good).length===0, b=judge('de',bad).length>0, c=judge('es','x').length>0;
+  console.log(a&&b&&c?'selftest OK (bad fails, good passes)':'selftest FAIL'); process.exit(a&&b&&c?0:1);
+}
+const base=process.argv[2], theme=process.argv[3]; const tp=theme?'preview_theme_id='+theme:'';
+const b=await chromium.launch(); const probs=[];
+for(const [w,h] of [[390,800],[1280,900]]){
+ const pg=await (await b.newContext({viewport:{width:w,height:h}})).newPage();
+ if(theme){await pg.goto(base+'/?'+tp,{waitUntil:'domcontentloaded'}); try{await pg.getByRole('button',{name:/Rechaz|Reject|Ablehn|Refus|Rifiut/i}).click({timeout:3000});}catch(e){}}
+ for(const loc of Object.keys(EXP)){
+  const pre=loc==='es'?'':'/'+(loc==='pt-PT'?'pt':loc);
+  await pg.goto(`${base}${pre}/search?q=qzxjvkw&type=product${tp?'&'+tp:''}`,{waitUntil:'load',timeout:60000}).catch(()=>{}); await pg.waitForTimeout(1500);
+  const t=await pg.evaluate(()=>document.body.innerText); const pr=judge(loc,t);
+  const ov=await pg.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); if(ov)pr.push('horizontal overflow');
+  console.log(loc,w,pr.length?'FAIL '+pr.join(';'):'OK'); pr.forEach(x=>probs.push(`${loc} ${w}px: ${x}`));
+ }
+}
+await b.close(); console.log('search_neg:',probs.length,'problems'); probs.forEach(x=>console.log('  '+x)); process.exit(probs.length?1:0);
