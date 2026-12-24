@@ -37,7 +37,7 @@ if (process.env.ALIGN_SELFTEST) {   // offline: bad samples must be reported, go
     ['bad: chips touching the edge of a coloured box', await edgeN(`<div class="mp-gx" style="background:#eee;width:300px">${chips}</div>`) > 0 ? 1 : 0, 1]];
   const bordN = async html => { const pg = await browser.newPage(); await pg.setContent(`<html dir="rtl"><body><main>${html}</main></body></html>`);
     const r = (await pg.evaluate(audit, SKIP.source)).filter(x => /bordes izquierdos/.test(x)); await pg.close(); return r.length; };
-  const wrapT = '<div class="product-card" style="width:150px"><p style="margin:0">شاحن <bdi>36 V</bdi> <bdi>2 A</bdi> خرج <bdi>42 V</bdi> <bdi>2.1mm</bdi> <bdi>DC 5.5x2.1</bdi></p></div>';
+  const wrapT = '<div class="product-card" style="width:100px"><h3 style="margin:0;width:80px">شاحن <bdi dir="ltr">36 V</bdi> <bdi dir="ltr">2 A</bdi> (خرج <bdi dir="ltr">42 V</bdi> <bdi dir="ltr">2 A</bdi>) DC 5.5x2.1</h3></div>';
   const bord = [
     ['good: inline bdi fragments of one wrapped title (rtl)', await bordN(wrapT), 0],
     ['bad: stacked blocks in a card with different edges (rtl)', await bordN('<div class="product-card" style="width:300px"><div style="width:100px;margin-right:0">A</div><div style="width:100px;margin-right:12px">B</div></div>'), 1]];
