@@ -44,7 +44,7 @@ if [ ! -d "$NM/node_modules/lighthouse" ] || [ ! -d "$NM/node_modules/pixelmatch
 fi
 ln -sfn "$G/playwright" "$NM/node_modules/playwright"   # after npm i (npm removes unknown links)
 ln -sfn "$NM/node_modules" "$W/node_modules"
-cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/catalog_titles.py "$HERE"/catalog_terms.py "$HERE"/catalog_terms_tfix.py "$HERE"/gloss_check.py "$HERE"/gloss_keep.json "$HERE"/gloss_all.json "$HERE"/gloss_ok.json "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/ao_checks.mjs "$HERE"/ar_equip_check.py "$HERE"/at_merchant_check.py "$HERE"/garantia_check.py "$HERE"/units_check.py "$HERE"/wide_check.mjs "$HERE"/pagination_check.mjs "$HERE"/phone_pattern_check.mjs "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/familias_palabras.json "$HERE"/familias_muestras.json "$HERE"/reviews.mjs "$HERE"/mp_net.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$HERE"/compra.mjs "$HERE"/envio_paises.py "$HERE"/filtros.py "$W/"
+cp "$HERE"/check.py "$HERE"/structure.py "$HERE"/layout.mjs "$HERE"/align.mjs "$HERE"/visual.mjs "$HERE"/console.mjs "$HERE"/i18n.mjs "$HERE"/speed.mjs "$HERE"/seo.py "$HERE"/journey.mjs "$HERE"/pais.py "$HERE"/normativa.json "$HERE"/regress.py "$HERE"/seo_guard.py "$HERE"/seo_guard_pins.json "$HERE"/kit.mjs "$HERE"/lcp_check.mjs "$HERE"/logo_tag.mjs "$HERE"/gpsr_check.py "$HERE"/catalog_i18n.py "$HERE"/catalog_titles.py "$HERE"/catalog_terms.py "$HERE"/catalog_terms_tfix.py "$HERE"/gloss_check.py "$HERE"/gloss_keep.json "$HERE"/gloss_all.json "$HERE"/gloss_ok.json "$HERE"/phone_check.py "$HERE"/laborables_check.py "$HERE"/aj_fixes.mjs "$HERE"/spec_es_check.py "$HERE"/search_voltage_check.py "$HERE"/an_checks.mjs "$HERE"/logo_min.mjs "$HERE"/ao_checks.mjs "$HERE"/ar_equip_check.py "$HERE"/at_merchant_check.py "$HERE"/garantia_check.py "$HERE"/units_check.py "$HERE"/wide_check.mjs "$HERE"/pagination_check.mjs "$HERE"/phone_pattern_check.mjs "$HERE"/verstka_base.py "$HERE"/vacios.mjs "$HERE"/menu.py "$HERE"/menu_aprobado.json "$HERE"/familias.py "$HERE"/ag_checks.py "$HERE"/falsos_amigos.json "$HERE"/familias_palabras.json "$HERE"/familias_muestras.json "$HERE"/reviews.mjs "$HERE"/mp_net.mjs "$HERE"/spacing.mjs "$HERE"/liquid_errors.mjs "$HERE"/chg_langs.mjs "$HERE"/handles_logic.py "$HERE"/handles_gate.py "$HERE"/handles_verify.py "$HERE"/compra.mjs "$HERE"/envio_paises.py "$HERE"/filtros.py "$W/"
 export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 # 21.12: every browser script gets its shop pages through mp_net.mjs (Node fetches them, paced and with retries): headless
 # Chromium asking the shop directly is answered with Cloudflare's challenge / HTTP 429 after a few pages, which made about
@@ -255,21 +255,21 @@ probs += [f"layout_qa: {l}" for l in lines("layout_qa.txt", None) if re.match(r"
 rj = os.path.join(out, "verstka", "results.json")
 if os.path.exists(rj):
     norm = lambda x: re.sub(r'#[\w-]*__|#product-card[\w-]*|#shopify-block-[\w-]*', '', x or '')
-    grp = {}
+    sys.path.insert(0, os.getcwd()); import verstka_base
     for r in json.load(open(rj)):
         if r.get("error"): probs.append(f"verstka: {r['type']} {r['lang']} {r['width']}: {r['error']}")
         s2 = r.get("res") or {}
         if (s2.get("hscroll") or 0) > 1: probs.append(f"verstka: {r['type']} {r['lang']} {r['width']}: desplazamiento horizontal {s2['hscroll']}px")
-        for k in ("offscreen", "edge", "overlap", "clipped", "empty", "brokenImg", "screenEdge", "innerScroll"):
-            for e in s2.get(k) or []:
-                sel = norm(e.get("box") or e.get("sel") or e.get("a"))
-                # errors: things a visitor sees broken; the rest (text near screen edge, inner scrollers, empty wrappers,
-                # text inside a closed <details>) = notes, they were mostly by design on 17.12
-                hard = k in ("offscreen", "overlap", "brokenImg") or (k == "clipped" and "details" not in sel)
-                key = (hard, k, r["type"], r["width"], sel[-90:])
-                g = grp.setdefault(key, [0, f"{r['lang']}: {str(e.get('text') or e.get('at') or e.get('src') or '')[:60]}"]); g[0] += 1
-    for (hard, k, t, w, sel), (n, ex) in sorted(grp.items()):
+    # errors: things a visitor sees broken; the rest (text near screen edge, inner scrollers, empty wrappers, text inside a
+    # closed <details>) = notes. 24.12: what the LIVE theme shows identically (baseline run VERSTKA_BASE=<gate dir of the live
+    # theme>) is a note «igual que en vivo», not a problem of this copy; anything the baseline does not have stays a problem.
+    grp = verstka_base.collect(rj); bj = os.path.join(os.environ.get("VERSTKA_BASE", ""), "verstka", "results.json")
+    base = verstka_base.collect(bj) if os.environ.get("VERSTKA_BASE") and os.path.exists(bj) else None
+    new, same = verstka_base.split(grp, base)
+    for (hard, k, t, w, sel), (n, ex) in sorted(new.items()):
         (probs if hard else notes).append(f"verstka: {k} {t} {w}px ×{n}: {sel} ({ex})")
+    for (hard, k, t, w, sel), (n, ex) in sorted(same.items()):
+        notes.append(f"verstka (igual que en vivo): {k} {t} {w}px ×{n}: {sel} ({ex})")
 elif not only or "verstka" in only:
     probs.append("verstka: no se ejecutó")
 for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layout", "console", "i18n", "speed", "seo", "journey", "pais", "regress", "seo_guard", "seo_ref", "vacios", "pagination", "phone_pattern", "menu", "familias", "reviews", "spacing", "ag_checks", "liquid_errors", "chg_langs", "handles_logic", "handles_urls", "logo_tag", "gpsr", "catalog_i18n", "catalog_titles", "catalog_terms", "phone", "laborables", "aj_fixes", "spec_es", "search_voltage", "an_checks", "logo_min", "ao_checks", "ar_equip", "at_merchant", "garantia", "units", "wide", "lcp", "compra", "envio_paises", "filtros") + (("kit", "kitreg") if os.environ.get("GATE_KIT") == "1" else ()):
