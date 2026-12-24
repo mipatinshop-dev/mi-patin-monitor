@@ -20,7 +20,7 @@ SCRIPT = {'ru': r'[а-яё]', 'uk': r'[а-яіїєґ]', 'bg': r'[а-я]', 'el': 
 # unit aliases (canonical -> regex alternatives, longest first)
 U = {'wh': r'Wh|Втг|Вт ?г\b|Вт·?год|Вт\*год|Вт ?· ?год|Вт·?ч|Вт\*ч|واط ?ساعة|واط/ساعة', 'w': r'W|Вт|واط|وات|watt?s?|βατ', 'ah': r'Ah|A ?في ?الساعة|А ?в ?час|А·?год|Агод|А\*год|أمبير في الساعة|А·?ч|А\*ч|Ач|А⋅ч|أمبير ?ساعة|أمبير/ساعة|Αh', 'v': r'V|В|فولت|فلت|volt|βολτ', 'mm': r'mm|мм|مم|ملم|ملّم|χιλ\.?', 'cm': r'cm|см|سم|εκ\.?', 'kmh': r'km ?/ ?(?:saat|س)|km ?/ ?(?:h|sa|s|ó|godz|hod|tim|t|ora|ore|u|uur)\b|км ?/ ?час|χλμ ?/ ?ώρα|km ?/ ?h|km/u|км ?/ ?ч|км ?/ ?год|كم ?/ ?س|χλμ ?/ ?ώ|kph|km h-1|km ?/ ?ساعة|كم ?/ ?ساعة|كم/س', 'km': r'km|км|كم|χλμ\.?', 'kg': r'kg|кг|كغ|كجم|كلغ|χλγ\.?|κιλά', 'in': r'"|″|”|inch(?:es)?|zoll|pouces?|pollici|polegadas?|cali|palců|hüvelyk|inç|дюйм\w*|цол\w*|ιντσ\w*|بوصة|tum|tommer?|inci|inčа?|inča|colii|inches|coli|\u2033'}
 UNITS = '|'.join(f'(?P<{k}>{v})' for k, v in U.items())
-PAIR = re.compile(r'(?<![\d.,A-Za-z])(\d+(?:[.,]\d+)?)\s*-?\s*(?:' + UNITS + r')(?![A-Za-zА-Яа-яёЁ\u0620-\u064a])', re.I)
+PAIR = re.compile(r'(?:(?<![\d.,A-Za-z])|(?<=[xX×]))(\d+(?:[.,]\d+)?)\s*-?\s*(?:' + UNITS + r')(?![A-Za-zÀ-ɏА-Яа-яёЁ\u0620-\u064a])', re.I)
 ARD = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
 def norm_num(s):
     s = s.translate(ARD)
@@ -162,7 +162,7 @@ def product(l, e, p):
     # empty / truncated / untranslated / junk
     if len(bt.strip()) < 6: R.append(('A', 'empty', 'title', f'«{bt}»'))
     if etx and not btx: R.append(('A', 'empty', 'body', 'description empty, ES has text'))
-    if bt.strip() and bt.strip() == et.strip() and len(re.findall(r'\b(trasero|trasera|delantero|delantera|cargador|rueda|cámara|freno|pastilla|neumático|llave|candado|casco)\b' if l in ('pt', 'it', 'ro', 'fr') else r'\b(de|para|con|del|y|trasero|trasera|delantero|delantera|cargador|rueda|cámara|freno|pastilla|neumático|llave|candado|casco)\b', et.lower())) >= 1 and l != 'es': R.append(('A', 'untranslated', 'title', bt[:70]))
+    if bt.strip() and bt.strip() == et.strip() and len(re.findall(r'\b(trasero|trasera|delantero|delantera|cargador|rueda|cámara|freno|pastilla|neumático|llave|candado|casco)\b' if l in ('pt', 'it', 'ro', 'fr') else r'\b(de|para|con|del|y|trasero|trasera|delantero|delantera|cargador|rueda|cámara|freno|pastilla|neumático|llave|candado|casco)\b', re.sub(r'\([A-Z]{2,3}\)', '', et).lower())) >= 1 and l != 'es': R.append(('A', 'untranslated', 'title', bt[:70]))
     if btx and etx == btx and len(btx) > 60: R.append(('A', 'untranslated', 'body', btx[:70]))
     if etx and btx and len(etx) > 80:
         lp = lambda h: (lis_p(h) or [txt(h)])[-1]
@@ -172,7 +172,7 @@ def product(l, e, p):
     if re.search(r'[\s\-/,(]$', bt) and not re.search(r'[\s\-/,(]$', et): R.append(('A', 'truncated', 'title', bt[-30:]))
     if l in SCRIPT:
         n = len(re.findall(SCRIPT[l], bt.lower())); 
-        if len(et) > 14 and n == 0 and re.search(r'\b(de|para|con|del|y|trasero|trasera|delantero|delantera|cargador|rueda|cámara|freno|batería|casco|candado|llave|negro|blanco|funda|soporte)\b', et.lower()): R.append(('A', 'untranslated', 'title', 'no ' + l + ' letters: ' + bt[:60]))
+        if len(et) > 14 and n == 0 and re.search(r'\b(de|para|con|del|y|trasero|trasera|delantero|delantera|cargador|rueda|cámara|freno|batería|casco|candado|llave|negro|blanco|funda|soporte)\b', re.sub(r'\([A-Z]{2,3}\)', '', et).lower()): R.append(('A', 'untranslated', 'title', 'no ' + l + ' letters: ' + bt[:60]))
     elif re.search(r'[а-яё\u0370-\u03ff\u0600-\u06ff]', bt.lower() + btx.lower()): R.append(('A', 'junk', 'title/body', 'foreign alphabet'))
     # Spanish words
     w = spanish(bt, l, et, 2)
@@ -379,6 +379,9 @@ def selftest():
     assert 'truncated_li' in {x[1] for x in product('cs', e, dict(good, body_html=good['body_html'] + '<ul><li>Obsahuje: 1x Motor pro &amp;amp; 1x Krabice</li></ul>'))}
     assert 'truncated_li' not in {x[1] for x in product('cs', e, dict(good, body_html=good['body_html'] + '<ul><li>Obsahuje: 1x Sada pro Mi4 pro &amp;amp; 1x Krabice</li></ul>'))}
     assert not [x for x in product('sv', dict(e, title='Motor', body_html='<ul><li>Hasta 2.000 veces</li></ul>'), dict(good, title='Motor', body_html='<ul><li>Upp till 2 000 gånger</li></ul>')) if x[1] in ('bullets_num', 'num_body')]
+    assert not [x for x in product('de', dict(e, title='Neumático 80/65-6', body_html='<p>Cubierta de medida 80/65-6 válida para vehículos.</p>'), dict(good, title='Reifen 80/65-6', body_html='<p>Reifen 80/65-6 für Fahrzeuge.</p>')) if x[1] == 'unit']
+    assert not [x for x in product('fr', dict(e, title='Junta 20M - 80mm', body_html='<p>x</p>'), dict(good, title='Joint 20x80mm', body_html='<p>x</p>')) if x[1] == 'unit'] and [x for x in product('fr', dict(e, title='Junta 20M - 80mm', body_html='<p>x</p>'), dict(good, title='Joint 20x60mm', body_html='<p>x</p>')) if x[1] == 'unit']
+    assert not [x for x in product('nl', dict(e, title='Display Niu KQi300P (DE)'), dict(good, title='Display Niu KQi300P (DE)')) if x[1] == 'untranslated']
     assert not [x for x in product('sv', dict(e, title='Motor 2000 W', body_html='<p>Motor 2000 W</p>'), dict(good, title='Motor 2 000 W', body_html='<p>Motor 2 000 W</p>')) if x[1] in ('num_title', 'num_body')]
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Kit KuKirin G3 Pro &amp;amp; 1x Caja</li></ul>'))}
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para Ecoxtrem &amp;amp; 1x Caja Individual</li></ul>'))}
