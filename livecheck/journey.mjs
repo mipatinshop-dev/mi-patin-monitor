@@ -13,7 +13,7 @@ const BASE = process.env.STORE || 'https://tienda.mi-patin.es';
 const PRODUCT = process.env.PRODUCT || 'cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi';
 const LOCALES = (process.env.LOCALES || 'es,en,de,fr,ru,ar').split(',');
 // the 24 countries open for shipping (rule T11; update together with the Shopify markets)
-const COUNTRIES = 'AT BE BG CH CY CZ DE ES FI FR GR HR HU IE IT LU MA MT NL PL PT RO SE TR'.split(' ');
+const COUNTRIES = 'AT BE BG CH CY CZ DE EE ES FI FR GR HR HU IE IT LT LU LV MA MK MT NL PL PT RO RS SE SK TR'.split(' ');
 // [country, zip, city, province text or '', expected text in shipping methods ('' = no method must be offered)]
 const ADDRESSES = [['ES', '28001', 'Madrid', 'Madrid', '3,95'], ['ES', '35001', 'Las Palmas', 'Las Palmas', ''],
   ['FR', '75001', 'Paris', '', '4,95'], ['CH', '8001', 'Zurich', '', '9,95']];
