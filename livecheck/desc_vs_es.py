@@ -200,7 +200,9 @@ def product(l, e, p):
     mb_extra = {t for t in mb_extra if not any(x.startswith(t) or t.startswith(x) for x in mtoks(etx + ' ' + et))}
     if mb_extra and btx and etx: R.append(('A', 'model_extra_body', 'body', f'models not in ES text: {sorted(mb_extra)[:5]}'))
     lab = [re.split(r'[:：]', x, 1)[0].strip().lower() for x in lis(p['body_html'] or '') if re.search(r'[:：]', x[:40])]
-    dl = {x for x in lab if lab.count(x) > 1 and len(x) > 2}
+    elab = [re.split(r'[:：]', x, 1)[0].strip().lower() for x in lis(e['body_html'] or '') if re.search(r'[:：]', x[:40])]
+    dl = {x for x in lab if lab.count(x) > 1 and len(x) > 2} if len(lab) > len(set(lab)) and (len(lab) - len(set(lab))) > (len(elab) - len(set(elab))) else set()
+    if lis(e['body_html'] or '') and not lis(p['body_html'] or '') and (p['body_html'] or '').strip(): R.append(('A', 'no_ul', 'body', f'ES has {len(lis(e["body_html"]))} bullets, {l} has none'))
     if dl: R.append(('A', 'bullets_dup', 'body', f'repeated bullet labels: {sorted(dl)[:3]}'))
     # lengths
     if len(et) > 8 and not (0.35 <= len(bt) / len(et) <= 2.0 if len(et) > 14 else len(bt) <= 3 * len(et) + 10): R.append(('B', 'length_title', 'title', f'ES {len(et)} / {l} {len(bt)}: {bt[:60]}'))
@@ -307,6 +309,9 @@ def selftest():
     assert 'model_extra_body' in {x[1] for x in product('ar', dict(e, title='Botonera Ninebot ZT3 Pro', body_html='<p>Botonera compatible con Ninebot ZT3 Pro</p>'), dict(good, title='لوحة Ninebot ZT3 Pro', body_html='<p>متوافق: Ninebot F3 Pro E</p>'))}
     assert 'bullets_dup' in {x[1] for x in product('pl', e, dict(good, body_html=good['body_html'] + '<ul><li>Elastyczna: a</li><li>Elastyczna: b</li></ul>'))}
     assert numset('pastilla RT009 S') == numset('pastilla RT009 S'.replace('RT009', 'RT010')) and '9' not in numset('RT009') and '009' not in numset('RT009')
+    esd = dict(e, body_html=e['body_html'] + '<ul><li>Compatible: a</li><li>Compatible: b</li></ul>')
+    assert 'bullets_dup' not in {x[1] for x in product('pl', esd, dict(good, body_html=good['body_html'] + '<ul><li>Zgodny: a</li><li>Zgodny: b</li></ul>'))}
+    assert 'no_ul' in {x[1] for x in product('de', e, dict(good, body_html='<p>' + txt(good['body_html']) + '</p>'))} and 'no_ul' not in {x[1] for x in product('de', e, good)}
     # ar dual and unit alias; ru unit alias
     ru = dict(id=1, title='Камера задняя Xiaomi KQi2 Pro 36В 10,5 А·ч', body_html='<p>Камера для электросамоката Xiaomi KQi2 Pro 36 В и 10,5 А·ч. Вес 2 кг и 500 Вт. Для ежедневной езды с гарантией.</p><ul><li>Мотор 500 Вт</li><li>Батарея 36 В 10,5 А·ч</li><li>Шина 10 дюймов</li></ul>')
     assert not [x for x in product('ru', e, ru) if x[0] == 'A'], product('ru', e, ru)
