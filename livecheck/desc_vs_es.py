@@ -34,7 +34,7 @@ def numset(t):
     t = re.sub(r'(?<=\d)[\u00a0\u202f](?=\d{3}\b)', '', t.translate(ARD))
     return collections.Counter(norm_num(x) for x in re.findall(r'(?<![A-Za-z]0)(?<![A-Za-z]00)\d+(?:[.,]\d+)*', re.sub(r'(?<=[A-Za-z])0\d+', ' ', t)))
 _GP = False
-_PRE = r'para|for|pour|für|fuer|per|voor|dla|(?-i:pro)|pentru|för|til|για|для|de|con|with|avec|mit|met|y|and|et|und'
+_PRE = r'para|for|pour|für|fuer|per|voor|dla|pentru|för|til|για|для|de|con|with|avec|mit|met|y|and|et|und'
 TRUNC_LI = re.compile(r'(?i)\b(?:' + _PRE + r')\s*(?:&amp;amp;|&amp;|&)\s+\d*x?\s|(?:\b(?:' + _PRE + r')|[,&;:])\s*$|(?:&amp;amp;|&amp;)\s*$')
 _ATT = set()
 GEAR = re.compile(r'(?i)cas{1,2}ett?e|kassette|cassetta|kazet|касс|casete|pi[ñn]on|palanca de cambio|cambio|desviador|velocidades|speed|fach|vitesses|marce|biegów|rychlost|växl|ritm|szintű|transmisi')
@@ -154,6 +154,9 @@ def product(l, e, p):
     global _GP, _ATT; _GP = bool(GEAR.search(e.get('title') or '')); _ATT = {n for n, u in pairs(txt(e['body_html'] or '')) | pairs(txt(p['body_html'] or '')) | pairs(e['title'] or '') | pairs(p['title'] or '')} | set(re.findall(r'(?<![\w.,])(\d+)[ \u00a0]?(?:[AaАаVvВвWw]|Вт|мм|mm|cm|kg|кг)\b', txt(e['body_html'] or '') + ' ' + txt(p['body_html'] or '')))
     """list of (cls, kind, field, msg) for one product in lang l"""
     R = []; et, bt = e['title'], p['title'] or ''; eb, bb = e['body_html'] or '', p['body_html'] or ''
+    _en = set(re.findall(r'\d{4,}', et + ' ' + txt(eb)))   # «2 000» (thousands with a plain space, sv/ru/cs...) = ES «2000»: joined only when ES has exactly that number
+    _th = lambda t: re.sub(r'(?<![\w.,])(\d{1,3}) (\d{3})(?![\d\w])', lambda m: m.group(1) + m.group(2) if (m.group(1) + m.group(2)) in _en else m.group(0), t)
+    if _en: bt, bb = _th(bt), _th(bb); p = dict(p, title=bt, body_html=bb)
     etx, btx = txt(eb), txt(bb)
     # empty / truncated / untranslated / junk
     if len(bt.strip()) < 6: R.append(('A', 'empty', 'title', f'«{bt}»'))
@@ -240,7 +243,7 @@ def product(l, e, p):
     if lis(e['body_html'] or '') and not lis(p['body_html'] or '') and (p['body_html'] or '').strip(): R.append(('A', 'no_ul', 'body', f'ES has {len(lis(e["body_html"]))} bullets, {l} has none'))
     if dl and len(efw) == len(set(efw)): R.append(('B', 'bullets_dup', 'body', f'repeated bullet labels: {sorted(dl)[:3]}'))
     TLI = TRUNC_LI
-    tb_ = [x for x in lis(p['body_html'] or '') if TLI.search(x)]
+    tb_ = [x for x in lis(p['body_html'] or '') if TLI.search(x) or (l in PRO_PREP and re.search(r'(?<![\w\d])(?<!\d )(?-i:pro)\s*(?:&amp;amp;|&amp;|&)\s+\d*x?\s|(?-i:\bpro)\s*$', x) and not re.search(r'(?i:\w*\d\w*|xiaomi|ninebot|niu|kukirin|kugoo|segway|dualtron|cecotec|smartgyro|ecoxtrem|kqi\w*|air|max)\s(?-i:pro)\s*(?:&amp;amp;|&amp;|&|$)', x))]
     if l == 'nl' and re.search(r'(?i)(?:delanter|traser)\w*\s*(?:&amp;amp;|&amp;|&)', e['body_html'] or ''): tb_ = [x for x in tb_ if not re.search(r'(?i)\b(?:voor|achter)\s*(?:&amp;amp;|&amp;|&)', x)]   # nl voor/achter = front/rear
     if tb_ and not [x for x in lis(e['body_html'] or '') if TLI.search(x)]: R.append(('A', 'truncated_li', 'body', tb_[0][:90]))
     # lengths
@@ -306,6 +309,9 @@ def run(snap, langs=LANGS, only=None):
     return out
 import os as _os
 def load_exc():
+    try:   # once the blanket exceptions were migrated into decisions.json (hash memory), the old file no longer hides anything
+        if any(x.get('by') == 'migrated' for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'decisions.json')))): return []
+    except Exception: pass
     p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'desc_exceptions.json')
     try: return json.load(open(p))
     except Exception: return []
@@ -366,6 +372,10 @@ def selftest():
     assert numset('pastilla RT009 S') == numset('pastilla RT009 S'.replace('RT009', 'RT010')) and '9' not in numset('RT009') and '009' not in numset('RT009')
     assert 'no_ul' in {x[1] for x in product('de', e, dict(good, body_html='<p>' + txt(good['body_html']) + '</p>'))} and 'no_ul' not in {x[1] for x in product('de', e, good)}
     assert 'truncated_li' in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para &amp;amp; 1x Caja Individual</li></ul>'))}
+    assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Kit para Mi4 pro &amp;amp; 1x Caja Individual</li></ul>'))}
+    assert 'truncated_li' in {x[1] for x in product('cs', e, dict(good, body_html=good['body_html'] + '<ul><li>Obsahuje: 1x Motor pro &amp;amp; 1x Krabice</li></ul>'))}
+    assert 'truncated_li' not in {x[1] for x in product('cs', e, dict(good, body_html=good['body_html'] + '<ul><li>Obsahuje: 1x Sada pro Mi4 pro &amp;amp; 1x Krabice</li></ul>'))}
+    assert not [x for x in product('sv', dict(e, title='Motor 2000 W', body_html='<p>Motor 2000 W</p>'), dict(good, title='Motor 2 000 W', body_html='<p>Motor 2 000 W</p>')) if x[1] in ('num_title', 'num_body')]
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Kit KuKirin G3 Pro &amp;amp; 1x Caja</li></ul>'))}
     assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para Ecoxtrem &amp;amp; 1x Caja Individual</li></ul>'))}
     eb = dict(e, title='Llanta 6,5" y bisel 52mm'); assert 'unit' not in {x[1] for x in product('en', eb, dict(good, title='Rim 6.5" B52'))}

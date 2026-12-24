@@ -58,6 +58,7 @@ function scan() {   // runs in the page; returns problems of classes 1–3 insid
       if (l.matches('ul, ol') ? l.children.length !== 0 && [...l.children].some(shown) : [...l.children].some(shown)) continue;
       if (l.matches('ul, ol') && l.children.length === 0 && l.getBoundingClientRect().height < 8) continue;
       if (!l.matches('ul, ol') && l.children.length === 0 && l.getBoundingClientRect().height < 30) continue;   // empty flex wrappers of the theme
+      if (!l.matches('ul, ol') && l.children.length === 0 && l.textContent.trim().length > 0) continue;   // 24.12: a heading whose class says «grid» (main-collection-grid__title) is text, not an empty grid
       if (l.matches('ul, ol') || l.getBoundingClientRect().height >= 30) out.push(`lista/rejilla visible sin elementos (${Math.round(l.getBoundingClientRect().height)}px alto): ${nm(l)}`);
     }
     // 2b. a heading whose block has nothing else: no other text, link, picture or control
