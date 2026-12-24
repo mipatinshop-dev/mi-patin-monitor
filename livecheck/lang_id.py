@@ -35,6 +35,7 @@ def detect(text):
     best = max(sc_, key=sc_.get); return best, sc_[best], sc_
 GROUP = {'es': {'es', 'pt'}, 'pt': {'pt', 'es'}, 'nb': {'nb', 'sv'}, 'sv': {'sv', 'nb'}, 'hr': {'hr', 'cs'}, 'cs': {'cs', 'hr'}, 'ru': {'ru'}, 'uk': {'uk'}}
 def wrong_language(expected, text):
+    text = re.sub(r'\S*\d\S*', ' ', text)   # model codes / sizes («Ninebot E22», «12V») say nothing about the language
     got, s, sc = detect(text)
     if got is None or got == 'cyr': return None
     if got not in ('ar', 'el', 'ru', 'uk', 'bg') and len(re.findall(r'[^\W\d_]{3,}', text)) < 30: return None   # short texts (numbers/models) are unreliable
@@ -49,3 +50,10 @@ def wrong_language(expected, text):
     near = {frozenset(p) for p in (('hr', 'cs'), ('pl', 'cs'), ('nb', 'sv'), ('es', 'pt'), ('hr', 'pl'), ('cs', 'hu'))}
     if s >= 0.12 and s >= 2.5 * e and s - e >= (0.14 if frozenset((got, expected)) in near else 0.06): return f'text looks {got} ({s:.2f}), expected {expected} ({e:.2f})'
     return None
+def selftest():
+    tr_models = 'Ninebot E22 E25 E45 için orijinal ön fren balata seti, Ninebot E22/E25/E45 modelleriyle uyumludur ve kolay montaj sağlar. Ninebot E22E E25E 12V 36V'
+    assert wrong_language('tr', tr_models) is None   # model codes must not decide the language (24.12 false alarm «it 0.26»)
+    it = ' '.join(['Questo ricambio originale è compatibile con il monopattino elettrico e garantisce una frenata sicura e stabile per tutti i giorni della settimana'] * 3)
+    assert wrong_language('tr', it)   # real Italian text in a Turkish slot
+    print('selftest OK (bad samples fail, good pass)')
+if __name__ == '__main__' and '--selftest' in __import__('sys').argv: selftest()
