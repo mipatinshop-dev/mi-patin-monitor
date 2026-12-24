@@ -35,7 +35,13 @@ if (process.env.ALIGN_SELFTEST) {   // offline: bad samples must be reported, go
     ['good: chips at the edge of an invisible wrapper (white on white, no border)', await edgeN(`<div class="mp-gx" style="background:#fff;width:300px">${chips}</div>`), 0],
     ['bad: chips touching the border of a bordered box', await edgeN(`<div class="mp-gx" style="border:2px solid #111;width:300px">${chips}</div>`) > 0 ? 1 : 0, 1],
     ['bad: chips touching the edge of a coloured box', await edgeN(`<div class="mp-gx" style="background:#eee;width:300px">${chips}</div>`) > 0 ? 1 : 0, 1]];
-  const res = [...edges,
+  const bordN = async html => { const pg = await browser.newPage(); await pg.setContent(`<html dir="rtl"><body><main>${html}</main></body></html>`);
+    const r = (await pg.evaluate(audit, SKIP.source)).filter(x => /bordes izquierdos/.test(x)); await pg.close(); return r.length; };
+  const wrapT = '<div class="product-card" style="width:150px"><p style="margin:0">شاحن <bdi>36 V</bdi> <bdi>2 A</bdi> خرج <bdi>42 V</bdi> <bdi>2.1mm</bdi> <bdi>DC 5.5x2.1</bdi></p></div>';
+  const bord = [
+    ['good: inline bdi fragments of one wrapped title (rtl)', await bordN(wrapT), 0],
+    ['bad: stacked blocks in a card with different edges (rtl)', await bordN('<div class="product-card" style="width:300px"><div style="width:100px;margin-right:0">A</div><div style="width:100px;margin-right:12px">B</div></div>'), 1]];
+  const res = [...edges, ...bord,
     ['good: rtl bullets with mixed Arabic/Latin text', await st('rtl', '<ul><li>شوكة 60 mm ومخمد صدمات</li><li>Shimano Altus بـ 7 سرعات</li><li>فرامل هيدروليكية وأقراص 180 mm</li></ul>'), 0],
     ['bad: rtl bullet really shifted', await st('rtl', '<ul><li>شوكة 60 mm</li><li style="padding-inline-start:40px">Shimano Altus بـ 7</li></ul>'), 1],
     ['good: ltr bullets', await st('ltr', '<ul><li>Horquilla 60 mm</li><li>Frenos hidráulicos</li></ul>'), 0],
@@ -82,7 +88,9 @@ function audit(SKIPSRC) {
         const d = Math.abs(edge(ra) - edge(rb));
         const wa = ra.width, wb = rb.width, pw = parent.getBoundingClientRect().width;
         const centered = ['center'].includes(getComputedStyle(parent).textAlign) || getComputedStyle(parent).alignItems === 'center' || getComputedStyle(parent).justifyContent === 'center';
-        if (!centered && d > 1.5 && d <= 24 && wa < pw - 2 && wb < pw - 2 && getComputedStyle(parent).display !== 'grid')
+        // 24.12: inline fragments (<bdi>, <span>) of ONE wrapped text line are not stacked rows (ar titles «… 2 A (…) 5.5x2.1mm» wrap on several lines)
+        const inl = getComputedStyle(a).display === 'inline' || getComputedStyle(b).display === 'inline';
+        if (!inl && !centered && d > 1.5 && d <= 24 && wa < pw - 2 && wb < pw - 2 && getComputedStyle(parent).display !== 'grid')
           out.push(`bordes izquierdos distintos ${Math.round(d)}px: ${name(a)} / ${name(b)}`);
       }
     }
