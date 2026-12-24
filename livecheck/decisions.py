@@ -36,10 +36,10 @@ def tier(kind):
 def verdict(idx, kind, pid, lang, field, h):
     d = idx.get((kind, str(pid), lang, field))
     return d['verdict'] if d and d['hash'] == h else None   # None = new or changed since reviewed
-def add(dec, kind, pid, lang, field, h, verdict_, reason, by='', path=None):
+def add(dec, kind, pid, lang, field, h, verdict_, reason, by='', path=None, source=''):
     assert verdict_ in ('false', 'real') and reason
     dec = [d for d in dec if (d['rule'], str(d['id']), d['lang'], d.get('field', '')) != (kind, str(pid), lang, field)]
-    dec.append(dict(rule=kind, id=pid, lang=lang, field=field, hash=h, verdict=verdict_, reason=reason, by=by, date=datetime.date.today().isoformat()))
+    dec.append(dict(rule=kind, id=pid, lang=lang, field=field, hash=h, verdict=verdict_, reason=reason, source=source, by=by, date=datetime.date.today().isoformat()))
     return dec
 def save(dec, path=None): json.dump(dec, open(path or DEC_FILE, 'w'), ensure_ascii=False, indent=0)
 def selftest():
