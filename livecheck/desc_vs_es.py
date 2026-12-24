@@ -14,11 +14,11 @@ Kinds (A = error, must be 0; B = warning, list for review):
 import json, re, sys, os, collections, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # works also under python3 -I
 LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
-FR = {'en': ('front', 'rear|back'), 'pt': ('diant|frontal|frente', 'tras'), 'fr': ('avant', 'arrière'), 'de': ('vorder|vorne|front', 'hinter|hinten|heck|rück'), 'it': ('anterior|davanti', 'posterior|dietro'), 'nl': ('voor', 'achter'), 'el': ('μπροστ|εμπρός|εμπρόσ|πρόσθι', 'πίσω|οπίσθ'), 'hr': ('prednj', 'stražnj'), 'bg': ('предн', 'задн|заден'), 'pl': ('przed|przód', 'tyln|tył'), 'cs': ('předn', 'zadn'), 'hu': ('első|elülső|elöl', 'hátsó|hátul'), 'ro': ('față|faţă|frontal|fata', 'spate|posterior'), 'sv': ('fram|front', 'bak'), 'ru': ('передн', 'задн'), 'uk': ('передн', 'задн'), 'nb': (r'foran|fremre|front|\bfor(?:hjul|gaffel|dekk|brems|lys|skjerm|lykt)|\bforreste', r'\bbak\b|\bbakre|\bbak(?:hjul|gaffel|lys|brems|dekk|skjerm|lykt)'), 'tr': (r'\bön', 'arka'), 'ar': ('أمام|امام|أمامي', 'خلف|خلفي')}
+FR = {'en': ('front', 'rear|back'), 'pt': ('diant|frontal|frente', 'tras'), 'fr': ('avant', 'arrière'), 'de': ('vorder|vorne|front', 'hinter|hinten|heck|rück'), 'it': ('anterior|davanti', 'posterior|dietro'), 'nl': ('voor', 'achter'), 'el': ('μπροστ|εμπρός|εμπρόσ|πρόσθι', 'πίσω|οπίσθ'), 'hr': ('prednj', 'stražnj'), 'bg': ('предн', 'задн|заден'), 'pl': ('przed|przód', 'tyln|tył'), 'cs': ('předn', 'zadn'), 'hu': ('első|elülső|elöl', 'hátsó|hátul'), 'ro': ('față|faţă|frontal|fata', 'spate|posterior'), 'sv': ('fram|front', 'bak'), 'ru': ('передн', 'задн'), 'uk': ('передн', 'задн'), 'nb': (r'foran|fremre|front|\bfor(?:hjul|gaffel|dekk|brems|lys|skjerm|lykt)|\bforreste', r'\bbak\b|\bbakre|\bbak(?:hjul|gaffel|lys|brems|dekk|skjerm|lykt|motor\w*)'), 'tr': (r'\bön', 'arka'), 'ar': ('أمام|امام|أمامي', 'خلف|خلفي')}
 LR = {'en': ('left', 'right'), 'pt': ('esquerd', 'direit'), 'fr': ('gauche', 'droit'), 'de': ('link', 'recht'), 'it': ('sinistr', 'destr'), 'nl': ('link', 'recht'), 'el': ('αριστερ', 'δεξι'), 'hr': ('lijev', 'desn'), 'bg': ('ляв|лев', 'десен|дясн|десн'), 'pl': ('lew', 'praw'), 'cs': ('lev', 'prav'), 'hu': (r'\bbal', 'jobb'), 'ro': ('stâng|stang', 'drept|dreapt'), 'sv': ('vänster', 'höger'), 'ru': ('лев', 'прав'), 'uk': ('лів', 'прав'), 'nb': ('venstre', 'høyre'), 'tr': (r'\bsol', r'\bsağ'), 'ar': ('يسار|أيسر|يسرى|اليسار', 'يمين|أيمن|يمنى|اليمين')}
 SCRIPT = {'ru': r'[а-яё]', 'uk': r'[а-яіїєґ]', 'bg': r'[а-я]', 'el': r'[α-ωά-ώ]', 'ar': r'[\u0600-\u06ff]'}
 # unit aliases (canonical -> regex alternatives, longest first)
-U = {'wh': r'Wh|Вт·?год|Вт\*год|Вт ?· ?год|Вт·?ч|Вт\*ч|واط ?ساعة|واط/ساعة', 'w': r'W|Вт|واط|watt?s?|βατ', 'ah': r'Ah|А·?год|Агод|А\*год|أمبير في الساعة|А·?ч|А\*ч|Ач|А⋅ч|أمبير ?ساعة|أمبير/ساعة|Αh', 'v': r'V|В|فولت|volt|βολτ', 'mm': r'mm|мм|مم|ملم|ملّم|χιλ\.?', 'cm': r'cm|см|سم|εκ\.?', 'kmh': r'km ?/ ?(?:saat|س)|km ?/ ?(?:h|sa|s|ó|godz|hod|tim|t|ora|ore|u|uur)\b|км ?/ ?час|χλμ ?/ ?ώρα|km ?/ ?h|km/u|км ?/ ?ч|км ?/ ?год|كم ?/ ?س|χλμ ?/ ?ώ|kph|km h-1|km ?/ ?ساعة|كم ?/ ?ساعة|كم/س', 'km': r'km|км|كم|χλμ\.?', 'kg': r'kg|кг|كغ|كجم|كلغ|χλγ\.?|κιλά', 'in': r'"|″|”|inch(?:es)?|zoll|pouces?|pollici|polegadas?|cali|palců|hüvelyk|inç|дюйм\w*|цол\w*|ιντσ\w*|بوصة|tum|tommer?|inci|inčа?|inča|colii|inches|coli|\u2033'}
+U = {'wh': r'Wh|Втг|Вт ?г\b|Вт·?год|Вт\*год|Вт ?· ?год|Вт·?ч|Вт\*ч|واط ?ساعة|واط/ساعة', 'w': r'W|Вт|واط|وات|watt?s?|βατ', 'ah': r'Ah|A ?في ?الساعة|А ?в ?час|А·?год|Агод|А\*год|أمبير في الساعة|А·?ч|А\*ч|Ач|А⋅ч|أمبير ?ساعة|أمبير/ساعة|Αh', 'v': r'V|В|فولت|فلت|volt|βολτ', 'mm': r'mm|мм|مم|ملم|ملّم|χιλ\.?', 'cm': r'cm|см|سم|εκ\.?', 'kmh': r'km ?/ ?(?:saat|س)|km ?/ ?(?:h|sa|s|ó|godz|hod|tim|t|ora|ore|u|uur)\b|км ?/ ?час|χλμ ?/ ?ώρα|km ?/ ?h|km/u|км ?/ ?ч|км ?/ ?год|كم ?/ ?س|χλμ ?/ ?ώ|kph|km h-1|km ?/ ?ساعة|كم ?/ ?ساعة|كم/س', 'km': r'km|км|كم|χλμ\.?', 'kg': r'kg|кг|كغ|كجم|كلغ|χλγ\.?|κιλά', 'in': r'"|″|”|inch(?:es)?|zoll|pouces?|pollici|polegadas?|cali|palců|hüvelyk|inç|дюйм\w*|цол\w*|ιντσ\w*|بوصة|tum|tommer?|inci|inčа?|inča|colii|inches|coli|\u2033'}
 UNITS = '|'.join(f'(?P<{k}>{v})' for k, v in U.items())
 PAIR = re.compile(r'(?<![\d.,A-Za-z])(\d+(?:[.,]\d+)?)\s*-?\s*(?:' + UNITS + r')(?![A-Za-zА-Яа-яёЁ\u0620-\u064a])', re.I)
 ARD = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
@@ -34,8 +34,14 @@ def numset(t):
     t = re.sub(r'(?<=\d)[\u00a0\u202f](?=\d{3}\b)', '', t.translate(ARD))
     return collections.Counter(norm_num(x) for x in re.findall(r'(?<![A-Za-z]0)(?<![A-Za-z]00)\d+(?:[.,]\d+)*', re.sub(r'(?<=[A-Za-z])0\d+', ' ', t)))
 _GP = False
+_PRE = r'para|for|pour|für|fuer|per|voor|dla|pro|pentru|för|til|για|для|de|con|with|avec|mit|met|y|and|et|und'
+TRUNC_LI = re.compile(r'(?i)\b(?:' + _PRE + r')\s*(?:&amp;amp;|&amp;|&)\s+\d*x?\s|(?:\b(?:' + _PRE + r')|[,&;:])\s*$|(?:&amp;amp;|&amp;)\s*$')
 _ATT = set()
-GEAR = re.compile(r'(?i)cassette|kassette|cassetta|kazet|касс|casete|pi[ñn]on|palanca de cambio|cambio|desviador|velocidades|speed|fach|vitesses|marce|biegów|rychlost|växl|ritm|szintű|transmisi')
+GEAR = re.compile(r'(?i)casse?tte|kassette|cassetta|kazet|касс|casete|pi[ñn]on|palanca de cambio|cambio|desviador|velocidades|speed|fach|vitesses|marce|biegów|rychlost|växl|ritm|szintű|transmisi')
+def unit_near(n, k, t):
+    """number n is in the text and a unit of kind k follows within 14 chars (ranges «500–800 W», «от 500 до 800 W»)."""
+    t = t.translate(ARD)
+    return bool(re.search(r'(?<![\d.,A-Za-z])' + re.escape(n).replace('\\.', '[.,]') + r'(?![\d])(?:\s*(?:[–\-—/]|до|bis|to|à|až|do|έως|حتى|إلى)\s*\d+(?:[.,]\d+)?)?\D{0,14}?(?:' + U[k] + r')(?![A-Za-zА-Яа-я])', t, re.I)) if k in U else False
 def pairs(t):
     t = re.sub(r'(?<=\d)[\u00a0\u202f](?=\d{3}\b)', '', t.translate(ARD)); out = set()
     for m in PAIR.finditer(t):
@@ -97,6 +103,7 @@ def cmp_numbers(a, b, l, strict):
     if not strict:
         ka = {x for x in ka if x not in ('0', '1', '2')}; kb = {x for x in kb if x not in ('0', '1', '2')}
     _att = _ATT   # numbers written with a unit stay checked
+    if l == 'ar' and strict: ka -= ({str(i) for i in range(13)} - _att); kb -= ({str(i) for i in range(13)} - _att)   # Arabic writes small counts of the title as words («قطعتان»)
     if not strict: ka -= ({str(i) for i in range(13)} - _att); kb -= ({str(i) for i in range(13)} - _att)   # counts up to 12 in prose may be written as words («siete velocidades», «tres hilos»); sizes/units are checked as pairs
     if l == 'ar': ka -= ({str(i) for i in range(13)} - _att); kb -= ({str(i) for i in range(13)} - _att)   # Arabic writes counts up to 12 as words («أربعة»)
     return sorted(ka - kb), sorted(kb - ka)
@@ -144,7 +151,7 @@ def extra(l, e, p, et, bt, etx, btx):
     return R
 SCRIPT_L = {'ru', 'uk', 'bg', 'el', 'ar'}
 def product(l, e, p):
-    global _GP, _ATT; _GP = bool(GEAR.search(e.get('title') or '')); _ATT = {n for n, u in pairs(txt(e['body_html'] or '')) | pairs(txt(p['body_html'] or '')) | pairs(e['title'] or '') | pairs(p['title'] or '')} | set(re.findall(r'(?<![\w.,])(\d+)[ \u00a0]?[A-Za-zА-Яа-я]{1,3}\b', txt(e['body_html'] or '') + ' ' + txt(p['body_html'] or '')))
+    global _GP, _ATT; _GP = bool(GEAR.search(e.get('title') or '')); _ATT = {n for n, u in pairs(txt(e['body_html'] or '')) | pairs(txt(p['body_html'] or '')) | pairs(e['title'] or '') | pairs(p['title'] or '')} | set(re.findall(r'(?<![\w.,])(\d+)[ \u00a0]?(?:[AaАаVvВвWw]|Вт|мм|mm|cm|kg|кг)\b', txt(e['body_html'] or '') + ' ' + txt(p['body_html'] or '')))
     """list of (cls, kind, field, msg) for one product in lang l"""
     R = []; et, bt = e['title'], p['title'] or ''; eb, bb = e['body_html'] or '', p['body_html'] or ''
     etx, btx = txt(eb), txt(bb)
@@ -176,9 +183,9 @@ def product(l, e, p):
         mi, ex = cmp_numbers(numset(etx), numset(btx), l, False)
         if l == 'ar': mi = [x for x in mi if not (x.isdigit() and int(x) <= 12)]   # Arabic writes small counts as words («أربعة»)
         if mi or ex: R.append(('A', 'num_body', 'body', f'missing {mi[:8]} extra {ex[:8]}'))
-        _nb = numset(btx); _pb = {n for n, u in pairs(btx)}; miss = sorted(x for x in pairs(etx) - pairs(btx) if not (x[1] == 'in' and x[0] in _nb and x[0] not in _pb))   # inch sign may be dropped; number present without its unit sign (6.5 vs 6,5") = not a lost fact
+        _nb = numset(btx); _pb = {n for n, u in pairs(btx)}; miss = sorted(x for x in pairs(etx) - pairs(btx) if not unit_near(x[0], x[1], btx) and not (x[1] == 'mm' and re.search(r'(?i)\bB' + re.escape(x[0]) + r'\b', btx + ' ' + bt)) and not (x[1] == 'in' and x[0] in _nb and x[0] not in _pb))   # inch sign may be dropped; number present without its unit sign (6.5 vs 6,5") = not a lost fact
         if miss: R.append(('A', 'unit', 'body', 'ES pairs missing: ' + ' '.join(f'{n}{u}' for n, u in miss[:8])))
-    _nt = numset(bt); _pt = {n for n, u in pairs(bt)}; mp = sorted(x for x in pairs(et) - pairs(bt) if not (x[1] == 'in' and x[0] in _nt and x[0] not in _pt))
+    _nt = numset(bt); _pt = {n for n, u in pairs(bt)}; mp = sorted(x for x in pairs(et) - pairs(bt) if not unit_near(x[0], x[1], bt) and not (x[1] == 'mm' and re.search(r'(?i)\bB' + re.escape(x[0]) + r'\b', bt)) and not (x[1] == 'in' and x[0] in _nt and x[0] not in _pt))
     if mp: R.append(('A', 'unit', 'title', 'ES pairs missing: ' + ' '.join(f'{n}{u}' for n, u in mp[:6]) + ' | ' + bt[:60]))
     # bullets
     a, b = lis(eb), lis(bb)
@@ -230,6 +237,9 @@ def product(l, e, p):
     efw = [x.split(' ')[0].strip(':').lower() for x in lis(e['body_html'] or '') if x]   # ES itself repeats a lead word («Compatible con…», «Compatible: …») -> translations repeat the label too
     if lis(e['body_html'] or '') and not lis(p['body_html'] or '') and (p['body_html'] or '').strip(): R.append(('A', 'no_ul', 'body', f'ES has {len(lis(e["body_html"]))} bullets, {l} has none'))
     if dl and len(efw) == len(set(efw)): R.append(('B', 'bullets_dup', 'body', f'repeated bullet labels: {sorted(dl)[:3]}'))
+    TLI = TRUNC_LI
+    tb_ = [x for x in lis(p['body_html'] or '') if TLI.search(x)]
+    if tb_ and not [x for x in lis(e['body_html'] or '') if TLI.search(x)]: R.append(('A', 'truncated_li', 'body', tb_[0][:90]))
     # lengths
     if len(et) > 8 and not (0.35 <= len(bt) / len(et) <= 2.0 if len(et) > 14 else len(bt) <= 3 * len(et) + 10): R.append(('B', 'length_title', 'title', f'ES {len(et)} / {l} {len(bt)}: {bt[:60]}'))
     if len(etx) > 60 and btx and not (0.4 < len(btx) / len(etx) < 2.4): R.append(('B', 'length_body', 'body', f'x{len(btx)/len(etx):.2f}'))
@@ -345,6 +355,11 @@ def selftest():
     assert 'bullets_dup' in {x[1] for x in product('pl', e, dict(good, body_html=good['body_html'] + '<ul><li>Elastyczna: a</li><li>Elastyczna: b</li></ul>'))}
     assert numset('pastilla RT009 S') == numset('pastilla RT009 S'.replace('RT009', 'RT010')) and '9' not in numset('RT009') and '009' not in numset('RT009')
     assert 'no_ul' in {x[1] for x in product('de', e, dict(good, body_html='<p>' + txt(good['body_html']) + '</p>'))} and 'no_ul' not in {x[1] for x in product('de', e, good)}
+    assert 'truncated_li' in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para &amp;amp; 1x Caja Individual</li></ul>'))}
+    assert 'truncated_li' not in {x[1] for x in product('de', e, dict(good, body_html=good['body_html'] + '<ul><li>Incluye: 1x Motor 48V para Ecoxtrem &amp;amp; 1x Caja Individual</li></ul>'))}
+    eb = dict(e, title='Llanta 6,5" y bisel 52mm'); assert 'unit' not in {x[1] for x in product('en', eb, dict(good, title='Rim 6.5" B52'))}
+    assert 'unit' not in {x[1] for x in product('de', dict(e, title='Hinterer Akku 500W y 800W', body_html=e['body_html']), dict(good, title='Hinterer Akku 500–800 W'))}
+    assert 'unit' in {x[1] for x in product('de', dict(e, title='Akku 500W'), dict(good, title='Akku 500'))}
     # ar dual and unit alias; ru unit alias
     ru = dict(id=1, title='Камера задняя Xiaomi KQi2 Pro 36В 10,5 А·ч', body_html='<p>Камера для электросамоката Xiaomi KQi2 Pro 36 В и 10,5 А·ч. Вес 2 кг и 500 Вт. Для ежедневной езды с гарантией.</p><ul><li>Мотор 500 Вт</li><li>Батарея 36 В 10,5 А·ч</li><li>Шина 10 дюймов</li></ul>')
     assert not [x for x in product('ru', e, ru) if x[0] == 'A'], product('ru', e, ru)
