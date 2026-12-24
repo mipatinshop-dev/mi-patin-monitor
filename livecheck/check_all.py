@@ -13,7 +13,7 @@ def main(a):
     st = '--no-selftest' not in a; a = [x for x in a if x != '--no-selftest']
     snap, out = a[0], a[1]; os.makedirs(out, exist_ok=True); rc = 0
     if st:
-        for t in ('desc_vs_es.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py'):
+        for t in ('desc_vs_es.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py'):
             r = subprocess.run([sys.executable, '-I', f'{H}/{t}', '--selftest'], capture_output=True, text=True)
             if r.returncode: print('SELFTEST FAILED', t, r.stdout[-300:], r.stderr[-300:]); rc = 2
         r = subprocess.run([sys.executable, '-I', f'{H}/verify_findings.py', '--selftest'], capture_output=True, text=True)
@@ -32,6 +32,12 @@ def main(a):
     for sku, n in cv.check(ES).items():
         p = bysku.get(sku)
         if p: rows.append((p['id'], p.get('handle', ''), 'es', 'cargador_voltaje', 'tags', f'{sku}: output voltage class differs from the majority of chargers for the same model ({n} model(s))'))
+    import cargadores_tabla as ct   # charger output vs battery of the listed models (table from the shop-errors thread); no source = list only
+    tabf = '/mnt/project-files/mi-patin/audit/cargadores-baterias/tabla-modelo-voltios-1224.json'
+    if os.path.exists(tabf):
+        ca, cb = ct.check(ES, json.load(open(tabf)))
+        for pid, sku, mod, msg in ca: rows.append((pid, bysku.get(sku, {}).get('handle', ''), 'es', 'carga_sobre_bateria', 'tags', f'{sku} / {mod}: {msg}'))
+        json.dump([list(x) for x in cb], open(f'{out}/cargadores_sin_fuente.json', 'w'))
     if ids is not None: rows = [r for r in rows if r[0] in ids]
     rows.sort(key=lambda r: (str(r[0]), r[2], r[3]))
     with open(f'{out}/todo.tsv', 'w') as f:
