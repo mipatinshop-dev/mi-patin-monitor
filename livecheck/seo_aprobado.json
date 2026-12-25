@@ -219,6 +219,14 @@
       "motivo": "21.12 ap: meta description cut at word boundary",
       "hilo": "tienda",
       "fecha": "2026-12-22"
+    },
+    {
+      "tipo": "*",
+      "campo": "links_tipo",
+      "idiomas": "*",
+      "motivo": "25.12 enlaces internos «modelo + tipo» (snippets/mp-model-links, datos de seo/pares-modelo-pieza): hub +12, producto +3 (previsto, PR 111 modellinks)",
+      "hilo": "Shopify tema",
+      "fecha": "2026-12-25"
     }
   ]
 }
