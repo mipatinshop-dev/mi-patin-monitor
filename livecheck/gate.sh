@@ -64,7 +64,9 @@ if [ "${CRAWL_LOCK:-1}" != 0 ] && [ -f "$LOCK" ]; then
 fi
 T_RUN=$(date +%s)
 echo "GATE copia $ID ($MODE${ONLY:+, solo $ONLY}) → $OUT"
-BLIND_RX='SCRIPT CIEGO|HTTP 429|Just a moment|Too Many Requests|sin Shopify\.theme'
+# 25.12: align («NO VERIFICADO (429 tras 3 intentos)») and gx_kit («BLIND, Cloudflare challenge», «returned 429») word their
+# blindness differently; in the full gate of 24.12 their 25 lines were counted as problems and the steps were not repeated.
+BLIND_RX='SCRIPT CIEGO|HTTP 429|Just a moment|Too Many Requests|sin Shopify\.theme|NO VERIFICADO \(429|BLIND, Cloudflare|returned 429'
 step() {   # step <name> <command...>: output -> <name>.txt, exit code -> <name>.rc, seconds -> timing.txt
   local n=$1; shift
   if [ -n "$ONLY" ]; then case ",$ONLY," in *,"$n",*) ;; *) return 0;; esac; fi
