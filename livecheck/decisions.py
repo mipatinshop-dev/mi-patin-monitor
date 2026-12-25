@@ -15,7 +15,7 @@ RULE_VERSION = {}   # kind -> int; bump when the rule is rewritten (old Â«falseÂ
 # noisy by experience (24.12 reviews): suspect until the statistics say otherwise
 TIER_DEFAULT = {k: 'suspect' for k in ('wrong_language', 'model_extra_body', 'generic_models', 'extra_topic_text', 'vehicle_word_extra', 'model_title',
                                        'template_phrase_type', 'texto_otra_medida', 'texto_otro_modelo', 'texto_otra_pieza', 'plantilla_otra_pieza', 'texto_roto',
-                                       'cuerpo_otro_vehiculo', 'carga_sobre_bateria', 'side_body', 'unit', 'num_body', 'untranslated', 'term_bad', 'model_case', 'label_form_ru', 'waterproof_raw')}
+                                       'cuerpo_otro_vehiculo', 'carga_sobre_bateria', 'side_body', 'unit', 'num_body', 'untranslated', 'term_bad', 'model_case', 'label_form_ru', 'waterproof_raw', 'phrase_case')}
 def norm(s): return re.sub(r'\s+', ' ', s or '').strip()
 def text_hash(kind, es, tgt):
     h = hashlib.sha1(); h.update(f"{kind}|v{RULE_VERSION.get(kind, 1)}|".encode())
