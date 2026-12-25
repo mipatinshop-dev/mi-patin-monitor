@@ -30,7 +30,7 @@ def main(a):
             if os.path.exists(f1): json.dump([p for p in json.load(open(f1)) if p['id'] in ch], open(f'{tmp}/products-{l}.json', 'w'), ensure_ascii=False)
         print(f'only-changed: {len(ch)} products differ from {prev}'); snap_real = snap; snap = tmp
     if st:
-        for t in ('desc_vs_es.py', 'cat_rules.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py', 'decisions.py', 'decisions_e2e.py', 'mix_address.py', 'li_glue.py', 'strict_frag.py', 'es_lint.py'):
+        for t in ('desc_vs_es.py', 'cat_rules.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py', 'decisions.py', 'decisions_e2e.py', 'mix_address.py', 'li_glue.py', 'strict_frag.py', 'es_lint.py', 'charger_volt.py'):
             r = subprocess.run([sys.executable, '-I', f'{H}/{t}', '--selftest'], capture_output=True, text=True)
             if r.returncode: print('SELFTEST FAILED', t, r.stdout[-300:], r.stderr[-300:]); rc = 2
         r = subprocess.run([sys.executable, '-I', f'{H}/verify_findings.py', '--selftest'], capture_output=True, text=True)
@@ -71,6 +71,11 @@ def main(a):
         if (pid, frag) in exc: continue
         for l in ls: rows.append((int(pid) if str(pid).isdigit() else pid, HD.get(int(pid) if str(pid).isdigit() else pid, ''), l, kind, 'title' if fld == 'T' else 'body', frag))
     for pid, kind, frag in ei: rows.append((int(pid) if str(pid).isdigit() else pid, HD.get(int(pid) if str(pid).isdigit() else pid, ''), 'es', kind, 'body', frag))
+    import charger_volt as cvt   # charger output voltage vs the nominal battery voltage of every listed model (vote over the catalogue, 25.12, checker thread); hidden (mp-oculto) skipped
+    HID = {str(p['id']) for p in ES if 'mp-oculto' in (p.get('tags') or [])}
+    for f in cvt.run(ES):
+        if f['id'] in HID: continue
+        pid = int(f['id']); rows.append((pid, HD.get(pid, ''), 'es', 'cargador_salida_bateria', 'body', f"{f['model']}: output {f['out_V']} V (for a {f['charger_for_battery_V']} V battery) but the model battery is {f['model_battery_V']} V, votes {f['votes']}"))
     import es_lint as el   # ES source: model case, «de el», lost accents (25.12)
     for pid, fld, kind, frag, fix in el.lint(ES):
         rows.append((int(pid) if str(pid).isdigit() else pid, HD.get(int(pid) if str(pid).isdigit() else pid, ''), 'es', kind, 'title' if fld == 'T' else 'body', f'{frag} -> {fix}'))
