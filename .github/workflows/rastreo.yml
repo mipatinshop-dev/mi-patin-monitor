@@ -52,6 +52,7 @@ jobs:
           p='estado/estado.json'; d=json.load(open(p)) if os.path.exists(p) else {'idx':{},'n':0,'problemas':0,'bloqueos':0}
           d['activo']=True; json.dump(d,open(p,'w'))
           PY
+          if [ -n "$P" ]; then L=$(( $(date -u -d "$P" +%s) - $(date -u +%s) )); [ $L -lt $SECS ] && SECS=$L; fi
           r=$(python3 tools/rastreo/rastreo.py estado run "$SECS" | tail -1)
           echo "RESULT=$r" >> $GITHUB_ENV
       - name: guardar estado
