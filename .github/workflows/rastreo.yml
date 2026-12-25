@@ -58,7 +58,7 @@ jobs:
           git init -q -b out-rastreo . && git config user.email "bot@users.noreply.github.com" && git config user.name "rastreo"
           git add -A && git commit -qm "estado rastreo $(date -u +%FT%TZ): $RESULT" || exit 0
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" out-rastreo
-          [ -f estado.json ] && python3 -c "import json;d=json.load(open('estado.json'));print('n',d['n'],'problemas',d['problemas'],'bloqueos',d['bloqueos'],d['idx'])"
+          [ -f estado.json ] && python3 -c "import json;d=json.load(open('estado.json'));print('n',d['n'],'problemas',d['problemas'],'bloqueos',d['bloqueos'],d['idx'])"; true
       - name: encadenar
         if: env.RESULT == 'pausa'
         env: {GH_TOKEN: "${{ github.token }}"}
