@@ -48,6 +48,10 @@ D = {
  'RU': ('101000', 'Moskva', '', None), 'UA': ('01001', 'Kyiv', '', None),
 }
 
+# CERRADOS=CH,TR,MA,RS,MK  -> esos destinos pasan a «cerrado» (no se puede comprar): la caja no debe ofrecer ningún método.
+for _k in [x for x in os.environ.get('CERRADOS', '').split(',') if x in D]:
+    D[_k] = D[_k][:3] + (None,)
+
 
 def expected(dest, subtotal):
     """None = no debe ofrecerse ningún método; número = precio del único método."""
