@@ -30,7 +30,7 @@ def main(a):
             if os.path.exists(f1): json.dump([p for p in json.load(open(f1)) if p['id'] in ch], open(f'{tmp}/products-{l}.json', 'w'), ensure_ascii=False)
         print(f'only-changed: {len(ch)} products differ from {prev}'); snap_real = snap; snap = tmp
     if st:
-        for t in ('desc_vs_es.py', 'cat_rules.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py', 'decisions.py', 'decisions_e2e.py', 'mix_address.py', 'li_glue.py'):
+        for t in ('desc_vs_es.py', 'cat_rules.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py', 'decisions.py', 'decisions_e2e.py', 'mix_address.py', 'li_glue.py', 'strict_frag.py', 'es_lint.py'):
             r = subprocess.run([sys.executable, '-I', f'{H}/{t}', '--selftest'], capture_output=True, text=True)
             if r.returncode: print('SELFTEST FAILED', t, r.stdout[-300:], r.stderr[-300:]); rc = 2
         r = subprocess.run([sys.executable, '-I', f'{H}/verify_findings.py', '--selftest'], capture_output=True, text=True)
@@ -63,6 +63,17 @@ def main(a):
     PL = {l: {p['id']: p for p in json.load(open(f'{snap}/products-{l}.json'))} for l in lg.LAB if os.path.exists(f'{snap}/products-{l}.json')}
     for l, v in lg.find(snap).items():
         for pid, n in v: rows.append((pid, PL[l][pid].get('handle', ''), l, 'li_pegado', 'body', f'{n} label item(s) glued with « - » into another item/paragraph'))
+    import strict_frag as sfr   # every code / size / article / model word of ES must be in each language as is (25.12, checker thread); exceptions in strict_exc.json
+    HD = {p['id']: p.get('handle', '') for p in ES}
+    exc = {(str(e['id']), e['frag']) for e in json.load(open(os.path.join(H, 'strict_exc.json')))} if os.path.exists(os.path.join(H, 'strict_exc.json')) else set()
+    res, ei = sfr.run(snap)
+    for (pid, kind, frag, fld), ls in res.items():
+        if (pid, frag) in exc: continue
+        for l in ls: rows.append((int(pid) if str(pid).isdigit() else pid, HD.get(int(pid) if str(pid).isdigit() else pid, ''), l, kind, 'title' if fld == 'T' else 'body', frag))
+    for pid, kind, frag in ei: rows.append((int(pid) if str(pid).isdigit() else pid, HD.get(int(pid) if str(pid).isdigit() else pid, ''), 'es', kind, 'body', frag))
+    import es_lint as el   # ES source: model case, «de el», lost accents (25.12)
+    for pid, fld, kind, frag, fix in el.lint(ES):
+        rows.append((int(pid) if str(pid).isdigit() else pid, HD.get(int(pid) if str(pid).isdigit() else pid, ''), 'es', kind, 'title' if fld == 'T' else 'body', f'{frag} -> {fix}'))
     if ids is not None: rows = [r for r in rows if r[0] in ids]
     import decisions as dc
     P = {l: {p['id']: p for p in json.load(open(f'{snap}/products-{l}.json'))} for l in dv.LANGS if os.path.exists(f'{snap}/products-{l}.json')}; P['es'] = {p['id']: p for p in ES}

@@ -1,0 +1,842 @@
+[
+{
+"id": "16937820160345",
+"frag": "3/32",
+"why": "medida igual, reescrita sin comillas"
+},
+{
+"id": "16937947267417",
+"frag": "d/g30",
+"why": "«series D y G30» reescrito"
+},
+{
+"id": "16937939566937",
+"frag": "10x2",
+"why": "mismo valor con espacios"
+},
+{
+"id": "16937900867929",
+"frag": "1ra",
+"why": "«1.ª generación» traducido"
+},
+{
+"id": "16937811804505",
+"frag": "trasero/80",
+"why": "orden y palabra traducidos"
+},
+{
+"id": "16937811804505",
+"frag": "nm/20",
+"why": "mismo valor, unidad pegada o traducida"
+},
+{
+"id": "16937772876121",
+"frag": "10x3/255x80/b38",
+"why": "mismos códigos en otro orden"
+},
+{
+"id": "16937743515993",
+"frag": "nx12",
+"why": "«SRAM NX» y 12 velocidades presentes"
+},
+{
+"id": "16937727492441",
+"frag": "5-72v",
+"why": "mismo valor, espacio antes de V o viñeta equivalente"
+},
+{
+"id": "16937725985113",
+"frag": "5-70v",
+"why": "mismo valor, solo espacio o guion"
+},
+{
+"id": "16937725985113",
+"frag": "5-70v",
+"why": "mismo valor, solo espacio o guion"
+},
+{
+"id": "16937584460121",
+"frag": "2.8-3.5",
+"why": "rango reescrito «entre 2,8 y 3,5»; mismas cifras"
+},
+{
+"id": "16937506505049",
+"frag": "niu2uds",
+"why": "«2 uds» traducido"
+},
+{
+"id": "16937469739353",
+"frag": "5-12v",
+"why": "mismo valor, solo espacio o guion"
+},
+{
+"id": "16937940418905",
+"frag": "2.8-3.5",
+"why": "rango reescrito «entre 2,8 y 3,5»; mismas cifras"
+},
+{
+"id": "16937526296921",
+"frag": "2.8-3.5",
+"why": "rango reescrito «entre 2,8 y 3,5»; mismas cifras"
+},
+{
+"id": "16937507193177",
+"frag": "2.8-3.5",
+"why": "rango reescrito «entre 2,8 y 3,5»; mismas cifras"
+},
+{
+"id": "16937935569241",
+"frag": "pack2",
+"why": "«pack de 2» traducido"
+},
+{
+"id": "16937469411673",
+"frag": "rgb",
+"why": "RVB es RGB en francés"
+},
+{
+"id": "16937897886041",
+"frag": "mi4",
+"why": "mismo modelo con guiones alemanes"
+},
+{
+"id": "16937850405209",
+"frag": "mi4",
+"why": "mismo modelo con guiones alemanes"
+},
+{
+"id": "16937930981721",
+"frag": "s8/s1",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937930948953",
+"frag": "s8/s1",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937930752345",
+"frag": "s8/s1",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937930588505",
+"frag": "s8/s1",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937930457433",
+"frag": "s8/s1",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937930326361",
+"frag": "s8/s1",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937930228057",
+"frag": "s8/s1",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937929965913",
+"frag": "s8/s1",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937598648665",
+"frag": "42/59",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937598648665",
+"frag": "42/59",
+"why": "solo espacios junto a la barra"
+},
+{
+"id": "16937936912729",
+"frag": "dlt",
+"why": "DLT/TRS traducido como delantera/trasera"
+},
+{
+"id": "16937936912729",
+"frag": "trs",
+"why": "DLT/TRS traducido como delantera/trasera"
+},
+{
+"id": "16937596944729",
+"frag": "5f/5m",
+"why": "hembra/macho traducido"
+},
+{
+"id": "16937947890009",
+"frag": "5m30mm",
+"why": "5M y 30mm presentes"
+},
+{
+"id": "16937750495577",
+"frag": "51-54cm",
+"why": "unidad en cirílico, mismo valor"
+},
+{
+"id": "16937720971609",
+"frag": "3f32cm",
+"why": "3F y 32 cm presentes"
+},
+{
+"id": "16937720643929",
+"frag": "2f1.5m",
+"why": "2F y 1,5 m presentes"
+},
+{
+"id": "16937711010137",
+"frag": "e9t1.45m",
+"why": "E9T y 1,45 m presentes"
+},
+{
+"id": "16937484288345",
+"frag": "8/m6x52mm",
+"why": "unidad en cirílico, mismo valor"
+},
+{
+"id": "16937796600153",
+"frag": "granit",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937767076185",
+"frag": "terram",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937944908121",
+"frag": "yuanxing",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937944777049",
+"frag": "yuanxing",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937920725337",
+"frag": "minimotors",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937913712985",
+"frag": "ecoxtrem",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937803678041",
+"frag": "yuanxing",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937723101529",
+"frag": "minimotors",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937721954649",
+"frag": "spider",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937611690329",
+"frag": "niu",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937491988825",
+"frag": "rockway",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937479733593",
+"frag": "yuanxing",
+"why": "marca/modelo con sufijo húngaro"
+},
+{
+"id": "16937941238105",
+"frag": "2.8-3.5",
+"why": "rango reescrito «entre 2,8 y 3,5»; mismas cifras"
+},
+{
+"id": "16937941008729",
+"frag": "2.8-3.5",
+"why": "rango reescrito «entre 2,8 y 3,5»; mismas cifras"
+},
+{
+"id": "16937682501977",
+"frag": "110db",
+"why": "unidad dB en el alfabeto del idioma"
+},
+{
+"id": "16936759361881",
+"frag": "2.8-3.5",
+"why": "rango reescrito «entre 2,8 y 3,5»; mismas cifras"
+},
+{
+"id": "16937940877657",
+"frag": "2.8-3.5",
+"why": "rango reescrito «entre 2,8 y 3,5»; mismas cifras"
+},
+{
+"id": "16937947267417",
+"frag": "d/g30",
+"why": "«series D y G30» reescrito"
+},
+{
+"id": "16937469739353",
+"frag": "5-12v",
+"why": "mismo valor, solo espacio o guion"
+},
+{
+"id": "16937743679833",
+"frag": "nx12",
+"why": "«SRAM NX» y 12 velocidades presentes"
+},
+{
+"id": "16937781756249",
+"frag": "gen2",
+"why": "«2.ª generación» traducido"
+},
+{
+"id": "16937927967065",
+"frag": "6-58v",
+"why": "mismo valor, solo espacio o guion"
+},
+{
+"id": "16937912336729",
+"frag": "gen2",
+"why": "«2.ª generación» traducido"
+},
+{
+"id": "16937853518169",
+"frag": "zt3",
+"why": "modelo presente; mención repetida reescrita"
+},
+{
+"id": "16937794044249",
+"frag": "27.5x1.95",
+"why": "mismo valor con espacios"
+},
+{
+"id": "16937727492441",
+"frag": "5-72v",
+"why": "mismo valor, espacio antes de V o viñeta equivalente"
+},
+{
+"id": "16937713140057",
+"frag": "cb04",
+"why": "modelo presente; mención repetida reescrita"
+},
+{
+"id": "16937646227801",
+"frag": "27.5x1.95/2.125",
+"why": "mismo valor con espacios"
+},
+{
+"id": "16937820160345",
+"frag": "kmc/x8ept/1/2",
+"why": "mismas medidas 1/2x3/32 y 116 eslabones; solo cambia el separador"
+},
+{
+"id": "16937820062041",
+"frag": "52t/170mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937812820313",
+"frag": "250w-80",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937781625177",
+"frag": "36t/170mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937852436825",
+"frag": "kmc/e9-s",
+"why": "marca y modelo intactos; barra sustituida por espacio"
+},
+{
+"id": "16937852436825",
+"frag": "ept/116",
+"why": "116 eslabones explicitado"
+},
+{
+"id": "16937789522265",
+"frag": "kqi2-pro",
+"why": "grafía oficial KQi2 Pro"
+},
+{
+"id": "16937637118297",
+"frag": "42v2a",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937614279001",
+"frag": "dc8mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937596748121",
+"frag": "1s,essential,pro/2",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937594028377",
+"frag": "33m12mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937563128153",
+"frag": "250/350/500w",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937537339737",
+"frag": "500/800w",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937537110361",
+"frag": "500/800w",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937503490393",
+"frag": "8/m6x50mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937503490393",
+"frag": "8/m6x50mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937484288345",
+"frag": "8/m6x52mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16936761688409",
+"frag": "32-35mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16936760672601",
+"frag": "g30d/e",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16936759886169",
+"frag": "8/m6x50mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16936759886169",
+"frag": "8/m6x50mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16936759689561",
+"frag": "8.5x3-6.1",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937623388505",
+"frag": "cs001-s",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937727918425",
+"frag": "g30/e/d",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937477210457",
+"frag": "m365/1s/essential/mi3",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937613853017",
+"frag": "dc/gx16/gx12/xlr",
+"why": "los cuatro conectores están; barra sustituida por espacio"
+},
+{
+"id": "16937951134041",
+"frag": "8.5x2-6.1/b34",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937945170265",
+"frag": "85/65-6.5",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937932292441",
+"frag": "12-36v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937931506009",
+"frag": "s8/s1pro",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937931374937",
+"frag": "s8/s1pro",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937920495961",
+"frag": "6.5/b50",
+"why": "medida intacta; el error Urbanglide->Speedway/Rockway (en, fr, it) está en casos-A"
+},
+{
+"id": "16937721495897",
+"frag": "f30/d28",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937718448473",
+"frag": "8/9/10/11",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937582657881",
+"frag": "10x2.3-6.5",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937565880665",
+"frag": "14s52v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937563128153",
+"frag": "24/36/48v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937859023193",
+"frag": "48v-5.2ah",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937725362521",
+"frag": "36/48v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937724051801",
+"frag": "20-90v",
+"why": "mismo rango; espacio, guion largo o «من 20 إلى 90»"
+},
+{
+"id": "16937537110361",
+"frag": "36/48v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937537110361",
+"frag": "500/800w",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937533800793",
+"frag": "pu20x42mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937533800793",
+"frag": "8/m5x73mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937905979737",
+"frag": "36-72v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937720971609",
+"frag": "3f32cm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937720775001",
+"frag": "3f32cm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16936760050009",
+"frag": "8/m6x50mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937897525593",
+"frag": "48v-13ah",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937947890009",
+"frag": "5m30mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937682501977",
+"frag": "110db",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937682501977",
+"frag": "110db",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937594224985",
+"frag": "33m50mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937594159449",
+"frag": "33m30mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937594126681",
+"frag": "33m15mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937466757465",
+"frag": "8/m6x50mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937724051801",
+"frag": "20-90v",
+"why": "mismo rango; espacio, guion largo o «من 20 إلى 90»"
+},
+{
+"id": "16937723625817",
+"frag": "30-90v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937637118297",
+"frag": "42v2a",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937617949017",
+"frag": "dc8mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937536749913",
+"frag": "12-72v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937536749913",
+"frag": "12-72v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937563128153",
+"frag": "24/36/48v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937563128153",
+"frag": "250/350/500w",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937750495577",
+"frag": "51-54cm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937711010137",
+"frag": "e9t1.45m",
+"why": "E9T 1,45 m completo; solo espacio"
+},
+{
+"id": "16937623388505",
+"frag": "cs001-s",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16936761688409",
+"frag": "32-35mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937460859225",
+"frag": "20-90v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937760227673",
+"frag": "13/34t/8v",
+"why": "8v = 8 velocidades; «8 vites» correcto"
+},
+{
+"id": "16937896608089",
+"frag": "48v-5.2ah",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937908961625",
+"frag": "8.5x2.125/b34mm",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937905979737",
+"frag": "36-72v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937837166937",
+"frag": "13s48v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937743679833",
+"frag": "11-50t",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937743515993",
+"frag": "11-50t",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937727656281",
+"frag": "12-72v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937727656281",
+"frag": "12-72v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937722020185",
+"frag": "2400w-a",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937721233753",
+"frag": "800w-b",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937721037145",
+"frag": "36/60v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937638986073",
+"frag": "36-48v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937638855001",
+"frag": "36-48v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937592160601",
+"frag": "12-80v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937592029529",
+"frag": "12-80v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937591931225",
+"frag": "12-80v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937550446937",
+"frag": "1500w-b",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937549988185",
+"frag": "1500w-a",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937549791577",
+"frag": "1200w-b",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937549693273",
+"frag": "1200w-a",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937531769177",
+"frag": "36/48v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937514533209",
+"frag": "12-72v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937514533209",
+"frag": "12-72v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937471705433",
+"frag": "800w-b",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937471476057",
+"frag": "800w-a",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937461219673",
+"frag": "30-90v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16936771551577",
+"frag": "12-85v",
+"why": "mismas cifras/código; solo cambian espacios, mayúsculas o separador tipográfico"
+},
+{
+"id": "16937939566937",
+"frag": "90x90",
+"why": "× / espacios / «grupo de 2» reescritos"
+},
+{
+"id": "16937578398041",
+"frag": "10x3-6",
+"why": "× / espacios / «grupo de 2» reescritos"
+},
+{
+"id": "16937936322905",
+"frag": "pack2",
+"why": "× / espacios / «grupo de 2» reescritos"
+}
+]
