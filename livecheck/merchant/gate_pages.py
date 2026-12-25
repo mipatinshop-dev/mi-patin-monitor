@@ -3,7 +3,7 @@
 usage: gate_pages.py selftest | gate_pages.py [langs,comma] [quick: home footer + the footer guarantee page only]  (UA mp-livecheck/1.1, 5 s pause, 40-120 s cooldown on 403/429)"""
 import re,sys,time,subprocess,html
 B='https://tienda.mi-patin.es'
-ALL=['','en','fr','de','it','pt','nl','pl','cs','hu','ro','bg','el','hr','sv','nb','tr','ru','uk','ar']
+ALL=['','en','fr','de','it','pt','nl','pl','cs','hu','ro','bg','el','hr','sv','ru','uk']
 LEGAL=r'jogszabály|kötelező|legal|légal|gesetzlich|legale|wettelijk|ustawow|zákonn|zakonn|törvényes|törvény|законн|законов|закон|νόμιμ|νομικ|zakonsk|lagstadgad|lagliga|lovfest|yasal|قانون|legaal|lagbunden'
 GARW=r'garanz|garanț|garanţ|garant|garancj|warrant|gewährleist|szavatoss|jótáll|jotáll|jamstv|jamstw|záruk|zaruk|garanci|гарант|гаранц|εγγύη|εγγυη|garanti|ضمان|gwarancj|gwarant|rękojm'
 NUM=r'(?:(?<!\w)(?:(?<![\d.,])3(?![\d.,])|drei|trois|tres|tre|tri|три|trzy|tři|három|trei|τρία|üç|ثلاث)(?!\w)|dreij\w*|3-?jähr\w*|trzylet\w*|tříletá|tříletý|tříletou|hároméves|három\s?éves|trogodišnj\w*|treårig\w*|driejarig\w*|driejaar\w*|trienal\w*|triennal\w*|trien\w*|üç\s?yıllık|трёхлетн\w*|трехлетн\w*|трирічн\w*|тригодишн\w*|τριετ\w*|τριών ετών|3-?letn\w*|3-?ann\w*|trianual\w*)'

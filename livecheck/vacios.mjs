@@ -14,7 +14,7 @@ import fs from 'fs';
 const BASE = process.env.STORE || 'https://tienda.mi-patin.es';
 const PV = (process.env.PREVIEW_THEME_ID || '').trim();
 const OUT = process.argv[2] || 'livecheck-out';
-const ALL = 'es,en,pt,fr,de,it,nl,el,hr,bg,pl,cs,hu,ro,sv,ru,uk,nb,tr,ar'.split(',');
+const ALL = 'es,en,pt,fr,de,it,nl,el,hr,bg,pl,cs,hu,ro,sv,ru,uk'.split(',');
 const LANGS = (process.env.LANGS || ALL.join(',')).split(',').map(s => s.trim()).filter(Boolean);
 const UA = 'Mozilla/5.0 (compatible; mp-livecheck/1.1) Chrome';
 // es + ar (RTL) see every page type; the other languages the pages where texts come from the theme / JS

@@ -6,7 +6,7 @@ import json, re, sys, html, collections
 import os
 W = os.path.dirname(os.path.abspath(__file__))
 GL = json.load(open(W + '/gloss_all.json'))  # {lang: glossary}
-LANGS = "en fr de it pl pt nl el hr bg cs hu ro sv ru uk nb tr ar".split()
+LANGS = "en fr de it pl pt nl el hr bg cs hu ro sv ru uk".split()
 # wrong words that are also correct words for something else in the catalogue (noise) -> ignored
 SKIP = {'en': {'blinker', 'fender', 'bezel', 'regulator', 'cover', 'power', 'pole'}, 'pt': {'roda', 'aro', 'mesa', 'regulador', 'pulso', 'controladora'}, 'nl': {'band', 'paal', 'pols', 'kracht'}, 'hr': {'guma', 'regulator', 'upravljač', 'snaga', 'šipka'}, 'tr': {'lastik', 'tekerlek', 'kumanda', 'güç', 'bilek', 'oda'}, 'de': {'mantel', 'reifen', 'kraft', 'leistung', 'bock', 'stativ'}, 'ro': {'cauciuc', 'putere', 'regulator', 'teacă'}, 'it': {'potenza', 'albero', 'palo', 'maglia'}, 'fr': {'puissance', 'manette', 'aile', 'manche', 'régulateur'}, 'pl': {'moc', 'regulator', 'słupek', 'rant'}, 'cs': {'výkon', 'guma', 'plášť', 'síla', 'lišta', 'pouzdro', 'ovladač'}, 'sv': {'effekt', 'kraft', 'kant', 'styrning', 'regulator', 'bock'}, 'nb': {'effekt', 'kraft', 'stang', 'styring', 'regulator', 'kappe', 'jakke'}, 'hu': {'teljesítmény', 'irányító'}, 'ru': {'мощность', 'шина', 'сила', 'лента', 'штанга', 'кожух', 'щиток'}, 'uk': {'потужність', 'шина', 'сила', 'підставка', 'щиток', 'одяг'}, 'bg': {'мощност', 'гума', 'сила'}, 'el': {'ισχύς', 'δύναμη', 'λάστιχο', 'ελαστικό', 'χειριστήριο'}, 'ar': {'إطار', 'جناح'}}
 def txt(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()

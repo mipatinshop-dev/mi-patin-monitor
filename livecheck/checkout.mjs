@@ -7,7 +7,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 const SHOP = 'https://tienda.mi-patin.es', API = `${SHOP}/api/2025-10/graphql.json`;
-const LANGS = (process.env.LANGS || 'es,en,de,fr,it,pt-PT,nl,pl,cs,hu,ro,bg,el,hr,sv,nb,ru,uk,tr,ar').split(',');
+const LANGS = (process.env.LANGS || 'es,en,de,fr,it,pt-PT,nl,pl,cs,hu,ro,bg,el,hr,sv,ru,uk').split(',');
 const ADDR = { ES: { city: 'Madrid', zip: '28001', address1: 'Calle Serrano 1', provinceCode: 'M' }, DE: { city: 'Berlin', zip: '10115', address1: 'Alexanderplatz 1' } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function sf(query, variables) {

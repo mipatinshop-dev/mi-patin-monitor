@@ -5,7 +5,7 @@ State: map-<lang>.txt (urls), estado.json (index done per language, counters, 'a
 Cloudflare challenge / 429 are NOT counted as clean results: the page is retried later, run stops after 8 in a row."""
 import re,sys,time,json,os,subprocess,urllib.request,urllib.error
 UA='mp-livecheck/1.1'; B='https://tienda.mi-patin.es'
-LANGS='es en de fr it pt nl pl ru uk cs hu ro bg el hr sv nb tr ar'.split()
+LANGS='es en de fr it pt nl pl ru uk cs hu ro bg el hr sv'.split()
 PACE=float(os.environ.get('PACE','1.2'))
 class NoRed(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*a,**k): return None

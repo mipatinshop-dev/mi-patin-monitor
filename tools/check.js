@@ -6,7 +6,7 @@ const path = require('path');
 
 const B = 'https://tienda.mi-patin.es';
 const OUT = process.argv[2] || '/tmp/vq/out';
-const LANGS = (process.argv[3] || 'es,en,pt,fr,de,it,nl,el,hr,bg,pl,cs,hu,ro,sv,ru,uk,nb,tr,ar').split(',');
+const LANGS = (process.argv[3] || 'es,en,pt,fr,de,it,nl,el,hr,bg,pl,cs,hu,ro,sv,ru,uk').split(',');
 const WIDTHS = (process.argv[4] || '360,1280').split(',').map(Number);
 const PAR = +(process.env.PAR || 2);
 const VARIANT = 61124657742169;

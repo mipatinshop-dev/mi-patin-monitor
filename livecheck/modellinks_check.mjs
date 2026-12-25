@@ -2,7 +2,7 @@
 // Internal links "<tipo> para <modelo>" (/collections/<modelo>/tipo-<tipo>): PDP 1-3 links (only models of the product), category hubs 8-12,
 // link prefix = visitor language, anchor = page title (no placeholders), targets answer 200 and are indexable (>=3 products in stock => no noindex).
 import {chromium} from 'playwright';
-const LANGS=['','en','de','fr','it','pt','nl','pl','ru','uk','cs','hu','ro','bg','el','hr','sv','nb','tr','ar'];
+const LANGS=['','en','de','fr','it','pt','nl','pl','ru','uk','cs','hu','ro','bg','el','hr','sv'];
 const TIPOS=['accesorios','baterias-bms','cargadores','consumibles-herramientas','electronica','frenos','iluminacion','mecanica','motor','ruedas','suspension'];
 export const judgeLinks=(kind,tipo,lang,d)=>{const e=[];
  if(!d||!d.links){ if(kind==='none')return e; return ['links block missing'];}

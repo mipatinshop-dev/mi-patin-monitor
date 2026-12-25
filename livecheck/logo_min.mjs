@@ -1,6 +1,6 @@
 import {createRequire} from 'module';const require=createRequire('/home/user/');
 const {chromium}=require('playwright');
-const id=process.argv[2];const langs=['es','en','ru','uk','tr','de','fr','it','pt','pl','nl','el','bg','ro','hu','cs','sv','hr','nb','ar'];
+const id=process.argv[2];const langs=['es','en','ru','uk','de','fr','it','pt','pl','nl','el','bg','ro','hu','cs','sv','hr'];
 const b=await chromium.launch();let bad=0;
 for(const l of langs){
  const c=await b.newContext({viewport:{width:390,height:800},userAgent:'mp-livecheck/1.1',locale:'es-ES'});

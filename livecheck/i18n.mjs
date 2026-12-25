@@ -7,7 +7,7 @@ import fs from 'fs';
 const BASE = process.env.STORE || 'https://tienda.mi-patin.es';
 const PV = (process.env.PREVIEW_THEME_ID || '').trim();
 const OUT = process.argv[2] || 'livecheck-out';
-const LANGS = (process.env.I18N_LANGS || 'es,en,pt,fr,de,it,nl,el,hr,bg,pl,cs,hu,ro,sv,ru,uk,nb,tr,ar').split(',');
+const LANGS = (process.env.I18N_LANGS || 'es,en,pt,fr,de,it,nl,el,hr,bg,pl,cs,hu,ro,sv,ru,uk').split(',');
 const PAGES = { home: '/', hub: '/collections/frenos' };
 const ES_UI = ['Precio solo online', 'Añadir al carrito', 'Agregar al carrito', 'Envío gratis desde', 'País de envío', 'Ver todos', 'Agotado',
   'Tu carrito está vacío', 'Elige tu modelo', 'Buscar', 'Catálogo', 'Mi patinete', 'Recambios', 'Compatibles'];

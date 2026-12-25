@@ -4,7 +4,7 @@ import sys, time, urllib.request, http.cookiejar, re
 tid = sys.argv[1] if len(sys.argv) > 1 else "live"
 q = "" if tid == "live" else f"?preview_theme_id={tid}"
 EW = "botonera-bsk321-con-intermitentes-luz-y-claxon-con-conector-sm-1-5m"; OTHER = "display-mi4"
-LANGS = ["", "en", "de", "fr", "it", "pt", "nl", "pl", "cs", "hu", "ro", "sv", "nb", "el", "hr", "bg", "ru", "uk", "tr", "ar"]
+LANGS = ["","en","de","fr","it","pt","nl","pl","cs","hu","ro","sv","el","hr","bg","ru","uk"]
 op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 def get(u):
     for i in range(3):

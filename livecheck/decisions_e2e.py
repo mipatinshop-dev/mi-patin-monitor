@@ -8,7 +8,7 @@ def main():
     T = tempfile.mkdtemp(); snap = f'{T}/s'; os.makedirs(snap)
     es = dict(id=1, handle='h', title='Freno de disco 160 mm', body_html='<p>Disco de freno para patinete eléctrico de 160 mm.</p><ul><li>Material: acero</li></ul>', tags=['tipo:frenos'], product_type='Disco', variants=[dict(id=1, sku='A1', price='10.00', available=True)], images=[])
     en = dict(es, title='Brake disc 160 mm', body_html='<p>Brake disc for the electric scooter and for the motorcycle, 160 mm.</p><ul><li>Material: steel</li></ul>')
-    for l in 'es en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar'.split(): json.dump([es if l == 'es' else dict(en, title=en['title'], body_html=en['body_html'])], open(f'{snap}/products-{l}.json', 'w'))
+    for l in 'es en pt fr de it nl el hr bg pl cs hu ro sv ru uk'.split(): json.dump([es if l == 'es' else dict(en, title=en['title'], body_html=en['body_html'])], open(f'{snap}/products-{l}.json', 'w'))
     env = dict(os.environ, DECISIONS_JSON=f'{T}/dec.json')
     r = run(snap, f'{T}/o1', env); assert 'suspects' in r.stdout, r.stdout + r.stderr
     sus = list(csv.DictReader(open(f'{T}/o1/sospechas.tsv'), delimiter='\t')); assert sus, 'no suspect found in the bad sample'
@@ -19,7 +19,7 @@ def main():
     json.dump([dict(es, title='Freno de disco 165 mm')] , open(f'{T}/x.json', 'w'))
     for l in ['es']: pass
     en2 = dict(en, body_html=en['body_html'].replace('motorcycle', 'moped')); d = [dict(en2) for _ in range(1)]
-    for l in 'en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar'.split(): json.dump(d, open(f'{snap}/products-{l}.json', 'w'))
+    for l in 'en pt fr de it nl el hr bg pl cs hu ro sv ru uk'.split(): json.dump(d, open(f'{snap}/products-{l}.json', 'w'))
     r = run(snap, f'{T}/o3', env); assert list(csv.DictReader(open(f'{T}/o3/sospechas.tsv'), delimiter='\t')), 'a changed text must bring the alarm back'
     sys.path.insert(0, H); import decisions as dc
     dec = dc.load(f'{T}/dec.json'); dec = dc.add(dec, 'side_title', 1, 'en', 'title', dc.text_hash('side_title', es, dict(en, body_html=en2['body_html'])), 'real', 'was a real error once'); dc.save(dec, f'{T}/dec.json')

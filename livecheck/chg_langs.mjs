@@ -6,7 +6,7 @@ import fs from 'fs';
 const OUT = process.argv[2] || '.';
 const BASE = (process.env.STORE || 'https://tienda.mi-patin.es').replace(/\/$/, '');
 const PV = (process.env.PREVIEW || process.env.PREVIEW_THEME_ID || '').trim();
-const LANGS = (process.env.CHG_LANGS || 'es,en,de,fr,ru,ar,uk,pl,it,nl,cs,bg,el,hr,hu,nb,pt,ro,sv,tr').split(',').filter(Boolean);
+const LANGS = (process.env.CHG_LANGS || 'es,en,de,fr,ru,uk,pl,it,nl,cs,bg,el,hr,hu,pt,ro,sv').split(',').filter(Boolean);
 const MIN = parseInt(process.env.CHG_MIN || '50', 10);
 const res = { preview: PV || 'live', at: Math.floor(Date.now() / 1000), counts: {}, ids: {}, problems: [] };
 let code = 0;

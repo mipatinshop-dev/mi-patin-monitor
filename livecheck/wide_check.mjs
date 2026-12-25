@@ -1,7 +1,7 @@
 // 21.12 gate (audit ak): no element wider than the 390 px screen outside scroll containers, home + 3 pages, 20 langs
 import { chromium } from 'playwright';
 const id = process.argv[2]; const q = id ? `?preview_theme_id=${id}` : '';
-const L = ['', 'en','de','fr','it','pt','nl','pl','cs','hu','ro','sv','nb','el','bg','hr','tr','ru','uk','ar']; const P = ['', '/collections/cargadores', '/products/patinete-niu-kqi2-pro-es-gy'];
+const L = ['','en','de','fr','it','pt','nl','pl','cs','hu','ro','sv','el','bg','hr','ru','uk']; const P = ['', '/collections/cargadores', '/products/patinete-niu-kqi2-pro-es-gy'];
 const probs = []; const br = await chromium.launch();
 for (const l of L) { const ctx = await br.newContext({ viewport:{width:390,height:800}, isMobile:true, locale: l ? l + '-' + l.toUpperCase() : 'es-ES', userAgent:'mp-livecheck/1.1' }); const p = await ctx.newPage();
   for (const path of P) { try { await p.goto(`https://tienda.mi-patin.es${l ? '/' + l : ''}${path}${q}`, { waitUntil:'domcontentloaded', timeout:60000 }); await p.waitForTimeout(3500);

@@ -90,7 +90,7 @@ def main():
     if len(locs) < 2 and not os.environ.get("LANGS"):
         errors.append(f"SCRIPT CIEGO: solo {len(locs)} idiomas en hreflang de la portada")
     all_langs = {l.lower() for l, _ in alts}
-    need = int(os.environ.get("EXPECT_LANGS", "20"))  # project rule: 20 languages; the home page itself may be the broken one
+    need = int(os.environ.get("EXPECT_LANGS", "17"))  # project rule: 17 languages since 25.12 (ar tr nb unpublished); the home page itself may be the broken one
     if len(all_langs - {"x-default"}) < need:
         errors.append(f"[es] /: hreflang con {len(all_langs - {'x-default'})} idiomas, deben ser {need}")
     if "x-default" not in all_langs:

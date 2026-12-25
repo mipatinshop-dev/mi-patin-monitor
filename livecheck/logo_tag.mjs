@@ -3,7 +3,7 @@
 // does not overlap the nav/icons/lang button, and the page has no sideways scroll caused by the header.
 import { chromium } from 'playwright';
 const id = process.argv[2] || 'live';
-const langs = ['es','en','de','fr','it','pt','nl','pl','cs','hu','ro','sv','nb','el','hr','bg','ru','uk','tr','ar'];
+const langs = ['es','en','de','fr','it','pt','nl','pl','cs','hu','ro','sv','el','hr','bg','ru','uk'];
 const q = id === 'live' ? '' : `?preview_theme_id=${id}`;
 const b = await chromium.launch(); const out = [];
 for (const l of langs) for (const [w, tag] of [[1280, 'pc'], [390, 'tel']]) {

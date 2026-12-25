@@ -7,7 +7,7 @@ usage: handles_verify.py <plan.json> <product|collection> [ids-file] [--langs de
 import http.cookiejar, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 BASE = "https://tienda.mi-patin.es"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
-LOCS = "ar bg cs de el en fr hr hu it nb nl pl pt-PT ro ru sv tr uk".split()
+LOCS = "bg cs de el en fr hr hu it nl pl pt-PT ro ru sv uk".split()
 PREFIX = {"pt-PT": "pt"}   # URL prefix differs from the shop locale code
 PV = os.environ.get("PREVIEW_THEME_ID", "").strip()   # render the NEW page with a staging theme (canonical / hreflang come from the theme)
 cj = http.cookiejar.CookieJar()

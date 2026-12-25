@@ -1,7 +1,7 @@
 // Usage: node cartlabel_check.mjs <base> [themeId] [--selftest]
 // /cart and side cart must show a VISIBLE text label next to the remove icon, in all 20 languages, phone + PC.
 import {chromium} from 'playwright';
-const LANGS=['','en','de','fr','it','pt','nl','pl','ru','uk','cs','hu','ro','bg','el','hr','sv','nb','tr','ar'];
+const LANGS=['','en','de','fr','it','pt','nl','pl','ru','uk','cs','hu','ro','bg','el','hr','sv'];
 export const judgeBtn=(b)=>{const e=[];if(!b)return['no remove button found'];if(!b.t||b.t.length<2)e.push('remove button has no visible text');if(b.w<44||b.h<44)e.push(`remove button too small ${b.w}x${b.h}`);if(b.vis!=='visible'||b.op==='0')e.push('remove button hidden');return e;};
 if(process.argv.includes('--selftest')){const ok=judgeBtn({t:'',w:44,h:44,vis:'visible',op:'1'}).length===1&&judgeBtn({t:'Eliminar',w:75,h:44,vis:'visible',op:'1'}).length===0&&judgeBtn(null).length===1;console.log(ok?'selftest ok':'selftest FAILED');process.exit(ok?0:1);}
 const [base,tid]=process.argv.slice(2).filter(a=>!a.startsWith('--'));const T=tid?'preview_theme_id='+tid:'';const probs=[];

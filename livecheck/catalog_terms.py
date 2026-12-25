@@ -10,7 +10,7 @@ Usage: python3 catalog_terms.py <dir with products-<lang>.json> | --selftest   (
 import json, re, sys, os, subprocess, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from catalog_terms_tfix import F
-LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 TXT = lambda h: re.sub(r'<[^>]+>', ' ', h or '')
 FORM = {
     'nl': re.compile(r'(?<![\w/-])(?<!Maat )[uU](?![\w/-])|(?<!\w)[Uu]w(?!\w)'),

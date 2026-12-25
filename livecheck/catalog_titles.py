@@ -7,7 +7,7 @@ non-Spanish title, the same title for two different Spanish titles. Usage:
   python3 catalog_titles.py --selftest                              (bad samples must fail, good ones pass)"""
 import json, re, sys, os, collections
 
-LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 GEN_RX = re.compile(r'\((\d)(?:st|nd|rd|th|º|ª)?\s*gen[^)]*\)|\b(\d)\s*[º°ª]\s*gen\b|\bgen\s?(\d)\b', re.I)
 GEN_WORD = re.compile(r'gener|gén\b|\bgen\b|поколен|покол|nesil|kuşak|γενι|جيل|Generation|Gen\d|Mi4 Pro Gen', re.I)
 AR_WORDS = {'1': 'واحد|واحدة|مفرد', '2': 'ان\\b|ين\\b|تا\\b|تان|تين|زوج|اثنين|اثنان|مجموعتان|طقمين|قطعتان|قبضتين|بنقطتين|مكبسين', '3': 'ثلاث|ثلاثة', '4': 'أربع|اربع', '5': 'خمس',

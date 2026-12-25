@@ -12,7 +12,7 @@ if '--selftest' in args:   # 21.12: «Camera per pneumatico» is correct Italian
     ok = not any(re.search(_it, x) for x in good) and all(re.search(_it, x) for x in bad)
     print("CATALOG_I18N SELFTEST", "OK" if ok else "FALLO"); sys.exit(0 if ok else 1)
 fetch = '--fetch' in args; args = [a for a in args if a != '--fetch']; D = args[0]; os.makedirs(D, exist_ok=True)
-LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 B = "https://tienda.mi-patin.es"
 def get(u):
     for k in range(4):
