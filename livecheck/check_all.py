@@ -30,7 +30,7 @@ def main(a):
             if os.path.exists(f1): json.dump([p for p in json.load(open(f1)) if p['id'] in ch], open(f'{tmp}/products-{l}.json', 'w'), ensure_ascii=False)
         print(f'only-changed: {len(ch)} products differ from {prev}'); snap_real = snap; snap = tmp
     if st:
-        for t in ('desc_vs_es.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py', 'decisions.py', 'decisions_e2e.py'):
+        for t in ('desc_vs_es.py', 'cat_rules.py', 'es_consistency.py', 'es_cards.py', 'es_texto_otro.py', 'lang_id.py', 'cargadores_voltaje.py', 'cargadores_tabla.py', 'decisions.py', 'decisions_e2e.py', 'mix_address.py', 'li_glue.py'):
             r = subprocess.run([sys.executable, '-I', f'{H}/{t}', '--selftest'], capture_output=True, text=True)
             if r.returncode: print('SELFTEST FAILED', t, r.stdout[-300:], r.stderr[-300:]); rc = 2
         r = subprocess.run([sys.executable, '-I', f'{H}/verify_findings.py', '--selftest'], capture_output=True, text=True)
@@ -55,6 +55,14 @@ def main(a):
         ca, cb = ct.check(ES, json.load(open(tabf)))
         for pid, sku, mod, msg in ca: rows.append((pid, bysku.get(sku, {}).get('handle', ''), 'es', 'carga_sobre_bateria', 'tags', f'{sku} / {mod}: {msg}'))
         json.dump([list(x) for x in cb], open(f'{out}/cargadores_sin_fuente.json', 'w'))
+    import mix_address as ma   # formal + informal address in one description (de/fr/nl/it/ru/uk/pt), 24.12
+    PH = {l: {p['id']: p for p in json.load(open(f'{snap}/products-{l}.json'))} for l in ma.INF if os.path.exists(f'{snap}/products-{l}.json')}
+    for l, v in ma.check(snap).items():
+        for pid, k, msg in v: rows.append((pid, PH[l][pid].get('handle', ''), l, 'mezcla_tuteo', 'body', msg))
+    import li_glue as lg   # «- Compatible:/- Incluye:» glued inside another li or paragraph (25.12)
+    PL = {l: {p['id']: p for p in json.load(open(f'{snap}/products-{l}.json'))} for l in lg.LAB if os.path.exists(f'{snap}/products-{l}.json')}
+    for l, v in lg.find(snap).items():
+        for pid, n in v: rows.append((pid, PL[l][pid].get('handle', ''), l, 'li_pegado', 'body', f'{n} label item(s) glued with « - » into another item/paragraph'))
     if ids is not None: rows = [r for r in rows if r[0] in ids]
     import decisions as dc
     P = {l: {p['id']: p for p in json.load(open(f'{snap}/products-{l}.json'))} for l in dv.LANGS if os.path.exists(f'{snap}/products-{l}.json')}; P['es'] = {p['id']: p for p in ES}

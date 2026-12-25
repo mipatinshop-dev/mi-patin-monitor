@@ -266,6 +266,10 @@ def product(l, e, p):
     # lengths
     if len(et) > 8 and not (0.35 <= len(bt) / len(et) <= 2.0 if len(et) > 14 else len(bt) <= 3 * len(et) + 10): R.append(('B', 'length_title', 'title', f'ES {len(et)} / {l} {len(bt)}: {bt[:60]}'))
     if len(etx) > 60 and btx and not (0.4 < len(btx) / len(etx) < 2.4): R.append(('B', 'length_body', 'body', f'x{len(btx)/len(etx):.2f}'))
+    try:
+        import cat_rules   # 25.12 classes found by the proofreaders (tyre size hyphen, «entre otros», waterproof, el «;», ru/uk label form, de Marke-Geräte, en tire, comma numbers, model case, SMG, hu/ro formal, mined terms)
+        R += cat_rules.check(l, e, p)
+    except ImportError: pass
     return R
 def type_issues(ES, langs, snap):
     """translated product_type must be the same for all products of one ES type (majority vote)"""
