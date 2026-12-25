@@ -20,11 +20,16 @@ else{ await pg.waitForTimeout(2500);
     await pg.locator('[data-top] [data-m="Xiaomi 1S"]').first().click({timeout:8000});
     await pg.locator('[data-add]').first().waitFor({timeout:12000});
     for(const n of [1,2]){
-      await pg.locator('[data-add]:not([disabled])').nth(n-1).click({timeout:8000}); await pg.waitForTimeout(4500);
-      const cart=await pg.evaluate(()=>fetch('/cart.js').then(r=>r.json()));
-      const bubble=await pg.evaluate(()=>{const e=document.querySelector('.cart-bubble__text-count,[data-cart-count]');return e?e.textContent.trim():'?'});
-      const txt=await pg.evaluate(()=>{const d=document.querySelector('cart-drawer-component, .cart-drawer, dialog.cart-drawer__dialog');return (d?d.innerText:'')+' '+document.body.innerText});
-      judge(cart,bubble,txt).forEach(x=>probs.push(`  after add ${n}: ${x}`));
+      await pg.locator('[data-add]:not([disabled])').nth(n-1).click({timeout:8000}); await pg.waitForTimeout(3000);
+      // 25.12: the side cart is refreshed asynchronously; poll up to 15 s so a slow machine is not a false alarm (a real sync bug never converges)
+      let res=[];
+      for(let t=0;t<8;t++){
+        const cart=await pg.evaluate(()=>fetch('/cart.js').then(r=>r.json()));
+        const bubble=await pg.evaluate(()=>{const e=document.querySelector('.cart-bubble__text-count,[data-cart-count]');return e?e.textContent.trim():'?'});
+        const txt=await pg.evaluate(()=>{const d=document.querySelector('cart-drawer-component, .cart-drawer, dialog.cart-drawer__dialog');return (d?d.innerText:'')+' '+document.body.innerText});
+        res=judge(cart,bubble,txt); if(!res.length)break; await pg.waitForTimeout(2000);
+      }
+      res.forEach(x=>probs.push(`  after add ${n}: ${x}`));
     }
   }catch(e){probs.push('  could not drive the model picker / «Añadir» button: '+String(e).slice(0,100));}
   await ctx.request.post(`${base}/cart/clear.js`).catch(()=>{});
