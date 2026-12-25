@@ -1,0 +1,65 @@
+name: rastreo
+# Full paced crawl of tienda.mi-patin.es (every sitemap URL x 20 languages), resumable. Public pages only, no secrets.
+# Repo público = minutos ilimitados (no gastan el presupuesto de Actions de ewheel-shopify).
+# Lanzar: Actions → rastreo → Run workflow: mode=probe (50 URLs: ¿responde la tienda o Cloudflare?) | maps | run (activa y encadena porciones).
+# Estado: rama out-rastreo (un commit): map-<l>.txt, estado.json, problemas.jsonl. Pausa de 03:00 a 04:30 UTC (eWheel nocturno + velocidad); cron 04:35 UTC reanuda si estado.activo.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "probe | maps | run | stop", required: true, default: "probe"}
+      secs: {description: "segundos de esta porción (máx 3000)", required: false, default: "2700"}
+  schedule:
+    - cron: '35 4 * * *'
+permissions: {contents: write, actions: write}
+concurrency: {group: rastreo, cancel-in-progress: false}
+jobs:
+  porcion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - name: estado
+        run: |
+          mkdir -p estado
+          if git ls-remote --exit-code origin out-rastreo >/dev/null 2>&1; then
+            git fetch -q origin out-rastreo && git archive FETCH_HEAD | tar -x -C estado
+          fi
+          ls estado | head
+      - name: ejecutar
+        env: {MODE: "${{ inputs.mode || 'schedule' }}", SECS: "${{ inputs.secs || '2700' }}"}
+        run: |
+          set -e
+          h=$(date -u +%H%M); h=$((10#$h))
+          if [ "$MODE" = "stop" ]; then python3 - <<'PY'
+          import json,os
+          p='estado/estado.json'; d=json.load(open(p)) if os.path.exists(p) else {'idx':{},'n':0,'problemas':0,'bloqueos':0}
+          d['activo']=False; json.dump(d,open(p,'w'))
+          PY
+            echo "RESULT=detenido" >> $GITHUB_ENV; exit 0; fi
+          if [ "$MODE" = "schedule" ]; then
+            [ -f estado/estado.json ] && python3 -c "import json,sys; sys.exit(0 if json.load(open('estado/estado.json')).get('activo') else 1)" || { echo "RESULT=inactivo" >> $GITHUB_ENV; exit 0; }
+            MODE=run
+          fi
+          if [ "$MODE" = "run" ] && [ $h -ge 300 ] && [ $h -lt 430 ]; then echo "RESULT=pausa-nocturna" >> $GITHUB_ENV; exit 0; fi
+          [ -f estado/map-es.txt ] || python3 tools/rastreo/rastreo.py estado maps
+          if [ "$MODE" = "maps" ]; then echo "RESULT=mapas" >> $GITHUB_ENV; exit 0; fi
+          if [ "$MODE" = "probe" ]; then python3 tools/rastreo/rastreo.py estado probe 50 | tee probe.txt; echo "RESULT=$(tail -1 probe.txt)" >> $GITHUB_ENV; exit 0; fi
+          python3 - <<'PY'
+          import json,os
+          p='estado/estado.json'; d=json.load(open(p)) if os.path.exists(p) else {'idx':{},'n':0,'problemas':0,'bloqueos':0}
+          d['activo']=True; json.dump(d,open(p,'w'))
+          PY
+          r=$(python3 tools/rastreo/rastreo.py estado run "$SECS" | tail -1)
+          echo "RESULT=$r" >> $GITHUB_ENV
+      - name: guardar estado
+        if: always()
+        run: |
+          cd estado || exit 0
+          git init -q -b out-rastreo . && git config user.email "bot@users.noreply.github.com" && git config user.name "rastreo"
+          git add -A && git commit -qm "estado rastreo $(date -u +%FT%TZ): $RESULT" || exit 0
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" out-rastreo
+          python3 -c "import json;d=json.load(open('estado.json'));print('n',d['n'],'problemas',d['problemas'],'bloqueos',d['bloqueos'],d['idx'])"
+      - name: encadenar
+        if: env.RESULT == 'pausa'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run rastreo.yml -f mode=run -f secs=2700
