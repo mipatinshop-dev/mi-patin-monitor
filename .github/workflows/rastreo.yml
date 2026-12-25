@@ -30,6 +30,9 @@ jobs:
         run: |
           set -e
           h=$(date -u +%H%M); h=$((10#$h))
+          # pausa programada: tools/rastreo/PAUSA en main contiene una hora UTC; desde entonces no se arranca ninguna porción (borrar el archivo para reanudar)
+          git fetch -q origin main && P=$(git show origin/main:tools/rastreo/PAUSA 2>/dev/null || true)
+          if [ -n "$P" ] && [ "$MODE" != "probe" ] && [ "$MODE" != "stop" ] && [ "$(date -u +%s)" -ge "$(date -u -d "$P" +%s)" ]; then echo "RESULT=pausado" >> $GITHUB_ENV; exit 0; fi
           if [ "$MODE" = "stop" ]; then python3 - <<'PY'
           import json,os
           p='estado/estado.json'; d=json.load(open(p)) if os.path.exists(p) else {'idx':{},'n':0,'problemas':0,'bloqueos':0}
