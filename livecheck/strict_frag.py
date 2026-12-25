@@ -7,7 +7,7 @@ Fragments compared as multisets (separators kept, decimal comma = point):
 Errors (kind): code_lost / code_extra / code_changed (same letters, other separators: the lost hyphen) / word_lost / word_extra.
 ES-internal: es_size_nohyphen   size written without hyphen in ES while the same size has the hyphen elsewhere in the catalogue or card."""
 import json, re, sys, os, collections, html
-LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 ARD = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
 UNIT_SUF = re.compile(r'(?i)(?:wh|ah|mah|km/h|kmh|mm|cm|kg|km|v|w|a|m|l|ml|nm|mhz|pcs|uds?)$')
 def txt(h):

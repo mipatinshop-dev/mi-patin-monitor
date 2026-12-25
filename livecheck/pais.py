@@ -22,7 +22,7 @@ FAST = bool(os.environ.get("LANGS", "").strip())
 HERE = os.path.dirname(os.path.abspath(__file__))
 NPATH = next((p for p in (os.path.join(HERE, "normativa.json"), "/mnt/project-files/mi-patin/normativa/normativa.json") if os.path.exists(p)), None)
 NORMA = json.load(open(NPATH, encoding="utf-8"))["paises"]
-ALL_LOCS = "es en ru uk de fr it pt pl nl sv nb cs hu ro bg el hr tr ar".split()
+ALL_LOCS = "es en ru uk de fr it pt pl nl sv cs hu ro bg el hr".split()
 errs, warns, STATS, _last = [], [], {"req": 0, "429": 0}, [0.0]
 HITS, BLOG = {}, {}  # (path, word, context) -> [país·idioma]
 
@@ -43,8 +43,8 @@ OKCTX = re.compile(r"(?i)\(no homologad|\((não|не е|non|not|nicht|ne|nie) ho
 DATA = re.compile(r"(?i)(?<![\w-])(DGT|VMP|pen[ií]nsula\w*|en España|Real Decreto|in Spain|в Испании|in Spanien|en Espagne)(?![\w])")
 PAGES3 = ["/", "/collections/patinetes-electricos", "/collections/cascos-chalecos", "/products/patinete-niu-kqi-100p-es-gy",
           "/products/patinete-niu-kqi-100p-eu-gy", "/cart", "/search?q=casco"]
-OTHER = [("DE", "de"), ("DE", "es"), ("FR", "fr"), ("IT", "it"), ("PT", "pt"), ("PL", "ru"), ("NL", "en"), ("GR", "el"), ("BG", "bg"), ("MA", "ar"), ("TR", "tr"), ("SE", "sv")]
-OTHER_FAST = [("DE", "es"), ("FR", "en"), ("PL", "ru"), ("MA", "ar")]
+OTHER = [("DE", "de"), ("DE", "es"), ("FR", "fr"), ("IT", "it"), ("PT", "pt"), ("PL", "ru"), ("NL", "en"), ("GR", "el"), ("BG", "bg"), ("SE", "sv")]
+OTHER_FAST = [("DE", "es"), ("FR", "en"), ("PL", "ru")]
 
 
 def opener():

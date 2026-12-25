@@ -18,7 +18,7 @@ import collections, http.cookiejar, json, os, random, re, sys, time, urllib.pars
 BASE = os.environ.get("STORE", "https://tienda.mi-patin.es")
 PV = os.environ.get("PREVIEW_THEME_ID", "").strip()
 UA = "Mozilla/5.0 (compatible; mp-livecheck/1.1)"
-ALL = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+ALL = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 LANGS = [x for x in (os.environ.get("LANGS") or ",".join(ALL)).split(",") if x]
 SAMPLE = int(os.environ.get("FAM_SAMPLE", "40"))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -362,7 +362,7 @@ def selftest():
     ok(lang_findings("fr", ["Tipo"], ["Reforzada", "Normal"], ["Type"], ["Reforzada", "Normal"]), "palabra fuera de la tabla")
     ok(lang_findings("fr", ["Color"], ["Negro", "Azul"], ["Couleur"], ["Noir"]), "faltan plaquitas")
     for w, t in TR.items():   # the table itself: 19 languages, no separator inside a translation
-        for l in "ar bg cs de el en fr hr hu it nb nl pl pt-PT ro ru sv tr uk".split():
+        for l in "bg cs de el en fr hr hu it nl pl pt-PT ro ru sv uk".split():
             ok((t.get(l) or "").strip(), f"tabla: falta {l} de «{w}»")
             ok(" / " not in t[l] and ", " not in t[l] and "/" not in t[l], f"tabla: separador dentro de «{t[l]}»")
     ok(needs("Posición") and needs("GTC 8mm magnético") and not needs("DC 5.5x2.1mm") and not needs("VC 90x90°") and not needs("T850"), "needs")

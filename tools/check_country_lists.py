@@ -9,38 +9,29 @@ equal the countries open in checkout (catches the nightly overwrite). Exit 1 on 
 import json,re,sys,os,argparse,urllib.request
 from babel import Locale
 HERE=os.path.dirname(os.path.abspath(__file__))
-WL=HERE+'/../tienda/envios/ewheel-envios.json'
-OPEN=set('ES PT FR BE DE LU AT IT NL IE MT CY GR HR BG PL CZ HU RO SE EE LV LT SK FI CH TR MA RS MK'.split())  # 30 countries open (Andorra, Canarias, Ceuta, Melilla not); keep in sync with ewheel-envios.json
-LANGS="es ar bg cs de el en fr hr hu it nb nl pl pt-PT ro ru sv tr uk".split()
-NONEU={'CH','TR','MA','RS','MK'}; NEW={'EE','LV','LT','SK'}
+CFG=json.load(open(os.path.join(HERE,'..','config','paises-idiomas.json')))   # single source of truth (25.12)
+LANGS=CFG['idiomas']; CLOSED=set(CFG['cerrados']); NEW={'EE','LV','LT','SK'}
 ALT={('en','TR'):['Turkey']}
 def names(l,c): return [Locale.parse(l.replace('-','_')).territories[c]]+ALT.get((l,c),[])
 def nm(l,c): return names(l,c)[0]
 def has(l,c,t): return any(x in t for x in names(l,c))
-def open_set():
-    if not os.path.exists(WL): return set(OPEN)
-    d=json.load(open(WL)); out=set()
-    for e in d['destinos'] if 'destinos' in d else d.get('destinations',[]):
-        if e.get('abierto',True) is not False and not e.get('solo_regiones') and e.get('pais','')!='AD': out.add(e.get('pais') or e.get('iso'))
-    return out
+def open_set(): return set(CFG['abiertos'])
 def text(h): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',h))
 def check_doc(name,l,h,n_open):
     p=[]; t=text(h)
-    if name in('terms-of-service','condiciones-de-venta'):
-        for c in NONEU:
-            if not has(l,c,t): p.append(f'{l} {name}: missing {c} ({nm(l,c)})')
-        if has(l,'AD',t): p.append(f'{l} {name}: Andorra listed (not open)')
-    if name=='sobre-nosotros':
-        if not re.search(rf'(?<![\d,.]){n_open}(?![\d,.])',t): p.append(f'{l} {name}: number {n_open} not found')
-        if re.search(r'(?<![\d,.])24 (?!h|ч|ساعة|hod|óra|uur|tim|timer|godz|saat|годин|ore|heures|Stunden|horas|hrs)',t) and False: pass
-    if name in('shipping-policy','politica-de-envio','envios'):
-        for c in NONEU|NEW:
-            if not has(l,c,t): p.append(f'{l} {name}: missing {c} ({nm(l,c)})')
-        if has(l,'AD',t): p.append(f'{l} {name}: Andorra listed (not open)')
+    if name in('terms-of-service','condiciones-de-venta','shipping-policy','politica-de-envio','envios'):
+        for c in CLOSED:
+            if has(l,c,t): p.append(f'{l} {name}: closed country {c} ({nm(l,c)}) still listed')
+    if name=='sobre-nosotros' and not re.search(rf'(?<![\d,.]){n_open}(?![\d,.])',t): p.append(f'{l} {name}: number {n_open} not found')
+    if name in('shipping-policy','politica-de-envio'):
+        for c in open_set()-{'ES','PT'}:
+            if l=='es' and not has(l,c,t): p.append(f'{l} {name}: missing open country {c} ({nm(l,c)})')
     if name=='envios' and l=='es':
         for c in open_set():
             if not has(l,c,t): p.append(f'es envios (vehicle table / mp_ship.table): missing {c} ({nm(l,c)})')
     return p
+def locales_ok(home_html):
+    return [f'closed language {x} still in hreflang' for x in CFG['idiomas_cerrados'] if re.search(rf'hreflang="{x}"',home_html)]
 def meta_vs_markets(meta,markets):
     m=json.load(open(meta)); m=set(e['pais'] for e in m['destinos']) if isinstance(m,dict) else set(m)
     k=set(json.load(open(markets)))
@@ -68,23 +59,27 @@ def main(argv):
             for n,u in [('condiciones-de-venta','/pages/condiciones-de-venta'),('sobre-nosotros','/pages/sobre-nosotros'),('politica-de-envio','/pages/politica-de-envio'),('envios','/pages/envios'),('terms-of-service','/policies/terms-of-service'),('shipping-policy','/policies/shipping-policy')]:
                 try: P+=check_doc(n,l,get('https://tienda.mi-patin.es'+pre+u),n_open)
                 except Exception as e: P.append(f'{l} {n}: fetch failed {e}')
+    if a.live:
+        try: P+=locales_ok(urllib.request.urlopen(urllib.request.Request('https://tienda.mi-patin.es/',headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read().decode())
+        except Exception as e: P.append(f'home fetch failed {e}')
     if a.meta and a.markets: P+=meta_vs_markets(a.meta,a.markets)
     print('\n'.join(x[:140] for x in P[:80]) or 'OK 0 problems'); print(len(P),'problems') if P else None; return 1 if P else 0
 def selftest():
     import tempfile
-    good=lambda l:{ 'terms-of-service':' '.join(nm(l,c) for c in NONEU),'condiciones-de-venta':' '.join(nm(l,c) for c in NONEU),
-      'sobre-nosotros':f'{len(open_set())}','shipping-policy':' '.join(nm(l,c) for c in NONEU|NEW)}
-    bad=0;ok=0
+    O=open_set(); n=len(O)
+    ok=lambda l:' '.join(nm(l,c) for c in O)
     for l in LANGS:
-        for n,h in good(l).items():
-            if check_doc(n,l,h,len(open_set())): ok+=1
-    if ok: print('FAIL: good sample rejected'); return 1
-    b=good('en'); b['terms-of-service']=b['terms-of-service'].replace(nm('en','RS'),'')
-    if not check_doc('terms-of-service','en',b['terms-of-service'],30): print('FAIL: bad sample (no Serbia) passed'); return 1
-    if not check_doc('terms-of-service','en',b['terms-of-service']+' Andorra',30): print('FAIL: Andorra passed'); return 1
-    if not check_doc('sobre-nosotros','en','Shipping to 24 countries',30): print('FAIL: 24 passed'); return 1
-    W=sorted(open_set());json.dump(W[:-1],open('/tmp/m1.json','w'));json.dump(W,open('/tmp/m2.json','w'))
+        for nme in ['terms-of-service','condiciones-de-venta','sobre-nosotros','shipping-policy']:
+            h=str(n) if nme=='sobre-nosotros' else ok(l)
+            if check_doc(nme,l,h,n): print('FAIL: good sample rejected',l,nme,check_doc(nme,l,h,n)); return 1
+    g=ok('en')
+    if not check_doc('terms-of-service','en',g+' Switzerland',n): print('FAIL: closed country Switzerland passed'); return 1
+    if not check_doc('shipping-policy','en',g+' Turkey',n): print('FAIL: closed Turkey passed'); return 1
+    if not check_doc('sobre-nosotros','en','Shipping to 30 countries',n): print('FAIL: old number passed'); return 1
+    if not locales_ok('<link hreflang="ar" href="x">'): print('FAIL: closed language passed'); return 1
+    if locales_ok('<link hreflang="en" href="x">'): print('FAIL: good locale rejected'); return 1
+    W=sorted(O);json.dump(W[:-1],open('/tmp/m1.json','w'));json.dump(W,open('/tmp/m2.json','w'))
     if not meta_vs_markets('/tmp/m1.json','/tmp/m2.json'): print('FAIL: meta mismatch passed'); return 1
     if meta_vs_markets('/tmp/m2.json','/tmp/m2.json'): print('FAIL: equal lists rejected'); return 1
-    print('selftest OK (good passes, 5 bad samples fail)'); return 0
+    print('selftest OK (good passes, 6 bad samples fail)'); return 0
 if __name__=='__main__': sys.exit(main(sys.argv[1:]))

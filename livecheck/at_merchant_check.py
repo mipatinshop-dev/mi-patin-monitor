@@ -8,7 +8,7 @@ import json, os, re, subprocess, sys, tempfile, time
 UA = 'mp-gate/1.0'; BASE = 'https://tienda.mi-patin.es'
 ES_RET = 'Devolución en 14 días: el transporte de vuelta es por tu cuenta'
 ES_NOTE = 'temporalmente no disponible'
-LANGS = 'es en de fr it pt nl el hr bg pl cs hu ro sv ru uk nb tr ar'.split()
+LANGS = 'es en de fr it pt nl el hr bg pl cs hu ro sv ru uk'.split()
 PAGES = {'patinete': 'products/patinete-niu-kqi-300p-es-bk', 'casco': 'products/qido-urban-negro'}
 
 def ld_offers(h):

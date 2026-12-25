@@ -4,7 +4,7 @@ Usage: python3 collections_check.py <snapdir> [out.json] | --selftest
 Kinds (A, must be 0): empty (0 products but published), count_lang (product count differs from ES), title_missing, title_spanish (Spanish words in a translated title),
  title_dup (two collections of one language with the same title), desc_missing (ES has a description, language has none), missing_collection."""
 import json, re, sys, os, collections
-LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 SP = re.compile(r'\b(para|con|sin|del|los|las|repuestos|frenos|ruedas|cargadores|cascos|candados|accesorios|patinetes|baterías|manillar|neumáticos|recambios)\b', re.I)
 OKSP = {'pt': {'para', 'com', 'sin', 'frenos'}, 'it': {'con'}, 'ro': set(), 'fr': set()}
 def check(es, c, l):

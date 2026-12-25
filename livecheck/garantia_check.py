@@ -6,7 +6,7 @@ Fails if a «legal» word of the language appears within 45 chars of the digit 3
 """
 import html, os, re, subprocess, sys, tempfile, time
 UA = 'mp-gate/1.0'; BASE = 'https://tienda.mi-patin.es'
-LANGS = 'es en de fr it pt nl el hr bg pl cs hu ro sv ru uk nb tr ar'.split()
+LANGS = 'es en de fr it pt nl el hr bg pl cs hu ro sv ru uk'.split()
 PAGES = ['', 'products/patinete-niu-kqi-300p-es-bk', 'products/qido-urban-negro', 'collections/patinetes-electricos', 'cart']
 LEGAL = {
  'es': 'legal', 'en': 'legal|statutory', 'de': 'gesetzlich|Gewährleistung', 'fr': 'légale?s?', 'it': 'legale', 'pt': 'legal', 'nl': 'wettelijk',

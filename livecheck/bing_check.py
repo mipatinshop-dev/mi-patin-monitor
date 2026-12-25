@@ -3,7 +3,7 @@
 meta description 70..160 chars, title <=65, product/resource-card images have non-empty alt.
 usage: bing_check.py <base> [themeId] | --selftest"""
 import re,subprocess,html,sys
-LANGS=["","en","de","fr","it","pt","nl","pl","ru","uk","cs","hu","ro","bg","el","hr","sv","nb","tr","ar"]
+LANGS=["","en","de","fr","it","pt","nl","pl","ru","uk","cs","hu","ro","bg","el","hr","sv"]
 PATHS=["/","/collections/cargadores"]
 def judge(h,where):
     p=[]

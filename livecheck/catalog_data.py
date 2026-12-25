@@ -5,7 +5,7 @@ Kinds (all A, must be 0): price_bad (<=0/empty), price_lang (price differs from 
  avail_lang (availability differs from ES), sku_lang / sku_missing / sku_dup, variants_lang (count/option values differ), variant_es (Spanish colour word in a
  translated variant name), images_none, images_lang (photo set differs from ES), vendor_lang, missing_product."""
 import json, re, sys, os, collections
-LANGS = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LANGS = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 ESCOL = re.compile(r'\b(negro|negra|blanco|blanca|rojo|roja|azul|verde|gris|amarillo|naranja|rosa|plateado|dorado|morado|marrón|transparente)\b', re.I)
 def sig(p): return [(v['id'], v.get('sku') or '', v['price'], v.get('compare_at_price'), bool(v['available'])) for v in p['variants']]
 def check(es, lp, l):

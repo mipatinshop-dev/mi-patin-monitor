@@ -17,7 +17,7 @@ def main(a):
     st = '--no-selftest' not in a; a = [x for x in a if x != '--no-selftest']
     snap, out = a[0], a[1]; os.makedirs(out, exist_ok=True); rc = 0
     if prev:   # only products whose title/body/tags differ from the previous snapshot in ANY language are judged again (second and later rounds)
-        ch = set(); LG = ['es'] + [x for x in ('en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar'.split())]
+        ch = set(); LG = ['es'] + [x for x in ('en pt fr de it nl el hr bg pl cs hu ro sv ru uk'.split())]
         for l in LG:
             f0, f1 = f'{prev}/products-{l}.json', f'{snap}/products-{l}.json'
             old = {p['id']: (p.get('title'), p.get('body_html'), tuple(p.get('tags') or [])) for p in json.load(open(f0))} if os.path.exists(f0) else {}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """limites_envio.py — el dinero en los BORDES (auditoría nº 5, 24.12.2026), con carritos reales por la Storefront API, sin navegador y sin pedidos:
   1) umbral de envío gratis al céntimo (99,99 / 100,00 / 100,01 € …) en ES, Baleares, FR y PT;
-  2) pedido mínimo al céntimo en MT, CY y TR (149,99 no se puede enviar, 150,00 sí);
+  2) pedido mínimo al céntimo en MT y CY (149,99 no se puede enviar, 150,00 sí);
   3) recargo de pedido pequeño (+2,12 € por debajo de 6,05 €) con los importes reales más cercanos al borde;
   4) Ceuta y Melilla cerradas;
   5) vehículo + recambio: un solo método = tarifa del vehículo (tabla eWheel) + paquetería del recambio si el carrito no llega al envío gratis;
@@ -20,9 +20,9 @@ from envio_paises import D, RECARGO, expected, judge, q  # noqa: E402
 # (destino, céntimos buscados)
 BORDES = [('ES', 9999), ('ES', 10000), ('ES', 10001), ('FR', 14999), ('FR', 15000), ('FR', 15001),
           ('ES-PM', 19999), ('ES-PM', 20000), ('ES-PM', 20001), ('PT', 9999), ('PT', 10000),
-          ('MT', 14999), ('MT', 15000), ('CY', 29999), ('CY', 30000), ('TR', 14999), ('TR', 15000)]
+          ('MT', 14999), ('MT', 15000), ('CY', 29999), ('CY', 30000)]
 CERRADOS = ['ES-CE', 'ES-ML', 'ES-GC']
-CALLE = {'MT': 'Triq ir-Repubblika 58', 'CY': 'Ledra 100', 'TR': 'Istiklal Caddesi 100', 'FR': '10 Rue de Rivoli', 'ES-PM': 'Carrer de Sant Miquel 10'}
+CALLE = {'MT': 'Triq ir-Repubblika 58', 'CY': 'Ledra 100', 'FR': '10 Rue de Rivoli', 'ES-PM': 'Carrer de Sant Miquel 10'}
 # tarifa eWheel de 1 vehículo (EUR): destino -> (patinete, bicicleta); None = eWheel no lo envía
 VEHICULO = {'ES': (0, 0), 'PT': (0, 0), 'FR': (15, 60), 'DE': (15, 40), 'IT': (25, 80)}
 CODIGO_FALSO = 'MP-NO-EXISTE-2026'

@@ -7,7 +7,7 @@ import os, re, subprocess, sys, tempfile, time
 UA = 'mp-gate/1.0'
 BASE = 'https://tienda.mi-patin.es'
 PAGES = {'patinete': 'products/patinete-niu-kqi2-pro-es-gy', 'casco': 'products/cp05-urban-negro-m', 'chaleco': 'products/chaleco-reflectante-ewrv004'}
-LANGS = 'es en de fr it pt nl el hr bg pl cs hu ro sv ru uk nb tr ar'.split()
+LANGS = 'es en de fr it pt nl el hr bg pl cs hu ro sv ru uk'.split()
 
 def check_html(kind, lang, h):
     out = []

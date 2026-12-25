@@ -43,7 +43,7 @@ ES_UI = [
     "Otros destinos: plazos y precios", "Tu carrito está vacío", "Aranceles",
 ]
 # country -> text that must be on the product page shipping block (number of days / free from)
-COUNTRIES = {"ES": "100 €", "PT": "1–2", "FR": "2–3", "DE": "2–3", "CH": "300 €", "TR": "600 €", "MA": "800 €", "SE": "6–12"}
+COUNTRIES = {"ES": "100 €", "PT": "1–2", "FR": "2–3", "DE": "2–3", "SE": "6–12"}
 
 issues, warns = [], []
 N_LINKS = [0]

@@ -1,0 +1,8 @@
+{
+  "nota": "Fuente unica (25.12, Alex 16:34): paises abiertos y idiomas publicados. Cerrados SIN borrar: reabrir = mover de 'cerrados' a 'abiertos' (ver tienda/release-1225-sin-aduana/COMO-VOLVER.md).",
+  "abiertos": ["ES","PT","FR","BE","DE","LU","AT","IT","NL","IE","MT","CY","GR","HR","BG","PL","CZ","HU","RO","SE","EE","LV","LT","SK","FI"],
+  "cerrados": ["CH","TR","MA","RS","MK","AD"],
+  "idiomas": ["es","en","pt-PT","fr","de","it","nl","el","hr","bg","pl","cs","hu","ro","sv","ru","uk"],
+  "idiomas_cerrados": ["ar","tr","nb"],
+  "minimo_pedido": {"MT": 150, "CY": 300}
+}

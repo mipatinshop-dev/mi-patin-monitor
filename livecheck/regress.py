@@ -24,7 +24,7 @@ import sys, os, re, json, time, html, hashlib, collections, urllib.request, urll
 STORE = os.environ.get("STORE", "https://tienda.mi-patin.es").rstrip("/")
 PREVIEW = os.environ.get("PREVIEW", "").strip()
 PAUSE = float(os.environ.get("PAUSE", "0.8"))
-LANGS20 = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LANGS20 = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 UA = "Mozilla/5.0 (X11; Linux x86_64) regress-check"
 
 H_PHONE = "fa4c964ae39f3392ae8ab4cc5d8f323adc4a2b70e3c1cafb348c4cdf8ca4af28"

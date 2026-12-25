@@ -26,7 +26,7 @@ import html, http.cookiejar, json, os, re, sys, time, urllib.error, urllib.parse
 
 BASE = os.environ.get("STORE", "https://tienda.mi-patin.es")
 PV = (os.environ.get("PREVIEW_THEME_ID") or os.environ.get("PREVIEW") or "").strip()
-LANGS = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LANGS = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 HERE = os.path.dirname(os.path.abspath(__file__))
 # page type -> Spanish path.  Other languages are reached through the hreflang links of the Spanish LIVE page.
 PAGES = {

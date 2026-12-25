@@ -2,7 +2,7 @@
 """Pre-request live gate for Merchant misrepresentation review (22-23.12). 20 langs: company data, JSON-LD return/shipping, no 'legal' next to '3 years' warranty."""
 import re,json,time,subprocess,html,sys
 B='https://tienda.mi-patin.es'
-ALL=['','en','fr','de','it','pt','nl','pl','cs','hu','ro','bg','el','hr','sv','nb','tr','ru','uk','ar']
+ALL=['','en','fr','de','it','pt','nl','pl','cs','hu','ro','bg','el','hr','sv','ru','uk']
 LANGS=[x for x in (sys.argv[1].split(',') if len(sys.argv)>1 else ALL)]
 LEGAL=r'legal|légale|gesetzlich|legale|wettelijk|ustawow|zákonn|törvényes|законн|νόμιμ|νομικ|zakonsk|lagstadgad|lagliga|lovfest|yasal|قانون'
 GARW=r'jótáll|jotáll|garanz|garanț|garanţ|garant|warrant|gewährleist|jamstv|jamstw|záruk|garanci|гарант|εγγύη|εγγυη|garanti|ضمان|jotáll|gwarancj|gwarant|zaruk|jamstvo'

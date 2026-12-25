@@ -319,7 +319,7 @@ for f in ("check", "structure", "align", "layout_qa", "visual", "verstka", "layo
 chg = section("visual.txt", "## Cambios")
 # 18.12: one defect seen in 20 languages × 2 widths was 40 lines (390 lines on 18.12, the real empty button got lost).
 # Group by the defect itself: «[es 390px] /ar/collections/x: …» → «/collections/x: … ×N (es,ar · 390,1280)».
-LOC = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk nb tr ar".split()
+LOC = "es en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 def _key(p):
     src, _, rest = p.partition(": ")
     tags = []

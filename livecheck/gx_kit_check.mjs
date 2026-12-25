@@ -1,7 +1,7 @@
 // GX16 kit (collection cargadores): no Liquid error, valid JSON, every kit product exists on the storefront (not draft/404),
 // tiles rendered, button adds exactly the chosen charger+adapter (es phone+PC; other langs: render only). usage: node gx_kit_check.mjs <base> [themeId] | --selftest
 import { chromium } from 'playwright';
-const LOCS=(process.env.LOCS?process.env.LOCS.split(','):['es','en','de','fr','it','pt','nl','pl','ru','uk','cs','hu','ro','bg','el','hr','sv','nb','tr','ar']);
+const LOCS=(process.env.LOCS?process.env.LOCS.split(','):['es','en','de','fr','it','pt','nl','pl','ru','uk','cs','hu','ro','bg','el','hr','sv']);
 export function judge(html){const p=[]; if(/Liquid error/.test(html)) p.push('Liquid error in HTML');
  const i=html.indexOf('{"c":[{"k"'); if(i<0){p.push('kit JSON missing');return p;}
  let d; try{ d=new (class{})(); d=JSON.parse(html.slice(i).match(/^[\s\S]*?\}\]\}(?=<\/script>)/)[0]); }catch(e){p.push('kit JSON invalid');return p;}

@@ -35,12 +35,13 @@ D = {
  'BG': ('1000', 'Sofia', '', 11.95, 750, 0), 'PL': ('00-001', 'Warszawa', '', 9.95, 600, 0),
  'CZ': ('110 00', 'Praha', '', 9.95, 750, 0), 'HU': ('1011', 'Budapest', '', 11.95, 750, 0),
  'RO': ('010011', 'Bucuresti', 'B', 11.95, 750, 0), 'SE': ('111 20', 'Stockholm', '', 11.95, 750, 0),
- 'FI': ('00100', 'Helsinki', '', 11.95, 750, 0), 'CH': ('8001', 'Zurich', '', 9.95, 300, 0),
- 'TR': ('34000', 'Istanbul', '', 34.95, 600, 150), 'MA': ('10000', 'Rabat', '', 75, 800, 0),
+ 'FI': ('00100', 'Helsinki', '', 11.95, 750, 0),
  # abiertos el 24.12.2026 (tarifas de ewheel.es/pages/politica-de-envio, comprobadas el 23.12)
  'EE': ('10111', 'Tallinn', '', 9.95, 750, 0), 'LV': ('LV-1050', 'Riga', '', 9.95, 750, 0), 'LT': ('01100', 'Vilnius', '', 9.95, 750, 0),
- 'SK': ('811 01', 'Bratislava', '', 9.95, 750, 0), 'RS': ('11000', 'Beograd', '', 60, 600, 0), 'MK': ('1000', 'Skopje', '', 80, 600, 0),
- # cerrados: no están en la lista de envío de la tienda
+ 'SK': ('811 01', 'Bratislava', '', 9.95, 750, 0),
+ # cerrados: no están en la lista de envío de la tienda (CH TR MA RS MK cerrados el 25.12 por aduana: reabrir = volver a poner su fila con precio)
+ 'CH': ('8001', 'Zurich', '', None), 'TR': ('34000', 'Istanbul', '', None), 'MA': ('10000', 'Rabat', '', None),
+ 'RS': ('11000', 'Beograd', '', None), 'MK': ('1000', 'Skopje', '', None),
  'AD': ('AD500', 'Andorra la Vella', '', None),
  'SI': ('1000', 'Ljubljana', '', None), 'DK': ('1050', 'Kobenhavn', '', None), 'GB': ('SW1A 1AA', 'London', 'ENG', None),
  'US': ('10001', 'New York', 'NY', None), 'NO': ('0150', 'Oslo', '', None),

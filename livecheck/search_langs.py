@@ -33,7 +33,7 @@ def get(u):
         time.sleep(25)
     return ""
 T = json.load(open(TIPOS)) if os.path.exists(TIPOS) else {}
-L = os.environ.get("LANGS", "es,en,pt,fr,de,it,nl,pl,cs,hu,ro,sv,el,bg,hr,nb,tr,ru,uk,ar").split(",")
+L = os.environ.get("LANGS", "es,en,pt,fr,de,it,nl,pl,cs,hu,ro,sv,el,bg,hr,ru,uk").split(",")
 bad = []
 for l in L:
     pre = "" if l == "es" else "/" + l

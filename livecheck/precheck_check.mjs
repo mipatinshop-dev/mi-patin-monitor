@@ -3,7 +3,7 @@
 // absent on scooters, helmets, accessories, lights. Charger: battery nominal V and charger output V are SEPARATE chips and the
 // text never compares the output with the battery nominal. One warning only. Tyre: one size chip like 9x2,3. 20 languages, phone + PC.
 import {chromium} from 'playwright';
-const LANGS=['','en','de','fr','it','pt','nl','pl','ru','uk','cs','hu','ro','bg','el','hr','sv','nb','tr','ar'];
+const LANGS=['','en','de','fr','it','pt','nl','pl','ru','uk','cs','hu','ro','bg','el','hr','sv'];
 const SAMPLES=[
  {h:'cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi',k:'charger',gx:true,all:true},
  {h:'cargador-premium-48v-salida-54-6v-2a-conector-gx16-mi-patin-tienda',k:'charger',gx:false,all:false},
