@@ -22,6 +22,30 @@ def tyre_dash(et, bt):
         if gap and not has_dash: out.append(m.group(0))
     return out[:2]
 
+
+# ---- 1b. article codes / ETRTO / other hyphenated tokens: «CT002-C», «54-305», «70/65-6,5» must keep their hyphen
+HYPH = re.compile(r'(?<![\w.,/-])((?:\d+(?:[.,]\d+)?(?:[x×/]\d+(?:[.,]\d+)?)*)|(?:[A-Za-z]+\d+[A-Za-z]*))-(\d+(?:[.,]\d+)?|[A-Za-z]{1,2})(?![\w-])')
+def dash_lost(et, bt):
+    out = []
+    for m in HYPH.finditer(et):
+        a, b = m.groups()
+        if not re.search(r'\d', a) or len(a) + len(b) < 4 or re.fullmatch(r'\d{1,2}', a) and re.fullmatch(r'\d{1,3}', b) and False: continue
+        ra, rb = re.escape(a).replace(r'\.', '[.,]'), re.escape(b).replace(r'\.', '[.,]')
+        if re.search(r'(?<![\w.,/-])' + ra + r'-' + rb + r'(?![\w-])', bt, re.I): continue
+        if re.search(r'(?<![\w.,/-])' + ra + r'\s' + rb + r'(?![\w-])', bt, re.I): out.append(m.group(0))
+    return out[:2]
+
+# ---- 1c. multi-word model names keep ES capitals («Crossover Dual Max 2», not «Crossover dual max 2»)
+PHRASE = re.compile(r'(?<![\w])(?=((?:[A-Z][A-Za-z0-9]+ ){1,3}[A-Z0-9][A-Za-z0-9]*)(?![\w]))')
+def phrase_case(et, bt):
+    for m in PHRASE.finditer(et):
+        ph = m.group(1)
+        if ph.isupper() or len(ph) < 8 or len(ph.split()) < 3 or re.search(r'[.!?:;]\s$', et[max(0, m.start() - 2):m.start()]): continue
+        if re.search(re.escape(ph), bt): continue
+        found = re.search(re.escape(ph), bt, re.I)
+        if found and found.group(0).split()[1:] != ph.split()[1:]: return f'«{found.group(0)}» vs ES «{ph}»'   # only words after the first: a lower-cased first word is a common noun («display»)
+    return None
+
 # ---- 2. «entre otros» in the ES compatibility list must not vanish
 ES_OTROS = re.compile(r'(?i)\b(entre otros|y otros(?: modelos| patinetes)?|y m[aá]s modelos|etc\.)(?=\W|$)')
 OTROS = {'en': r'other|more|etc|among|including|e\.g', 'de': r'andere|weitere|u\. ?a\.|usw|etc|unter anderem|uvm|und mehr', 'fr': r'autres|etc|notamment|parmi', 'it': r'altri|altre|ecc|tra cui|fra cui|e altro', 'pt': r'outros|outras|etc|entre|incluindo', 'nl': r'andere|onder meer|o\.a\.|enz|etc|en meer', 'pl': r'inn|itp|m\.in|między innymi|i więcej|itd', 'el': r'άλλ|κ\.λπ|μεταξύ|και πολλ', 'hr': r'drug|ostal|itd|između ostalog|među ostalima|i više|i druge', 'bg': r'друг|др\.|и т\.н|наред с|сред', 'cs': r'další|jiné|jiných|atd|mimo jiné|aj\.|a více|mj\.', 'hu': r'más|további|egyéb|stb|többek|és még|illetve', 'ro': r'alte|altele|etc|printre|și altele|inclusiv', 'sv': r'andra|bland annat|m\.fl|etc|osv|bl\.a|med flera', 'ru': r'друг|и т\.д|и т\.п|прочи|среди|в том числе|и ещё|и др\.', 'uk': r'інш|та ін|серед|тощо|і т\.д|і т\.п|зокрема|та інші', 'nb': r'andre|blant annet|osv|bl\.a|m\.fl|etc|med flere', 'tr': r'diğer|ve benzeri|vb\.|vs\.|dahil|ve daha|arasında|başka', 'ar': r'غيرها|أخرى|اخرى|وغير|بين|من بينها|وأكثر|إلخ|وسواها|آخر'}
@@ -104,6 +128,10 @@ def check(l, e, p):
     etx, btx = tag(eb), tag(bb); ea, ba = et + ' ' + etx, bt + ' ' + btx
     x = tyre_dash(ea, ba)
     if x: R.append(('A', 'tyre_dash', 'body', f'hyphen of the size lost: {x}'))
+    x = dash_lost(ea, ba)
+    if x: R.append(('A', 'dash_lost', 'body', f'hyphen of the code/size lost: {x}'))
+    m = phrase_case(ea, ba)
+    if m: R.append(('A', 'phrase_case', 'body', m))
     if compat_otros(l, eb, bb): R.append(('A', 'compat_otros_lost', 'body', 'ES «entre otros / y otros» missing in the translated compatibility list'))
     if waterproof_raw(l, ea, ba): R.append(('A', 'waterproof_raw', 'body', 'waterproof left untranslated'))
     if l == 'el' and el_semicolon(ba): R.append(('A', 'el_semicolon', 'body', '«;» between model names (a question mark in Greek): use «·»'))
@@ -129,6 +157,9 @@ def selftest():
     assert not k('en', e, ok), k('en', e, ok)
     assert 'tyre_dash' in k('en', e, dict(ok, title='Tyre 9.5x2.5 6.1')) and 'tyre_dash' in k('de', e, P('Reifen 9,5x2,5 6,1', ok['body_html'])) and 'tyre_dash' not in k('de', e, P('Reifen 9,5x2,5-6,1', ok['body_html']))
     assert 'compat_otros_lost' in k('en', e, dict(ok, body_html=ok['body_html'].replace(', among others', ''))) and 'compat_otros_lost' not in k('de', e, dict(ok, body_html=ok['body_html'].replace('among others', 'unter anderem')))
+    assert 'dash_lost' in k('en', P('x', '<ul><li>Incluye: 1x Rueda 70/65-6,5 &amp; 1x Soporte CT002-C</li></ul>'), P('x', '<ul><li>Includes: 1x Wheel 70/65 6,5 &amp; 1x Bracket CT002-C</li></ul>')) and 'dash_lost' not in k('en', P('x', '<ul><li>Incluye: 1x Rueda 70/65-6,5 &amp; 1x Soporte CT002-C</li></ul>'), P('x', '<ul><li>Includes: 1x Wheel 70/65-6,5 &amp; 1x Bracket CT002-C</li></ul>'))
+    assert 'dash_lost' in k('de', P('x', '<p>Tubo 54-305 y soporte CT002-C</p>'), P('x', '<p>Schlauch 54 305 und Halter CT002 C</p>')) and 'dash_lost' not in k('de', P('x', '<p>Autonomía 30-40 km</p>'), P('x', '<p>Reichweite 30 bis 40 km</p>'))
+    assert 'phrase_case' in k('en', P('Cargador Crossover Dual Max 2', '<p>x</p>'), P('Charger Crossover dual max 2', '<p>x</p>')) and 'phrase_case' not in k('en', P('Cargador Crossover Dual Max 2', '<p>x</p>'), P('Charger Crossover Dual Max 2', '<p>x</p>'))
     ew = P('Conector', '<p>Conector waterproof de 4 pines</p>')
     assert 'waterproof_raw' in k('it', ew, P('Connettore', '<p>connettore waterproof a 4 pin</p>')) and 'waterproof_raw' not in k('it', ew, P('Connettore', '<p>connettore impermeabile a 4 pin</p>'))
     assert 'el_semicolon' in k('el', e, P('x', '<p>Mi 5 Max; Dualtron</p>')) and 'el_semicolon' not in k('el', e, P('x', '<p>Mi 5 Max· Dualtron. Είναι αυτό; Ναι</p>'))
