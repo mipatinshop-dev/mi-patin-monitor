@@ -249,7 +249,7 @@ def main():
                                        "country_code": cc, "language_code": "es", "return_to": "/"}).encode()
         get(co, "/localization", data=body)
         st, html, _ = get(co, PAGES[2])
-        txt = visible(html).replace('\xa0', ' ')   # 25.12: «100&nbsp;€» (no line break before €) is the same text
+        txt = visible(html).replace('&nbsp;', ' ').replace('\xa0', ' ')   # 25.12: «100&nbsp;€» (entity or char) is the same text as «100 €»
         if need not in txt:
             issues.append(f"[país {cc}] ficha de producto: falta «{need}» en el bloque de envío")
         if cc in ("CH", "TR", "MA") and "incluidos" in txt and "Aranceles e impuestos incluidos" in txt:
