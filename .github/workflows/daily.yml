@@ -25,10 +25,6 @@ jobs:
           node livecheck/checkout.mjs; echo "k=$?" > /tmp/k; cat livecheck-out/checkout.md >> "$GITHUB_STEP_SUMMARY"
       - name: velocidad (Lighthouse, gratis)
         run: python3 tools/speed.py; cat out/speed.md >> "$GITHUB_STEP_SUMMARY"
-      - name: lista de paises igual en checkout, paginas y politicas (20 idiomas)
-        run: |
-          python3 tools/check_country_lists.py --selftest
-          python3 tools/check_country_lists.py --live | tee /tmp/paises.txt; echo "kp=${PIPESTATUS[0]}" >> /tmp/k
       - name: problemas -> canal de alertas
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -37,11 +33,6 @@ jobs:
             pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open" --jq '[.[]|select(.title|startswith("Canal de alertas"))][0].number')
             [ -n "$pr" ] && gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="🔴 **Checkout: nombres de envío (diario)** (código $k; 2 = el checkout no cargó)
           $(grep '^- P' livecheck-out/checkout.md 2>/dev/null)"
-          fi
-          if grep -q '^kp=1' /tmp/k 2>/dev/null; then
-            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open" --jq '[.[]|select(.title|startswith("Canal de alertas"))][0].number')
-            [ -n "$pr" ] && gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="🔴 **Lista de países distinta (diario)**
-          $(head -30 /tmp/paises.txt)"
           fi
           n=$(grep -c '^- P' out/speed.md || true)
           [ "$n" = "0" ] && exit 0

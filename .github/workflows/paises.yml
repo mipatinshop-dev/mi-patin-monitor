@@ -1,0 +1,24 @@
+name: paises
+on:
+  schedule: [{cron: "0 6 * * *"}]   # 07:00 Madrid (invierno): despues de la actualizacion nocturna (~05:15)
+  workflow_dispatch:
+permissions: {contents: read, issues: write, pull-requests: write}
+jobs:
+  paises:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install babel
+      - name: lista de paises igual en checkout, paginas y politicas (20 idiomas)
+        run: |
+          python3 tools/check_country_lists.py --selftest
+          python3 tools/check_country_lists.py --live | tee /tmp/paises.txt; echo "kp=${PIPESTATUS[0]}" > /tmp/kp
+      - name: problemas -> canal de alertas
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          grep -q '^kp=0' /tmp/kp && exit 0
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open" --jq '[.[]|select(.title|startswith("Canal de alertas"))][0].number')
+          [ -n "$pr" ] && gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -f body="🔴 **Lista de países distinta (07:00)**
+          $(head -30 /tmp/paises.txt)"
+          exit 1
