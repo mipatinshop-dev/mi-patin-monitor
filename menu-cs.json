@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Náhradní díly",
+  "href": "/cs/collections",
+  "groups": [
+   {
+    "label": "KOLA, PNEUMATIKY A DUŠE",
+    "href": "/cs/collections/ruedas",
+    "kids": [
+     {
+      "label": "Pneumatika",
+      "href": "/cs/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Plná pneumatika",
+      "href": "/cs/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Duše",
+      "href": "/cs/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Ráfek",
+      "href": "/cs/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "BRZDY",
+    "href": "/cs/collections/frenos",
+    "kids": [
+     {
+      "label": "Brzdový kotouč",
+      "href": "/cs/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Brzdová destička",
+      "href": "/cs/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Brzdová páčka",
+      "href": "/cs/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Třmen a držák",
+      "href": "/cs/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Sada brzd",
+      "href": "/cs/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "BATERIE A BMS",
+    "href": "/cs/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Baterie",
+      "href": "/cs/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/cs/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Nabíjecí port",
+      "href": "/cs/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Připojovací kabel baterie",
+      "href": "/cs/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELEKTRONIKA",
+    "href": "/cs/collections/electronica",
+    "kids": [
+     {
+      "label": "Řídicí jednotka",
+      "href": "/cs/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Displej",
+      "href": "/cs/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Plyn a PAS senzor",
+      "href": "/cs/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Ovládací tlačítka",
+      "href": "/cs/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Sběrnicový kabel a příslušenství",
+      "href": "/cs/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTORY",
+    "href": "/cs/collections/motor",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/cs/collections/motor/sub-motor"
+     },
+     {
+      "label": "Deska Hallova senzoru",
+      "href": "/cs/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Kabel motoru",
+      "href": "/cs/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "ODPRUŽENÍ",
+    "href": "/cs/collections/suspension",
+    "kids": [
+     {
+      "label": "Odpružená vidlice",
+      "href": "/cs/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Pevná vidlice",
+      "href": "/cs/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Tlumič",
+      "href": "/cs/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Rameno odpružení",
+      "href": "/cs/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MECHANIKA",
+    "href": "/cs/collections/mecanica",
+    "kids": [
+     {
+      "label": "Blatník",
+      "href": "/cs/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Řídítková tyč a příslušenství",
+      "href": "/cs/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Skládací mechanismus a příslušenství",
+      "href": "/cs/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Řídítka",
+      "href": "/cs/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Stojánek",
+      "href": "/cs/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Šrouby a matice",
+      "href": "/cs/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "SPOTŘEBNÍ MATERIÁL A NÁŘADÍ",
+    "href": "/cs/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Nářadí",
+      "href": "/cs/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Konektor",
+      "href": "/cs/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Ruční pumpy",
+      "href": "/cs/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Smršťovací bužírka",
+      "href": "/cs/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Lepicí a izolační páska",
+      "href": "/cs/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "PODLE PROBLÉMU",
+    "href": "/cs/collections",
+    "kids": [
+     {
+      "label": "Píchlá nebo ojetá pneumatika",
+      "href": "/cs/collections/ruedas"
+     },
+     {
+      "label": "Nenabíjí se",
+      "href": "/cs/collections/cargadores"
+     },
+     {
+      "label": "Špatně brzdí",
+      "href": "/cs/collections/frenos"
+     },
+     {
+      "label": "Nezapíná se nebo hlásí chybu",
+      "href": "/cs/collections/electronica"
+     },
+     {
+      "label": "Baterie málo vydrží",
+      "href": "/cs/collections/baterias-bms"
+     },
+     {
+      "label": "Vůle nebo hluk",
+      "href": "/cs/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Nabíječky",
+  "href": "/cs/collections/cargadores",
+  "groups": [
+   {
+    "label": "Základní",
+    "href": "/cs/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Vysoký výkon",
+    "href": "/cs/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/cs/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adaptéry",
+    "href": "/cs/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Příslušenství",
+  "href": "/cs/collections/accesorios",
+  "groups": [
+   {
+    "label": "PŘILBY A REFLEXNÍ VESTY",
+    "href": "/cs/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Helmy",
+      "href": "/cs/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Vesty a reflexní prvky",
+      "href": "/cs/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Chrániče",
+      "href": "/cs/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STYL",
+    "href": "/cs/collections/estilo",
+    "kids": [
+     {
+      "label": "Červená",
+      "href": "/cs/collections/estilo-rojo"
+     },
+     {
+      "label": "Modrá",
+      "href": "/cs/collections/estilo-azul"
+     },
+     {
+      "label": "Stříbrná",
+      "href": "/cs/collections/estilo-plata"
+     },
+     {
+      "label": "Žlutá",
+      "href": "/cs/collections/estilo-amarillo"
+     },
+     {
+      "label": "Zelená",
+      "href": "/cs/collections/estilo-verde"
+     },
+     {
+      "label": "Oranžová",
+      "href": "/cs/collections/estilo-naranja"
+     },
+     {
+      "label": "Bílá",
+      "href": "/cs/collections/estilo-blanco"
+     },
+     {
+      "label": "Fialová",
+      "href": "/cs/collections/estilo-violeta"
+     },
+     {
+      "label": "Vícebarevná",
+      "href": "/cs/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Elektrické koloběžky",
+  "href": "/cs/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Elektrokola",
+  "href": "/cs/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/cs/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Skládací fatbike",
+    "href": "/cs/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Městská kola",
+    "href": "/cs/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Horská kola",
+    "href": "/cs/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Náhradní díly pro elektrokolo",
+    "href": "/cs/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/cs/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Nápověda",
+  "href": "/cs/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

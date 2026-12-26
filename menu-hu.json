@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Alkatrészek",
+  "href": "/hu/collections",
+  "groups": [
+   {
+    "label": "KEREKEK, GUMIK ÉS BELSŐK",
+    "href": "/hu/collections/ruedas",
+    "kids": [
+     {
+      "label": "Gumiabroncs",
+      "href": "/hu/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Tömör gumi",
+      "href": "/hu/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Belső gumi",
+      "href": "/hu/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Felni",
+      "href": "/hu/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "FÉKEK",
+    "href": "/hu/collections/frenos",
+    "kids": [
+     {
+      "label": "Féktárcsa",
+      "href": "/hu/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Fékbetét",
+      "href": "/hu/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Fékkar",
+      "href": "/hu/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Féknyereg és tartó",
+      "href": "/hu/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Fékkészlet",
+      "href": "/hu/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "AKKUMULÁTOROK ÉS BMS",
+    "href": "/hu/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Akkumulátor",
+      "href": "/hu/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/hu/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Töltőport",
+      "href": "/hu/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Akkumulátor csatlakozókábel",
+      "href": "/hu/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELEKTRONIKA",
+    "href": "/hu/collections/electronica",
+    "kids": [
+     {
+      "label": "Vezérlő",
+      "href": "/hu/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Kijelző",
+      "href": "/hu/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Gázkar és PAS-érzékelő",
+      "href": "/hu/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Gombpanel",
+      "href": "/hu/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Buszkábel és kiegészítők",
+      "href": "/hu/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTOROK",
+    "href": "/hu/collections/motor",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/hu/collections/motor/sub-motor"
+     },
+     {
+      "label": "Hall-szenzor panel",
+      "href": "/hu/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Motorkábel",
+      "href": "/hu/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "FELFÜGGESZTÉS",
+    "href": "/hu/collections/suspension",
+    "kids": [
+     {
+      "label": "Teleszkópos villa",
+      "href": "/hu/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Merev villa",
+      "href": "/hu/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Lengéscsillapító",
+      "href": "/hu/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Felfüggesztési kar",
+      "href": "/hu/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MECHANIKA",
+    "href": "/hu/collections/mecanica",
+    "kids": [
+     {
+      "label": "Sárvédő",
+      "href": "/hu/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Kormányoszlop és kiegészítők",
+      "href": "/hu/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Összecsukó mechanizmus és kiegészítők",
+      "href": "/hu/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Kormányok",
+      "href": "/hu/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Támasztóláb",
+      "href": "/hu/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Csavarok",
+      "href": "/hu/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "FOGYÓ ALKATRÉSZEK ÉS SZERSZÁMOK",
+    "href": "/hu/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Szerszám",
+      "href": "/hu/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Csatlakozó",
+      "href": "/hu/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Kézi pumpák",
+      "href": "/hu/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Zsugorcső",
+      "href": "/hu/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Ragasztó- és szigetelőszalag",
+      "href": "/hu/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "PROBLÉMA SZERINT",
+    "href": "/hu/collections",
+    "kids": [
+     {
+      "label": "Defekt vagy kopott gumi",
+      "href": "/hu/collections/ruedas"
+     },
+     {
+      "label": "Nem tölt",
+      "href": "/hu/collections/cargadores"
+     },
+     {
+      "label": "Rosszul fékez",
+      "href": "/hu/collections/frenos"
+     },
+     {
+      "label": "Nem kapcsol be vagy hibát jelez",
+      "href": "/hu/collections/electronica"
+     },
+     {
+      "label": "Gyorsan merül az akku",
+      "href": "/hu/collections/baterias-bms"
+     },
+     {
+      "label": "Holtjáték vagy zajok",
+      "href": "/hu/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Töltők",
+  "href": "/hu/collections/cargadores",
+  "groups": [
+   {
+    "label": "Alap",
+    "href": "/hu/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Nagy teljesítményű",
+    "href": "/hu/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/hu/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adapterek",
+    "href": "/hu/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Kiegészítők",
+  "href": "/hu/collections/accesorios",
+  "groups": [
+   {
+    "label": "BUKÓSISAKOK ÉS LÁTHATÓSÁGI MELLÉNYEK",
+    "href": "/hu/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Bukósisakok",
+      "href": "/hu/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Mellények és fényvisszaverők",
+      "href": "/hu/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Protektorok",
+      "href": "/hu/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STÍLUS",
+    "href": "/hu/collections/estilo",
+    "kids": [
+     {
+      "label": "Piros",
+      "href": "/hu/collections/estilo-rojo"
+     },
+     {
+      "label": "Kék",
+      "href": "/hu/collections/estilo-azul"
+     },
+     {
+      "label": "Ezüst",
+      "href": "/hu/collections/estilo-plata"
+     },
+     {
+      "label": "Sárga",
+      "href": "/hu/collections/estilo-amarillo"
+     },
+     {
+      "label": "Zöld",
+      "href": "/hu/collections/estilo-verde"
+     },
+     {
+      "label": "Narancssárga",
+      "href": "/hu/collections/estilo-naranja"
+     },
+     {
+      "label": "Fehér",
+      "href": "/hu/collections/estilo-blanco"
+     },
+     {
+      "label": "Lila",
+      "href": "/hu/collections/estilo-violeta"
+     },
+     {
+      "label": "Többszínű",
+      "href": "/hu/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Elektromos rollerek",
+  "href": "/hu/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Elektromos kerékpárok",
+  "href": "/hu/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/hu/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Összecsukható fatbike",
+    "href": "/hu/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Városi kerékpárok",
+    "href": "/hu/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Hegyikerékpárok",
+    "href": "/hu/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Alkatrészek elektromos kerékpárhoz",
+    "href": "/hu/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/hu/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Egyebek",
+  "href": null,
+  "groups": []
+ }
+]

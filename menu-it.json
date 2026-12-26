@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Ricambi",
+  "href": "/it/collections",
+  "groups": [
+   {
+    "label": "RUOTE, PNEUMATICI E CAMERE D'ARIA",
+    "href": "/it/collections/ruedas",
+    "kids": [
+     {
+      "label": "Pneumatico",
+      "href": "/it/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Ruota piena",
+      "href": "/it/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Camera d'aria",
+      "href": "/it/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Cerchio",
+      "href": "/it/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "FRENI",
+    "href": "/it/collections/frenos",
+    "kids": [
+     {
+      "label": "Disco freno",
+      "href": "/it/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Pastiglia freno",
+      "href": "/it/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Leva del freno",
+      "href": "/it/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Pinza e supporto",
+      "href": "/it/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Kit freni",
+      "href": "/it/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "BATTERIE E BMS",
+    "href": "/it/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Batteria",
+      "href": "/it/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/it/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Porta di ricarica",
+      "href": "/it/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Cavo di collegamento batteria",
+      "href": "/it/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELETTRONICA",
+    "href": "/it/collections/electronica",
+    "kids": [
+     {
+      "label": "Centralina",
+      "href": "/it/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Display",
+      "href": "/it/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Acceleratore e sensore PAS",
+      "href": "/it/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Pulsantiera",
+      "href": "/it/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Cavo bus e accessori",
+      "href": "/it/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTORI",
+    "href": "/it/collections/motor",
+    "kids": [
+     {
+      "label": "Motore",
+      "href": "/it/collections/motor/sub-motor"
+     },
+     {
+      "label": "Scheda sensore Hall",
+      "href": "/it/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Cavo motore",
+      "href": "/it/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "SOSPENSIONI",
+    "href": "/it/collections/suspension",
+    "kids": [
+     {
+      "label": "Forcella ammortizzata",
+      "href": "/it/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Forcella rigida",
+      "href": "/it/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Ammortizzatore",
+      "href": "/it/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Braccio della sospensione",
+      "href": "/it/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MECCANICA",
+    "href": "/it/collections/mecanica",
+    "kids": [
+     {
+      "label": "Parafango",
+      "href": "/it/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Piantone e accessori",
+      "href": "/it/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Meccanismo di piegatura e accessori",
+      "href": "/it/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Manubri",
+      "href": "/it/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Cavalletto",
+      "href": "/it/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Viteria",
+      "href": "/it/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "MATERIALI DI CONSUMO E UTENSILI",
+    "href": "/it/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Utensile",
+      "href": "/it/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Connettore",
+      "href": "/it/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Pompe manuali",
+      "href": "/it/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Guaina termorestringente",
+      "href": "/it/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Nastro adesivo e isolante",
+      "href": "/it/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "PER PROBLEMA",
+    "href": "/it/collections",
+    "kids": [
+     {
+      "label": "Foratura o gomma consumata",
+      "href": "/it/collections/ruedas"
+     },
+     {
+      "label": "Non si carica",
+      "href": "/it/collections/cargadores"
+     },
+     {
+      "label": "Frena male",
+      "href": "/it/collections/frenos"
+     },
+     {
+      "label": "Non si accende o dà errore",
+      "href": "/it/collections/electronica"
+     },
+     {
+      "label": "La batteria dura poco",
+      "href": "/it/collections/baterias-bms"
+     },
+     {
+      "label": "Gioco o rumori",
+      "href": "/it/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Caricabatterie",
+  "href": "/it/collections/cargadores",
+  "groups": [
+   {
+    "label": "Base",
+    "href": "/it/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Alta potenza",
+    "href": "/it/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/it/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adattatori",
+    "href": "/it/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Accessori",
+  "href": "/it/collections/accesorios",
+  "groups": [
+   {
+    "label": "CASCHI E GILET RIFLETTENTI",
+    "href": "/it/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Caschi",
+      "href": "/it/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Gilet e catarifrangenti",
+      "href": "/it/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Protezioni",
+      "href": "/it/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STILE",
+    "href": "/it/collections/estilo",
+    "kids": [
+     {
+      "label": "Rosso",
+      "href": "/it/collections/estilo-rojo"
+     },
+     {
+      "label": "Blu",
+      "href": "/it/collections/estilo-azul"
+     },
+     {
+      "label": "Argento",
+      "href": "/it/collections/estilo-plata"
+     },
+     {
+      "label": "Giallo",
+      "href": "/it/collections/estilo-amarillo"
+     },
+     {
+      "label": "Verde",
+      "href": "/it/collections/estilo-verde"
+     },
+     {
+      "label": "Arancione",
+      "href": "/it/collections/estilo-naranja"
+     },
+     {
+      "label": "Bianco",
+      "href": "/it/collections/estilo-blanco"
+     },
+     {
+      "label": "Viola",
+      "href": "/it/collections/estilo-violeta"
+     },
+     {
+      "label": "Multicolore",
+      "href": "/it/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Monopattini",
+  "href": "/it/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "E-bike",
+  "href": "/it/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/it/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Fatbike pieghevole",
+    "href": "/it/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Biciclette urbane",
+    "href": "/it/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Mountain bike",
+    "href": "/it/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Ricambi per bicicletta elettrica",
+    "href": "/it/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/it/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Aiuto",
+  "href": "/it/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

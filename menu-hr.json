@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Rezervni dijelovi",
+  "href": "/hr/collections",
+  "groups": [
+   {
+    "label": "KOTAČI, GUME I ZRAČNICE",
+    "href": "/hr/collections/ruedas",
+    "kids": [
+     {
+      "label": "Guma",
+      "href": "/hr/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Puna guma",
+      "href": "/hr/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Zračnica",
+      "href": "/hr/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Felga",
+      "href": "/hr/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "KOČNICE",
+    "href": "/hr/collections/frenos",
+    "kids": [
+     {
+      "label": "Kočioni disk",
+      "href": "/hr/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Kočione pločice",
+      "href": "/hr/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Ručica kočnice",
+      "href": "/hr/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Čeljust i nosač",
+      "href": "/hr/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Set kočnica",
+      "href": "/hr/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "BATERIJE I BMS",
+    "href": "/hr/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Baterija",
+      "href": "/hr/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/hr/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Priključak za punjenje",
+      "href": "/hr/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Priključni kabel baterije",
+      "href": "/hr/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELEKTRONIKA",
+    "href": "/hr/collections/electronica",
+    "kids": [
+     {
+      "label": "Kontroler",
+      "href": "/hr/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Zaslon / Display",
+      "href": "/hr/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Gas i PAS senzor",
+      "href": "/hr/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Tipkovnica s tipkama",
+      "href": "/hr/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Bus kabel i pribor",
+      "href": "/hr/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTORI",
+    "href": "/hr/collections/motor",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/hr/collections/motor/sub-motor"
+     },
+     {
+      "label": "Ploča Hallovog senzora",
+      "href": "/hr/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Kabel motora",
+      "href": "/hr/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "OVJES",
+    "href": "/hr/collections/suspension",
+    "kids": [
+     {
+      "label": "Teleskopska vilica",
+      "href": "/hr/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Kruta vilica",
+      "href": "/hr/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Amortizer",
+      "href": "/hr/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Krak ovjesa",
+      "href": "/hr/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MEHANIKA",
+    "href": "/hr/collections/mecanica",
+    "kids": [
+     {
+      "label": "Blatobran",
+      "href": "/hr/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Upravljačka šipka i pribor",
+      "href": "/hr/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Mehanizam sklapanja i pribor",
+      "href": "/hr/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Upravljači",
+      "href": "/hr/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Stalak",
+      "href": "/hr/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Vijci i matice",
+      "href": "/hr/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "POTROŠNI MATERIJAL I ALATI",
+    "href": "/hr/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Alat",
+      "href": "/hr/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Konektor",
+      "href": "/hr/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Ručne pumpe",
+      "href": "/hr/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Termoskupljajuća cijev",
+      "href": "/hr/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Ljepljiva i izolacijska traka",
+      "href": "/hr/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "PREMA PROBLEMU",
+    "href": "/hr/collections",
+    "kids": [
+     {
+      "label": "Probušena ili istrošena guma",
+      "href": "/hr/collections/ruedas"
+     },
+     {
+      "label": "Ne puni se",
+      "href": "/hr/collections/cargadores"
+     },
+     {
+      "label": "Loše koči",
+      "href": "/hr/collections/frenos"
+     },
+     {
+      "label": "Ne uključuje se ili javlja grešku",
+      "href": "/hr/collections/electronica"
+     },
+     {
+      "label": "Baterija kratko traje",
+      "href": "/hr/collections/baterias-bms"
+     },
+     {
+      "label": "Zračnost ili buka",
+      "href": "/hr/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Punjači",
+  "href": "/hr/collections/cargadores",
+  "groups": [
+   {
+    "label": "Osnovni",
+    "href": "/hr/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Velika snaga",
+    "href": "/hr/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/hr/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adapteri",
+    "href": "/hr/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Dodatna oprema",
+  "href": "/hr/collections/accesorios",
+  "groups": [
+   {
+    "label": "KACIGE I REFLEKTIRAJUĆI PRSLUCI",
+    "href": "/hr/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Kacige",
+      "href": "/hr/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Prsluci i reflektori",
+      "href": "/hr/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Štitnici",
+      "href": "/hr/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STIL",
+    "href": "/hr/collections/estilo",
+    "kids": [
+     {
+      "label": "Crvena",
+      "href": "/hr/collections/estilo-rojo"
+     },
+     {
+      "label": "Plava",
+      "href": "/hr/collections/estilo-azul"
+     },
+     {
+      "label": "Srebrna",
+      "href": "/hr/collections/estilo-plata"
+     },
+     {
+      "label": "Žuta",
+      "href": "/hr/collections/estilo-amarillo"
+     },
+     {
+      "label": "Zelena",
+      "href": "/hr/collections/estilo-verde"
+     },
+     {
+      "label": "Narančasta",
+      "href": "/hr/collections/estilo-naranja"
+     },
+     {
+      "label": "Bijela",
+      "href": "/hr/collections/estilo-blanco"
+     },
+     {
+      "label": "Ljubičasta",
+      "href": "/hr/collections/estilo-violeta"
+     },
+     {
+      "label": "Višebojna",
+      "href": "/hr/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Električni romobili",
+  "href": "/hr/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Električni bicikli",
+  "href": "/hr/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/hr/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Sklopivi fatbike",
+    "href": "/hr/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Gradski bicikli",
+    "href": "/hr/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Brdski bicikli",
+    "href": "/hr/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Rezervni dijelovi za električni bicikl",
+    "href": "/hr/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/hr/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Više",
+  "href": null,
+  "groups": []
+ }
+]

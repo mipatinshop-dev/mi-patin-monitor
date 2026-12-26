@@ -1,0 +1,368 @@
+[
+ {
+  "label": "Reservdelar",
+  "href": "/sv/collections",
+  "groups": [
+   {
+    "label": "HJUL, DÄCK OCH SLANGAR",
+    "href": "/sv/collections/ruedas",
+    "kids": [
+     {
+      "label": "Däck",
+      "href": "/sv/collections/ruedas/sub-neumatico"
+     },
+     {
+      "label": "Massivt däck",
+      "href": "/sv/collections/ruedas/sub-rueda-maciza"
+     },
+     {
+      "label": "Slang",
+      "href": "/sv/collections/ruedas/sub-camara"
+     },
+     {
+      "label": "Fälg",
+      "href": "/sv/collections/ruedas/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "BROMSAR",
+    "href": "/sv/collections/frenos",
+    "kids": [
+     {
+      "label": "Bromsskiva",
+      "href": "/sv/collections/frenos/sub-disco"
+     },
+     {
+      "label": "Bromsbelägg",
+      "href": "/sv/collections/frenos/sub-pastilla"
+     },
+     {
+      "label": "Bromshandtag",
+      "href": "/sv/collections/frenos/sub-maneta-de-freno"
+     },
+     {
+      "label": "Bromsok och fäste",
+      "href": "/sv/collections/frenos/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Bromskit",
+      "href": "/sv/collections/frenos/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "BATTERIER OCH BMS",
+    "href": "/sv/collections/baterias-bms",
+    "kids": [
+     {
+      "label": "Batteri",
+      "href": "/sv/collections/baterias-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/sv/collections/baterias-bms/sub-bms"
+     },
+     {
+      "label": "Laddport",
+      "href": "/sv/collections/baterias-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Batterianslutningskabel",
+      "href": "/sv/collections/baterias-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELEKTRONIK",
+    "href": "/sv/collections/electronica",
+    "kids": [
+     {
+      "label": "Styrenhet",
+      "href": "/sv/collections/electronica/sub-controladora"
+     },
+     {
+      "label": "Display",
+      "href": "/sv/collections/electronica/sub-pantalla-display"
+     },
+     {
+      "label": "Gasreglage och PAS-sensor",
+      "href": "/sv/collections/electronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Knappanel",
+      "href": "/sv/collections/electronica/sub-botonera"
+     },
+     {
+      "label": "Busskabel och tillbehör",
+      "href": "/sv/collections/electronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTORER",
+    "href": "/sv/collections/motor",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/sv/collections/motor/sub-motor"
+     },
+     {
+      "label": "Hallsensorkort",
+      "href": "/sv/collections/motor/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Motorkabel",
+      "href": "/sv/collections/motor/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "FJÄDRING",
+    "href": "/sv/collections/suspension",
+    "kids": [
+     {
+      "label": "Fjädergaffel",
+      "href": "/sv/collections/suspension/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Stel gaffel",
+      "href": "/sv/collections/suspension/sub-horquilla-rigida"
+     },
+     {
+      "label": "Stötdämpare",
+      "href": "/sv/collections/suspension/sub-amortiguador"
+     },
+     {
+      "label": "Fjädringsarm",
+      "href": "/sv/collections/suspension/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MEKANIK",
+    "href": "/sv/collections/mecanica",
+    "kids": [
+     {
+      "label": "Stänkskydd",
+      "href": "/sv/collections/mecanica/sub-guardabarros"
+     },
+     {
+      "label": "Styrstam och tillbehör",
+      "href": "/sv/collections/mecanica/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Hopfällningsmekanism och tillbehör",
+      "href": "/sv/collections/mecanica/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Styren",
+      "href": "/sv/collections/mecanica/sub-manillares"
+     },
+     {
+      "label": "Stöd",
+      "href": "/sv/collections/mecanica/sub-caballete"
+     },
+     {
+      "label": "Skruvar och muttrar",
+      "href": "/sv/collections/mecanica/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "FÖRBRUKNINGSVAROR OCH VERKTYG",
+    "href": "/sv/collections/consumibles-herramientas",
+    "kids": [
+     {
+      "label": "Verktyg",
+      "href": "/sv/collections/consumibles-herramientas/sub-herramienta"
+     },
+     {
+      "label": "Kontakt",
+      "href": "/sv/collections/consumibles-herramientas/sub-conector"
+     },
+     {
+      "label": "Handpumpar",
+      "href": "/sv/collections/consumibles-herramientas/sub-infladores-manuales"
+     },
+     {
+      "label": "Krympslang",
+      "href": "/sv/collections/consumibles-herramientas/sub-termorretractil"
+     },
+     {
+      "label": "Tejp och isoleringstejp",
+      "href": "/sv/collections/consumibles-herramientas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "EFTER PROBLEM",
+    "href": "/sv/collections",
+    "kids": [
+     {
+      "label": "Punktering eller slitet däck",
+      "href": "/sv/collections/ruedas"
+     },
+     {
+      "label": "Laddar inte",
+      "href": "/sv/collections/cargadores"
+     },
+     {
+      "label": "Bromsar dåligt",
+      "href": "/sv/collections/frenos"
+     },
+     {
+      "label": "Startar inte eller visar fel",
+      "href": "/sv/collections/electronica"
+     },
+     {
+      "label": "Batteriet håller dåligt",
+      "href": "/sv/collections/baterias-bms"
+     },
+     {
+      "label": "Glapp eller oljud",
+      "href": "/sv/collections/mecanica"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Laddare",
+  "href": "/sv/collections/cargadores",
+  "groups": [
+   {
+    "label": "Bas",
+    "href": "/sv/collections/cargadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Hög effekt",
+    "href": "/sv/collections/cargadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/sv/collections/cargadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adaptrar",
+    "href": "/sv/collections/cargadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Tillbehör",
+  "href": "/sv/collections/accesorios",
+  "groups": [
+   {
+    "label": "HJÄLMAR OCH REFLEXVÄSTAR",
+    "href": "/sv/collections/cascos-chalecos",
+    "kids": [
+     {
+      "label": "Hjälmar",
+      "href": "/sv/collections/cascos-chalecos/sub-cascos"
+     },
+     {
+      "label": "Västar och reflexer",
+      "href": "/sv/collections/cascos-chalecos/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Skydd",
+      "href": "/sv/collections/cascos-chalecos/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STIL",
+    "href": "/sv/collections/estilo",
+    "kids": [
+     {
+      "label": "Röd",
+      "href": "/sv/collections/estilo-rojo"
+     },
+     {
+      "label": "Blå",
+      "href": "/sv/collections/estilo-azul"
+     },
+     {
+      "label": "Silver",
+      "href": "/sv/collections/estilo-plata"
+     },
+     {
+      "label": "Gul",
+      "href": "/sv/collections/estilo-amarillo"
+     },
+     {
+      "label": "Grön",
+      "href": "/sv/collections/estilo-verde"
+     },
+     {
+      "label": "Orange",
+      "href": "/sv/collections/estilo-naranja"
+     },
+     {
+      "label": "Vit",
+      "href": "/sv/collections/estilo-blanco"
+     },
+     {
+      "label": "Lila",
+      "href": "/sv/collections/estilo-violeta"
+     },
+     {
+      "label": "Flerfärgad",
+      "href": "/sv/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Elsparkcyklar",
+  "href": "/sv/collections/patinetes-electricos",
+  "groups": []
+ },
+ {
+  "label": "Elcyklar",
+  "href": "/sv/collections/bicicletas-electricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/sv/collections/bicicletas-electricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Hopfällbar fatbike",
+    "href": "/sv/collections/bicicletas-electricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Stadscyklar",
+    "href": "/sv/collections/bicicletas-electricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Mountainbikes",
+    "href": "/sv/collections/bicicletas-electricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Reservdelar till elcykel",
+    "href": "/sv/collections/recambios-bicicleta-electrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blogg",
+  "href": "/sv/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Hjälp",
+  "href": "/sv/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]
