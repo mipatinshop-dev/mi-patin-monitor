@@ -15,12 +15,12 @@ TXT = lambda h: re.sub(r'<[^>]+>', ' ', h or '')
 FORM = {
     'nl': re.compile(r'(?<![\w/-])(?<!Maat )[uU](?![\w/-])|(?<!\w)[Uu]w(?!\w)'),
     'pt': re.compile(r'\b(tua|teu|teus|tuas|verifica|certifica-te|tens|podes|queres)\b'),
-    'it': re.compile(r'\b(suo|sua|suoi|sue)\b(?= (?:monopattino|modello|veicolo|scooter|dispositivo))|\b(Verifichi|verifichi|Controlli|controlli)\b'),
+    'it': re.compile(r'\b(suo|sua|suoi|sue)\b(?= (?:monopattino|modello|veicolo|scooter|dispositivo))|\b(Verifichi|verifichi)\b|(?:^|[.:;!?]|\n)\s*Controlli\b'),  # 26.12: «controlli» = tu-form of controllare and plural noun: only the sentence-start imperative is Lei
     'fr': re.compile(r"\b(tu|tes|toi|assure-toi|t')(?![\w-])|\b(ton|ta) (?=trottinette|modèle|véhicule|casque|appareil)"),
     'de': re.compile(r'\bSie (?:können|müssen|prüfen|achten|wählen|benötigen)\b|\bIhr(?:e|en|em|er|es)? (?=(?:Roller|Scooter|Modell|Fahrzeug|Gerät|E-Scooter))'),
 }
 # pt uses the formal (você) form like the theme: tu-forms are the problem. nl/it/fr(vous)/de(du): see FORM above.
-FORM['pt'] = re.compile(r'\b(tua|teu|teus|tuas|verifica|certifica-te|tens|podes|queres)\b')
+FORM['pt'] = re.compile(r'\b(tua|teu|teus|tuas|certifica-te|tens|podes|queres)\b|(?:^|[.:;!?]|\n)\s*Verifica\b')  # 26.12: «verifica» only as sentence-start imperative; «a verifica», «que verifica» (3rd person) are correct
 def problems(lang, p):
     out = []
     for k, v in (('title', p['title']), ('body', p['body_html'])):
@@ -41,6 +41,9 @@ def selftest():
     assert problems('it', {'title': 't', 'body_html': '<p>Verifichi il modello del suo monopattino</p>', 'handle': 'x'}) and not problems('it', {'title': 't', 'body_html': '<p>Verifica il modello del tuo monopattino</p>', 'handle': 'x'})
     assert problems('fr', {'title': 't', 'body_html': '<p>vérifie ton modèle</p>', 'handle': 'x'}) and not problems('fr', {'title': 't', 'body_html': '<p>Vérifiez votre modèle</p>', 'handle': 'x'})
     assert problems('de', {'title': 'Kuehlweste', 'body_html': '', 'handle': 'x'}) and not problems('de', {'title': 'Kühlweste', 'body_html': '<p>Prüfe dein Modell</p>', 'handle': 'x'})
+    # 26.12 false positives of the 25.12 gate run must pass; the real formal imperatives must still fail
+    assert not problems('pt', {'title': 't', 'body_html': '<p>Tester que verifica os sistemas. Quando a estaciona ou a verifica.</p>', 'handle': 'x'}) and problems('pt', {'title': 't', 'body_html': '<p>Verifica o modelo do seu patinete.</p>', 'handle': 'x'})
+    assert not problems('it', {'title': 't', 'body_html': '<p>Non richiede controlli di pressione. Quando lo parcheggi o lo controlli.</p>', 'handle': 'x'}) and problems('it', {'title': 't', 'body_html': '<p>Prima di ordinare. Controlli il modello.</p>', 'handle': 'x'})
     print('selftest OK')
 if sys.argv[1] == '--selftest': selftest(); sys.exit(0)
 snap = sys.argv[1]; P = []
