@@ -81,7 +81,7 @@ def selftest():
     assert not problems('pt', {'title': 't', 'body_html': '<p>Tester que verifica os sistemas. Quando a estaciona ou a verifica.</p>', 'handle': 'x'}) and problems('pt', {'title': 't', 'body_html': '<p>Verifica o modelo do seu patinete.</p>', 'handle': 'x'})
     assert not problems('it', {'title': 't', 'body_html': '<p>Non richiede controlli di pressione. Quando lo parcheggi o lo controlli.</p>', 'handle': 'x'}) and problems('it', {'title': 't', 'body_html': '<p>Prima di ordinare. Controlli il modello.</p>', 'handle': 'x'})
     # 26.12 tester 87: bad samples fail, good ones pass
-    R = lambda l, t, b, es='Llanta 6,1"/B34 Navee N20/N40': es_rules_one(l, {'title': t, 'body_html': b, 'handle': 'x'}, es)
+    R = lambda l, t, b, es='Llanta 6,1"/B34 Navee X': es_rules_one(l, {'title': t, 'body_html': b, 'handle': 'x'}, es)
     assert R('nl', 'Wiel 6,1"/B34 Navee', '') and not R('nl', 'Velg 6,1"/B34 Navee', '') and not R('ru', 'Оригинальный колесный диск', '', 'Llanta delantera original') and not R('hu', 'Osztható kerékperem', '', 'Llanta Divisible') and not R('nl', 'Wiel met band', '', 'Llanta con neumático') and R('uk', 'Колесо 6,1"', '')
     assert not R('nl', 'Wiel 6,1"/B34 Navee N20/N40', '', 'Llanta 6,1"/B34 Navee N20/N40')   # pending title (finding 89)
     assert R('nl', 'Wiel 6,1"/B34 Navee X', '', 'Llanta 6,1"/B34 Navee X')
