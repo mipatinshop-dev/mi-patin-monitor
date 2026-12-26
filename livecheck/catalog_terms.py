@@ -83,7 +83,7 @@ def selftest():
     # 26.12 tester 87: bad samples fail, good ones pass
     R = lambda l, t, b, es='Llanta 6,1"/B34 Navee N20/N40': es_rules_one(l, {'title': t, 'body_html': b, 'handle': 'x'}, es)
     assert R('nl', 'Wiel 6,1"/B34 Navee', '') and not R('nl', 'Velg 6,1"/B34 Navee', '') and not R('ru', 'Оригинальный колесный диск', '', 'Llanta delantera original') and not R('hu', 'Osztható kerékperem', '', 'Llanta Divisible') and not R('nl', 'Wiel met band', '', 'Llanta con neumático') and R('uk', 'Колесо 6,1"', '')
-    assert not R('nl', 'Wiel 6,1"/B34 Navee N20/N40', '')   # pending title (finding 89)
+    assert not R('nl', 'Wiel 6,1"/B34 Navee N20/N40', '', 'Llanta 6,1"/B34 Navee N20/N40')   # pending title (finding 89)
     assert R('nl', 'Wiel 6,1"/B34 Navee X', '', 'Llanta 6,1"/B34 Navee X')
     assert R('nl', 'ElektroMotor Ninebot', '') and R('sv', 'ElMotor Ninebot', '') and not R('nl', 'Motor Ninebot', '')
     assert R('es', 'x', '<p>Mástil blanco.</p><ul>\n<li>Mástil blanco.</li>\n<li>Incluye: 1x X</li></ul>') and not R('es', 'x', '<p>Mástil blanco.</p><ul>\n<li>Incluye: 1x X</li></ul>')
