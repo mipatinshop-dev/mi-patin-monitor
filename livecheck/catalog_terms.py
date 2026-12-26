@@ -52,9 +52,10 @@ def dup_intro(html):
     intro = re.sub(r'<[^>]+>', '', parts[0]).strip(' .\n').lower()
     lis = [re.sub(r'<[^>]+>', '', x).strip(' .').lower() for x in re.findall(r'<li>(.*?)</li>', parts[1], re.S)]
     return bool(intro and lis and intro == lis[0])
+RIM_PENDING = {'Llanta 6,1"/B34 Navee N20/N40'}   # 26.12 finding 89: photos show a complete wheel with tyre, eWheel says «Llanta»: name pending eWheel's answer, rule off
 def es_rules_one(lang, p, es_title):
     out = []
-    if lang != 'es' and es_title and RIM_ES.match(es_title) and not RIM_ES_NOT.search(es_title) and re.search(WHEEL[lang], p['title'], re.I):
+    if lang != 'es' and es_title and RIM_ES.match(es_title) and not RIM_ES_NOT.search(es_title) and es_title not in RIM_PENDING and re.search(WHEEL[lang], p['title'], re.I):
         out.append(f'{lang} {p["handle"]} title: rim named «wheel»: «{p["title"]}» (ES «{es_title}»)')
     if COMPOUND.search(p['title'] + ' ' + TXT(p['body_html'])): out.append(f'{lang} {p["handle"]} invented compound «ElektroMotor/ElMotor»')
     if dup_intro(p['body_html']): out.append(f'{lang} {p["handle"]} body: first bullet repeats the intro sentence')
@@ -82,6 +83,8 @@ def selftest():
     # 26.12 tester 87: bad samples fail, good ones pass
     R = lambda l, t, b, es='Llanta 6,1"/B34 Navee N20/N40': es_rules_one(l, {'title': t, 'body_html': b, 'handle': 'x'}, es)
     assert R('nl', 'Wiel 6,1"/B34 Navee', '') and not R('nl', 'Velg 6,1"/B34 Navee', '') and not R('ru', 'Оригинальный колесный диск', '', 'Llanta delantera original') and not R('hu', 'Osztható kerékperem', '', 'Llanta Divisible') and not R('nl', 'Wiel met band', '', 'Llanta con neumático') and R('uk', 'Колесо 6,1"', '')
+    assert not R('nl', 'Wiel 6,1"/B34 Navee N20/N40', '')   # pending title (finding 89)
+    assert R('nl', 'Wiel 6,1"/B34 Navee X', '', 'Llanta 6,1"/B34 Navee X')
     assert R('nl', 'ElektroMotor Ninebot', '') and R('sv', 'ElMotor Ninebot', '') and not R('nl', 'Motor Ninebot', '')
     assert R('es', 'x', '<p>Mástil blanco.</p><ul>\n<li>Mástil blanco.</li>\n<li>Incluye: 1x X</li></ul>') and not R('es', 'x', '<p>Mástil blanco.</p><ul>\n<li>Incluye: 1x X</li></ul>')
     assert R('es', 'x', '<li>Incluye: 1x NIU K3 upper head bowl &amp; 1x Caja</li>') and not R('es', 'x', '<li>Incluye: 1x Tapa cazoleta superior Niu KQi3 &amp; 1x Caja</li>')
