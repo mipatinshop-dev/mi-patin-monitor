@@ -18,7 +18,7 @@ if (process.env.NAV_SELFTEST) {
   console.log(`langs_cerrados_nav selftest: ${t.length} casos, ${bad} fallos`); process.exit(bad ? 1 : 0);
 }
 const b = await chromium.launch({ args: ['--no-sandbox'] });
-const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 mp-livecheck/1.1', viewport: { width: 390, height: 844 } });
+const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 mp-livecheck/1.1', viewport: { width: 390, height: 844 }, locale: 'es-ES' });
 const pg = await ctx.newPage(); let probs = [], blind = 0;
 for (const l of LOCS) for (const p of PATHS) {
   const u = `${BASE}/${l}${p === '/' ? '' : p}`;

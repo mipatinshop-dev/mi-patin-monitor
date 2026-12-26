@@ -7,7 +7,9 @@ import fs from 'fs';
 const OUT = process.argv[2] || '.';
 const BASE = (process.env.STORE || 'https://tienda.mi-patin.es').replace(/\/$/, '');
 const PV = (process.env.PREVIEW || process.env.PREVIEW_THEME_ID || '').trim();
-const HUBS = (process.env.KIT_HUBS || 'frenos,ruedas,cargadores,baterias-bms').split(',').filter(Boolean);
+// 26.12: constructor de kits quitado a propósito (Alex 18.12): por defecto no hay hubs; KIT_HUBS=... solo si vuelve.
+const HUBS = (process.env.KIT_HUBS || '').split(',').filter(Boolean);
+if (!HUBS.length) { console.log('kit.mjs: sin constructor de kits (quitado a propósito), nada que comprobar'); process.exit(0); }
 const MAX = parseInt(process.env.KIT_MAX || '12', 10);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const res = { preview: PV || 'live', at: Math.floor(Date.now() / 1000), hubs: HUBS, sims: [], notes: [] };

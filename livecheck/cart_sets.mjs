@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire('/home/user/')('playwright');
 const BASE = (process.env.STORE || 'https://tienda.mi-patin.es').replace(/\/$/, ''), PV = (process.env.PREVIEW_THEME_ID || '').trim();
-const HUBS = (process.env.HUBS || 'frenos,ruedas,cargadores,baterias-bms').split(','), LANGS = (process.env.LANGS || 'es').split(','), VIEW = +(process.env.VIEW || 390);
+// 26.12: el constructor de kits [data-mp-hk] se quitó a propósito (decisión de Alex 18.12); HUBS=frenos,... solo si vuelve.
+const HUBS = (process.env.HUBS || '').split(',').filter(Boolean), LANGS = (process.env.LANGS || 'es').split(','), VIEW = +(process.env.VIEW || 390);
 const OUT = process.argv[2] || 'livecheck-out'; fs.mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms)); const q = PV ? `${BASE.includes('?') ? '&' : '?'}preview_theme_id=${PV}&_fd=0` : '?_fd=0';
 export function cartRules(c, expectLines) {  // c: cart.js object -> problems
