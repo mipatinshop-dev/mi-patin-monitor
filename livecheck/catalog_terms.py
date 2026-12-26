@@ -13,7 +13,7 @@ from catalog_terms_tfix import F
 LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 TXT = lambda h: re.sub(r'<[^>]+>', ' ', h or '')
 FORM = {
-    'nl': re.compile(r'(?<![\w/-])(?<!Maat )[uU](?![\w/-])|(?<!\w)[Uu]w(?!\w)'),
+    'nl': re.compile(r'(?<![\w/-])(?<![Mm]aat )[uU](?![\w/-])|(?<!\w)[Uu]w(?!\w)'),
     'pt': re.compile(r'\b(tua|teu|teus|tuas|verifica|certifica-te|tens|podes|queres)\b'),
     'it': re.compile(r'\b(suo|sua|suoi|sue)\b(?= (?:monopattino|modello|veicolo|scooter|dispositivo))|\b(Verifichi|verifichi)\b|(?:^|[.:;!?]|\n)\s*Controlli\b'),  # 26.12: «controlli» = tu-form of controllare and plural noun: only the sentence-start imperative is Lei
     'fr': re.compile(r"\b(tu|tes|toi|assure-toi|t')(?![\w-])|\b(ton|ta) (?=trottinette|modèle|véhicule|casque|appareil)"),
@@ -37,6 +37,7 @@ def gloss(snapdir):
 def selftest():
     bad = {'title': 'Óleo para freio', 'body_html': '<p>ok</p>', 'handle': 'x'}; good = {'title': 'Óleo para travão', 'body_html': '<p>Verifique o modelo</p>', 'handle': 'x'}
     assert problems('pt', bad) and not problems('pt', good)
+    assert not problems('nl', {'title': 't', 'body_html': '<p>Helm groen maat U &amp; doos</p>', 'handle': 'x'})  # 26.12: «maat U» = one size
     assert problems('nl', {'title': 't', 'body_html': '<p>voordat u koopt</p>', 'handle': 'x'}) and not problems('nl', {'title': 't', 'body_html': '<p>voordat je koopt, max 40 km/u</p>', 'handle': 'x'})
     assert problems('it', {'title': 't', 'body_html': '<p>Verifichi il modello del suo monopattino</p>', 'handle': 'x'}) and not problems('it', {'title': 't', 'body_html': '<p>Verifica il modello del tuo monopattino</p>', 'handle': 'x'})
     assert problems('fr', {'title': 't', 'body_html': '<p>vérifie ton modèle</p>', 'handle': 'x'}) and not problems('fr', {'title': 't', 'body_html': '<p>Vérifiez votre modèle</p>', 'handle': 'x'})
