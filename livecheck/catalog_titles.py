@@ -67,7 +67,7 @@ def tail_issue(tr):
 
 # false friends: word wrong for a Spanish part name (applied only when the Spanish title has the Spanish word)
 FF = [
- (r'm[aá]stil|mátil', {'en': r'\bmasts?\b', 'de': r'\bMast(?:en|es)?\b|Mastil|\bMast(?=[a-zäöü])(?!er\b)', 'fr': r'\bmâts?\b', 'nl': r'\bmasten?\b', 'sv': r'\bmast(?!er)\w*', 'nb': r'\bmast(?!er)\w*',
+ (r'm[aá]stil|mátil', {'en': r'\bmasts?\b', 'de': r'\bMast(?:en|es)?\b|Mastil|\bMast(?=[a-zäöü])(?!er\b)', 'nl': r'\bmasten?\b', 'sv': r'\bmast(?!er)\w*', 'nb': r'\bmast(?!er)\w*',
    'pl': r'\bmaszt\w*', 'el': r'Ιστός', 'cs': r'stěžeň', 'hr': r'\bjarbol\w*', 'ro': r'\bcatarg\w*', 'bg': r'мачт\w*', 'uk': r'\bСтояк\b'}),
  (r'^c[aá]mara\b', {'en': r'\bcameras?\b', 'de': r'\bKamera\b', 'fr': r'\bcaméras?\b', 'nl': r'\bcamera\b', 'pl': r'\bkamer[aęyą]\b', 'pt': r'\bc[âa]mera\b', 'it': r'\bcamera\b(?! d)',
    'el': r'Κάμερα|Θάλαμος', 'hr': r'\b[Kk]amer[aeu]\b|\bKomora\b', 'cs': r'\bKomora\b', 'hu': r'\b[Kk]amra\b|\bKamera\b', 'sv': r'\bKammare\b|\bkamera\b', 'nb': r'\bKamera\b|\bKammer\b',
