@@ -1,0 +1,8 @@
+check rc=124 3600 s TIEMPO AGOTADO
+structure rc=1 2111 s
+seo rc=1 902 s
+pais rc=124 1500 s TIEMPO AGOTADO
+regress rc=124 2400 s TIEMPO AGOTADO
+seo_guard rc=124 1200 s TIEMPO AGOTADO
+layout rc=1 0 s
+align rc=1 215 s
