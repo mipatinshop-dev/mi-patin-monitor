@@ -2,7 +2,7 @@
 # GATE «0 problemas en la copia» (17.12.2026): run ALL scripted checks against an UNPUBLISHED theme copy
 # before any «publicar» card to Alex. Read-only.  Rule: card only if this prints «GATE OK».
 #   bash gate.sh <preview_theme_id> [fast] [only=step,step]
-#   fast = languages es,en,ru,ar + 10 model+type pages; default = all 20 languages.
+#   fast = languages es,en,ru,uk + 10 model+type pages; default = all 20 languages.
 #   only=align,layout_qa = re-run just these steps while fixing (summary says PARCIAL: never enough for a publish card).
 # Speed (17.12): the browser lane starts at once (it used to wait 13-16 min for check.py, only layout.mjs needs it),
 #   link check by HEAD + 4 h cache of good links in fast mode (fewer requests, not faster ones), node packages installed
@@ -50,9 +50,9 @@ export PREVIEW_THEME_ID="$ID" PREVIEW="$ID" NODE_PATH="$NM/node_modules:$G"
 # Chromium asking the shop directly is answered with Cloudflare's challenge / HTTP 429 after a few pages, which made about
 # half of the 200+ «problems» of every gate since 18.12 (SCRIPT CIEGO, HTTP 429, sin Shopify.theme). MP_NET=0 switches it off.
 if [ "${MP_NET:-1}" != 0 ]; then export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--import $W/mp_net.mjs" MP_NET_LOG="$OUT/mp_net.log"; fi
-if [ "$MODE" = fast ]; then export LANGS=es,en,ru,ar SAMPLE=10; VL=es,ar; QL=es,ar; RL="--langs es,en,de,ru,ar"
+if [ "$MODE" = fast ]; then export LANGS=es,en,ru,uk SAMPLE=10; VL=es,uk; QL=es,uk; RL="--langs es,en,de,ru,uk"
   export LINK_CACHE=/mnt/project-files/mi-patin/audit/gate/.cache/links-ok.json   # full mode asks every link again
-else RL=""; unset LANGS; export SAMPLE=30 FAM_SAMPLE=0; VL=es,en,ar,ru; QL=es,de,ru,ar; fi
+else RL=""; unset LANGS; export SAMPLE=30 FAM_SAMPLE=0; VL=es,en,uk,ru; QL=es,de,ru,uk; fi
 cd "$W"
 # one heavy crawl at a time for all threads (containers share Shopify's limit, not a filesystem lock)
 LOCK="$HERE/crawl_lock.py"; [ -f "$LOCK" ] || LOCK="$TOOLS/lock/crawl_lock.py"; LOCKPID=""
@@ -175,7 +175,7 @@ if [ "${GATE_LANES:-1}" = 2 ]; then lane_a & lane_b & else ( lane_b; lane_a ) & 
 wait $(jobs -p | grep -vx "${LOCKPID:-x}")
 # 21.12 (Alex «запусти тестирование»): buyer journey in a real browser: search -> card -> cart + / − / remove, double click, long name,
 # sold-out, colour/size tiles, RTL, country selector, account redirect, contact/newsletter validation. No checkout here (journey has 4).
-if [ "$MODE" = fast ]; then step compra env LANGS=es,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; else step compra env LANGS=es,de,ru,ar VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; fi
+if [ "$MODE" = fast ]; then step compra env LANGS=es,uk VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; else step compra env LANGS=es,de,ru,uk VIEWS=390,1280 CHECKOUT=0 node compra.mjs "$OUT"; fi
 step speed node speed.mjs "$OUT"   # alone: Lighthouse needs a quiet line
 # 21.12: the 4 test checkouts are the LAST thing of the gate. After them the shop answers 429 for some minutes; when journey
 # ran in the middle, the next step (visual) was blind and had to be repeated (+23 min).
@@ -350,7 +350,7 @@ n429 = {f[:-4]: sum(l.count("429") for l in lines(f, None)) for f in sorted(os.l
 n429 = {k: v for k, v in n429.items() if v}
 verdict = ('GATE OK — 0 problemas' if ok else f'NO PASA — {len(probs)} problemas distintos ({len(probs_raw)} líneas)')
 if ok and os.environ.get("GATE_MODE") == "fast":   # 18.12 (Alex: links + translations ALWAYS on all languages)
-    verdict = "RÁPIDO OK — 0 problemas en es,en,ru,ar (NO vale para publicar: para la tarjeta hace falta el gate completo, 20 idiomas)"
+    verdict = "RÁPIDO OK — 0 problemas en es,en,ru,uk (NO vale para publicar: para la tarjeta hace falta el gate completo, 17 idiomas)"
 if only:  # partial re-run while fixing: never a reason for a publish card
     verdict = f"PARCIAL (solo {', '.join(only)}; NO vale para publicar, falta el gate completo) — " + ('0 problemas en estos pasos' if ok else f'{len(probs)} problemas')
 notes.insert(0, f"tiempos ({os.environ.get('GATE_MODE', '')}): total {mins('TOTAL')} + cola {mins('COLA')} · " + ", ".join(f"{k} {mins(k)}" for k in tm if k not in ("TOTAL", "COLA")))

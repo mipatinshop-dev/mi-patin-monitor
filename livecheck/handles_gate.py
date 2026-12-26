@@ -11,7 +11,7 @@ for kind, n in (("collection", nc), ("product", npd)):
     a = {k: v for k, v in json.load(open(f)).items() if isinstance(v, dict)}
     ks = random.sample(sorted(a), min(n, len(a)))
     tmp = pathlib.Path(f"/tmp/handles_gate_{kind}.json"); tmp.write_text(json.dumps({k: a[k] for k in ks}))
-    r = subprocess.run([sys.executable, "-I", str(here / "handles_verify.py"), str(tmp), kind, "--langs", "de,ru,ar,pt-PT"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-I", str(here / "handles_verify.py"), str(tmp), kind, "--langs", "de,ru,uk,pt-PT"], capture_output=True, text=True)
     probs += [l for l in r.stdout.splitlines() if l.startswith("FAIL")]
     if r.returncode not in (0, 1): probs.append(f"handles_verify {kind}: {r.stderr[-200:]}")
 print("## Problemas" if probs else "## OK")
