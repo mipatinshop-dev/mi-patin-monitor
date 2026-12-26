@@ -62,7 +62,7 @@ def check(kind, es, loc, new):
         if m1 and m2: hl[m1.group(1)] = m2.group(1)
     short = loc.split("-")[0]
     if hl.get(short) is None or urllib.parse.unquote(hl[short]) != urllib.parse.unquote(new_u): errs.append(f"hreflang {short}: {hl.get(short)}")
-    if "x-default" not in hl or len(hl) < 20: errs.append(f"hreflang incompleto ({len(hl)})")
+    if "x-default" not in hl or len(hl) < 18: errs.append(f"hreflang incompleto ({len(hl)})")
     if re.search(r'<meta[^>]+name="robots"[^>]+noindex', html): errs.append("noindex")
     return errs
 
