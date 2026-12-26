@@ -44,7 +44,7 @@ jobs:
             MODE=run
           fi
           if [ "$MODE" = "run" ] && [ $h -ge 300 ] && [ $h -lt 430 ]; then echo "RESULT=pausa-nocturna" >> $GITHUB_ENV; exit 0; fi
-          [ -f estado/map-es.txt ] || python3 tools/rastreo/rastreo.py estado maps
+          if [ ! -f estado/map-es.txt ] || [ "$MODE" = "maps" ]; then python3 tools/rastreo/rastreo.py estado maps; fi
           if [ "$MODE" = "maps" ]; then echo "RESULT=mapas" >> $GITHUB_ENV; exit 0; fi
           if [ "$MODE" = "probe" ]; then python3 tools/rastreo/rastreo.py estado probe 50 | tee probe.txt; echo "RESULT=$(tail -1 probe.txt)" >> $GITHUB_ENV; exit 0; fi
           python3 - <<'PY'

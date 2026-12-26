@@ -84,6 +84,7 @@ def run(d,secs):
     save(d,st); return 'terminado'
 if __name__=='__main__':
     d=sys.argv[1]; os.makedirs(d,exist_ok=True); m=sys.argv[2]
-    if m=='maps': maps(d)
+    if m=='maps':
+        maps(d); st=load(d); st['idx']={}; st['n']=0; st['hecho_antes']=st.get('hecho_antes',0)+0; save(d,st)
     elif m=='probe': ok,bl,bad=probe(d,int(sys.argv[3])); sys.exit(0 if bl==0 and ok>=int(sys.argv[3])*0.9 else 1)
     elif m=='run': print(run(d,int(sys.argv[3])))
