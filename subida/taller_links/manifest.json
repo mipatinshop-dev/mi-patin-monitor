@@ -1,0 +1,362 @@
+[
+ {
+  "lang": "es",
+  "nn": "05",
+  "file": "es/05-cuidar-patinete-electrico-salitre-humedad-costa.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/consumibles-herramientas"
+ },
+ {
+  "lang": "es",
+  "nn": "06",
+  "file": "es/06-pinchazo-patinete-electrico-torrevieja.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/ruedas"
+ },
+ {
+  "lang": "es",
+  "nn": "07",
+  "file": "es/07-cambio-bateria-patinete-electrico-torrevieja.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/baterias-bms"
+ },
+ {
+  "lang": "es",
+  "nn": "08",
+  "file": "es/08-bateria-patinete-hinchada-que-hacer.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/baterias-bms"
+ },
+ {
+  "lang": "es",
+  "nn": "11",
+  "file": "es/11-diagnostico-averias-patinete-electrico.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/electronica"
+ },
+ {
+  "lang": "es",
+  "nn": "12",
+  "file": "es/12-revision-patinete-electrico-verano.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/consumibles-herramientas"
+ },
+ {
+  "lang": "es",
+  "nn": "14",
+  "file": "es/14-revision-frenos-patinete-electrico.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/frenos"
+ },
+ {
+  "lang": "es",
+  "nn": "15",
+  "file": "es/15-mejoras-patinete-electrico-legales.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/accesorios"
+ },
+ {
+  "lang": "es",
+  "nn": "16",
+  "file": "es/16-patinete-electrico-no-carga.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/cargadores"
+ },
+ {
+  "lang": "es",
+  "nn": "17",
+  "file": "es/17-casco-patinete-electrico-obligatorio.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/cascos-chalecos"
+ },
+ {
+  "lang": "es",
+  "nn": "19",
+  "file": "es/19-recambios-patinete-electrico-donde-comprar.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/mecanica"
+ },
+ {
+  "lang": "es",
+  "nn": "20",
+  "file": "es/20-patinete-electrico-playa-consejos.html",
+  "hub_url": "https://tienda.mi-patin.es/collections/consumibles-herramientas"
+ },
+ {
+  "lang": "en",
+  "nn": "05",
+  "file": "en/05-electric-scooter-care-salt-air-humidity-coast.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/consumables-and-tools"
+ },
+ {
+  "lang": "en",
+  "nn": "06",
+  "file": "en/06-electric-scooter-puncture-torrevieja.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/wheels-tyres-and-inner-tubes"
+ },
+ {
+  "lang": "en",
+  "nn": "07",
+  "file": "en/07-electric-scooter-battery-replacement-torrevieja.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/batteries-and-bms"
+ },
+ {
+  "lang": "en",
+  "nn": "08",
+  "file": "en/08-swollen-scooter-battery-what-to-do.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/batteries-and-bms"
+ },
+ {
+  "lang": "en",
+  "nn": "11",
+  "file": "en/11-electric-scooter-fault-diagnosis.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/electronics-controllers-displays-throttles"
+ },
+ {
+  "lang": "en",
+  "nn": "12",
+  "file": "en/12-electric-scooter-check-before-summer.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/consumables-and-tools"
+ },
+ {
+  "lang": "en",
+  "nn": "14",
+  "file": "en/14-electric-scooter-brake-check.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/brakes"
+ },
+ {
+  "lang": "en",
+  "nn": "15",
+  "file": "en/15-legal-electric-scooter-upgrades.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/accessories-helmets-locks-bags-pumps"
+ },
+ {
+  "lang": "en",
+  "nn": "16",
+  "file": "en/16-electric-scooter-not-charging.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/chargers"
+ },
+ {
+  "lang": "en",
+  "nn": "17",
+  "file": "en/17-electric-scooter-helmet-mandatory-spain.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/helmets-and-reflective-vests"
+ },
+ {
+  "lang": "en",
+  "nn": "19",
+  "file": "en/19-electric-scooter-parts-how-to-choose.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/mechanical-stem-folding-bolts-mudguards"
+ },
+ {
+  "lang": "en",
+  "nn": "20",
+  "file": "en/20-electric-scooter-to-the-beach-tips.html",
+  "hub_url": "https://tienda.mi-patin.es/en/collections/consumables-and-tools"
+ },
+ {
+  "lang": "ru",
+  "nn": "05",
+  "file": "ru/05-ukhod-za-elektrosamokatom-u-morya.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/raskhodniki-i-instrumenty"
+ },
+ {
+  "lang": "ru",
+  "nn": "06",
+  "file": "ru/06-prokol-elektrosamokata-torrevieha.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/kolesa-pokryshki-i-kamery"
+ },
+ {
+  "lang": "ru",
+  "nn": "07",
+  "file": "ru/07-zamena-akkumulyatora-elektrosamokata-torrevieha.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/akkumulyatory-i-bms"
+ },
+ {
+  "lang": "ru",
+  "nn": "08",
+  "file": "ru/08-vzdulas-batareya-samokata-chto-delat.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/akkumulyatory-i-bms"
+ },
+ {
+  "lang": "ru",
+  "nn": "11",
+  "file": "ru/11-diagnostika-neispravnostey-elektrosamokata.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/elektronika-kontrollery-displei-kurki-gaza"
+ },
+ {
+  "lang": "ru",
+  "nn": "12",
+  "file": "ru/12-proverka-elektrosamokata-pered-letom.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/raskhodniki-i-instrumenty"
+ },
+ {
+  "lang": "ru",
+  "nn": "14",
+  "file": "ru/14-proverka-tormozov-elektrosamokata.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/tormoza"
+ },
+ {
+  "lang": "ru",
+  "nn": "15",
+  "file": "ru/15-zakonnye-dorabotki-elektrosamokata.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/aksessuary-shlemy-zamki-sumki-nasosy"
+ },
+ {
+  "lang": "ru",
+  "nn": "16",
+  "file": "ru/16-elektrosamokat-ne-zaryazhaetsya.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/zaryadnye-ustroystva"
+ },
+ {
+  "lang": "ru",
+  "nn": "17",
+  "file": "ru/17-shlem-dlya-elektrosamokata-obyazatelen.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/shlemy-i-svetootrazhayushchie-zhilety"
+ },
+ {
+  "lang": "ru",
+  "nn": "19",
+  "file": "ru/19-zapchasti-dlya-elektrosamokata-kak-vybrat.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya"
+ },
+ {
+  "lang": "ru",
+  "nn": "20",
+  "file": "ru/20-na-plyazh-na-elektrosamokate-sovety.html",
+  "hub_url": "https://tienda.mi-patin.es/ru/collections/raskhodniki-i-instrumenty"
+ },
+ {
+  "lang": "uk",
+  "nn": "05",
+  "file": "uk/05-dohlyad-za-elektrosamokatom-bilya-morya.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/vytratni-materialy-ta-instrumenty"
+ },
+ {
+  "lang": "uk",
+  "nn": "06",
+  "file": "uk/06-prokol-elektrosamokata-torrevieha.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/kolesa-pokryshky-ta-kamery"
+ },
+ {
+  "lang": "uk",
+  "nn": "07",
+  "file": "uk/07-zamina-akumulyatora-elektrosamokata-torrevieha.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/akumuliatory-ta-bms"
+ },
+ {
+  "lang": "uk",
+  "nn": "08",
+  "file": "uk/08-zdulasya-batareya-samokata-shcho-robyty.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/akumuliatory-ta-bms"
+ },
+ {
+  "lang": "uk",
+  "nn": "11",
+  "file": "uk/11-diahnostyka-nespravnostey-elektrosamokata.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/elektronika-kontrolery-dysplei-kurky-hazu"
+ },
+ {
+  "lang": "uk",
+  "nn": "12",
+  "file": "uk/12-perevirka-elektrosamokata-pered-litom.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/vytratni-materialy-ta-instrumenty"
+ },
+ {
+  "lang": "uk",
+  "nn": "14",
+  "file": "uk/14-perevirka-halm-elektrosamokata.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/halma"
+ },
+ {
+  "lang": "uk",
+  "nn": "15",
+  "file": "uk/15-zakonni-doopratsyuvannya-elektrosamokata.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/aksesuary-sholomy-zamky-sumky-nasosy"
+ },
+ {
+  "lang": "uk",
+  "nn": "16",
+  "file": "uk/16-elektrosamokat-ne-zaryadzhayetsya.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/zariadni-prystroi"
+ },
+ {
+  "lang": "uk",
+  "nn": "17",
+  "file": "uk/17-sholom-dlya-elektrosamokata-obovyazkovyy.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/sholomy-ta-svitlovidbyvni-zhylety"
+ },
+ {
+  "lang": "uk",
+  "nn": "19",
+  "file": "uk/19-zapchastyny-dlya-elektrosamokata-yak-obraty.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla"
+ },
+ {
+  "lang": "uk",
+  "nn": "20",
+  "file": "uk/20-na-plyazh-na-elektrosamokati-porady.html",
+  "hub_url": "https://tienda.mi-patin.es/uk/collections/vytratni-materialy-ta-instrumenty"
+ },
+ {
+  "lang": "fr",
+  "nn": "05",
+  "file": "fr/05-entretien-trottinette-electrique-sel-humidite-bord-de-mer.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/consommables-et-outils"
+ },
+ {
+  "lang": "fr",
+  "nn": "06",
+  "file": "fr/06-crevaison-trottinette-electrique-torrevieja.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/roues-pneus-et-chambres-a-air"
+ },
+ {
+  "lang": "fr",
+  "nn": "07",
+  "file": "fr/07-batterie-trottinette-electrique-torrevieja.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/batteries-et-bms"
+ },
+ {
+  "lang": "fr",
+  "nn": "08",
+  "file": "fr/08-batterie-trottinette-gonflee-que-faire.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/batteries-et-bms"
+ },
+ {
+  "lang": "fr",
+  "nn": "11",
+  "file": "fr/11-diagnostic-panne-trottinette-electrique.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/electronique-controleurs-ecrans-accelerateurs"
+ },
+ {
+  "lang": "fr",
+  "nn": "12",
+  "file": "fr/12-revision-trottinette-electrique-avant-ete.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/consommables-et-outils"
+ },
+ {
+  "lang": "fr",
+  "nn": "14",
+  "file": "fr/14-controle-freins-trottinette-electrique.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/freins"
+ },
+ {
+  "lang": "fr",
+  "nn": "15",
+  "file": "fr/15-ameliorations-legales-trottinette-electrique.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/accessoires-casques-antivols-sacs-pompes"
+ },
+ {
+  "lang": "fr",
+  "nn": "16",
+  "file": "fr/16-trottinette-electrique-ne-charge-pas.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/chargeurs"
+ },
+ {
+  "lang": "fr",
+  "nn": "17",
+  "file": "fr/17-casque-trottinette-electrique-obligatoire-espagne.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/casques-et-gilets-reflechissants"
+ },
+ {
+  "lang": "fr",
+  "nn": "19",
+  "file": "fr/19-pieces-detachees-trottinette-electrique-bien-choisir.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/mecanique-potence-pliage-visserie-garde-boue"
+ },
+ {
+  "lang": "fr",
+  "nn": "20",
+  "file": "fr/20-aller-a-la-plage-en-trottinette-electrique.html",
+  "hub_url": "https://tienda.mi-patin.es/fr/collections/consommables-et-outils"
+ }
+]
