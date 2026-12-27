@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """handles_logic.py — country/EU/DGT logic must not depend on the TRANSLATED handle (18.12, URL-translation project).
-Fetches ES-version and EU-version NIU scooter pages through their TRANSLATED URLs (hreflang of the ES page) in de/ru/ar/en/fr:
+Fetches ES-version and EU-version NIU scooter pages through their TRANSLATED URLs (hreflang of the ES page) in de/ru/uk/en/fr:
   country ES: ES-version shows the DGT box (.mp-dgt), EU-version shows the EU block (.mp-euw);
   country DE: neither box. Also the charger picker (/collections/cargadores via hreflang) must still carry data.
 usage: handles_logic.py [PREVIEW_ID]   exit 1 = problems"""
@@ -31,7 +31,7 @@ def hreflangs(html):
         if h and u: r[h.group(1).lower()] = u.group(1)
     return r
 PAGES = {"es": "/products/patinete-niu-kqi-100p-es-gy", "eu": "/products/patinete-niu-kqi-100p-eu-gy"}
-LANGS = ["de", "ru", "ar", "en", "fr"]
+LANGS = ["de", "ru", "uk", "en", "fr"]
 probs = []
 base = setup("ES", "es"); urls = {}
 for k, p in PAGES.items():
