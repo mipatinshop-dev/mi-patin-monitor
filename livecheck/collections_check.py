@@ -7,8 +7,11 @@ import json, re, sys, os, collections
 LANGS = "en pt fr de it nl el hr bg pl cs hu ro sv ru uk".split()
 SP = re.compile(r'\b(para|con|sin|del|los|las|repuestos|frenos|ruedas|cargadores|cascos|candados|accesorios|patinetes|baterías|manillar|neumáticos|recambios)\b', re.I)
 OKSP = {'pt': {'para', 'com', 'sin', 'frenos'}, 'it': {'con'}, 'ro': set(), 'fr': set()}
+# 27.12: model collections («VMAX R40 raserati») keep the ES name in all languages; only these ES titles are translated on purpose
+TRANSLATED_TITLES = ["Accesorios: cascos, candados, bolsas, infladores", "Baterías y BMS", "Bicicletas eléctricas", "Bolsas y transporte", "Candados y alarmas", "Cargadores", "Cascos y chalecos reflectantes", "Consumibles y herramientas", "Electrónica: controladoras, displays, aceleradores", "Estilo: amarillo", "Estilo: azul", "Estilo: blanco", "Estilo: multicolor", "Estilo: naranja", "Estilo: personaliza tu patinete", "Estilo: plata", "Estilo: rojo", "Estilo: verde", "Estilo: violeta", "Frenos", "Guardabarros y molduras", "Horquillas y suspensión", "Iluminación", "Infladores", "Manillar y conducción", "Mecánica: mástil, plegado, tornillería, guardabarros", "Motores y sensores Hall", "Ninebot F25I y F40I", "Ninebot Max G2 E versión 2025", "Novedades", "Patinetes eléctricos", "Página de inicio", "Recambios para bicicleta eléctrica", "Ruedas, neumáticos y cámaras", "Todos los productos", "Xiaomi Mi 4 - Versión FR", "Xiaomi Mi4 Lite Gen2 (versión Italiana/alemana)", "Xiaomi Mi4 pro Gen1 (versión italiana)", "Xiaomi Mi4 pro Gen2 (versión italiana/alemana)"]
 def check(es, c, l):
     R = []
+    if es['title'] not in TRANSLATED_TITLES and (c['title'] or '').strip().casefold() != es['title'].strip().casefold(): R.append(('model_translated', f'«{es["title"]}» -> «{c["title"]}»'))
     if not (c['title'] or '').strip(): R.append(('title_missing', 'empty title'))
     m = SP.findall(c['title'] or '')
     m = [x for x in m if x.lower() not in OKSP.get(l, set())] if l in OKSP else m
@@ -36,6 +39,7 @@ def selftest():
     good = dict(es, title='Brakes'); assert not check(es, good, 'en')
     for k, ch in [('count_lang', dict(products_count='9')), ('title_missing', dict(title='')), ('title_spanish', dict(title='Frenos para patinete')), ('desc_missing', dict(description=''))]:
         assert k in {x[0] for x in check(es, dict(good, **ch), 'en')}, k
+    m = dict(es, title='VMAX R40 raserati'); assert not check(m, dict(m), 'de') and 'model_translated' in {x[0] for x in check(m, dict(m, title='VMAX R40 Rasierer'), 'de')}
     import tempfile; d = tempfile.mkdtemp()
     json.dump([dict(es, products_count='0'), dict(es, id='2', handle='b', title='Frenos2')], open(d + '/collections-es.json', 'w'))
     for l in LANGS: json.dump([dict(es, title='Same', products_count='0'), dict(es, id='2', handle='b', title='Same', products_count='10')], open(f'{d}/collections-{l}.json', 'w'))
