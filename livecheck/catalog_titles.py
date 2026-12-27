@@ -90,6 +90,7 @@ LEGIT = {'pt': {'bolsa', 'acelerador', 'luz', 'para', 'sem', 'tapa', 'conector',
          'el': set(), 'hu': set(), 'cs': {'tapa'}, 'hr': {'tapa'}, 'sv': {'sin'}, 'nb': {'sin'}, 'en': {'sin'}, 'fr': {'sin', 'tapa'}, 'pl': {'sin'}, 'bg': set(), 'ru': set(), 'uk': set(), 'ar': set()}
 def es_words_issue(es, tr, lang):
     t = ' ' + tr.lower() + ' '
+    if re.search(r'\bDLT\s*/\s*TRS\b', es, re.I) and re.search(r'\bDLT\s*/\s*TRS\b', tr, re.I): return 'abreviatura española DLT/TRS (delantero/trasero) sin traducir'   # Tester 92 (PP27-505)
     for w in ES_W:
         if w in LEGIT.get(lang, set()): continue
         if re.search(r'(?<![\w])' + re.escape(w) + r'(?![\w])', t) and w in es.lower():
@@ -137,6 +138,8 @@ def selftest():
      ('Casco con gorra CP01 verde', 'CP01 Casco con gorra grün', 'de', 'palabra-es'),
      ('Guardabarros trasero Kukirin G3', 'Guardabarros trasero Kukirin G3', 'pl', 'palabra-es'),
      ('Retrovisor R y L EW01', 'Mirror R y L EW01', 'en', 'palabra-es'),
+     ('smartGyro RAPTOR EVO SUSPENSIÓN DLT/TRS', 'smartGyro RAPTOR EVO SUSPENSION DLT/TRS', 'en', 'palabra-es'),
+     ('smartGyro RAPTOR EVO SUSPENSIÓN DLT/TRS', 'smartGyro RAPTOR EVO SUSPENSION Front/Rear', 'en', None),
     ]
     bad = 0
     for es, tr, lang, want in cases:
