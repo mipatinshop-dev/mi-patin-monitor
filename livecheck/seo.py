@@ -20,6 +20,7 @@ PAGES = {"home": "/", "coleccion": "/collections/cargadores", "hub": "/collectio
 NEED_DESC = {"home", "coleccion", "hub", "producto", "articulo"}
 # Spanish words that do not exist in the other languages (pt shares «para», «de», so pt uses its own short list)
 ES_WORDS = re.compile(r"(?i)\b(para|con|delantero|trasero|rueda|ruedas|cargador|freno|frenos|tambores|neumático|cámara|patinete|manillar|guardabarros|batería|pastillas)\b")
+IT_WORDS = re.compile(r"(?i)\b(para|delantero|trasero|rueda|ruedas|cargador|frenos|tambores|neumático|cámara|patinete|manillar|guardabarros|batería|pastillas)\b")  # «con» y «freno» también son italiano
 PT_WORDS = re.compile(r"(?i)\b(rueda|ruedas|cargador|freno|frenos|tambores|neumático|patinete|pastillas)\b")
 errors, warns, notes = [], [], []
 
@@ -176,7 +177,7 @@ def main():
             if len(h1) != 1:
                 errors.append(f"{where}: {len(h1)} H1")
             if loc not in ("es",) and name in ("coleccion", "hub", "modelo_tipo"):
-                rx = PT_WORDS if loc == "pt" else ES_WORDS
+                rx = PT_WORDS if loc == "pt" else IT_WORDS if loc == "it" else ES_WORDS
                 tt = [clean(x) for x in re.findall(r'(?s)<a[^>]+href="[^"]*/products/[^"]*"[^>]*>(.*?)</a>', html)]
                 es_t = sorted({x for x in tt if x and rx.search(x)})
                 if es_t:
