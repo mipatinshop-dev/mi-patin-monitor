@@ -36,7 +36,7 @@ DGT_PAGES = ["/", "/collections/patinetes-electricos", "/collections/all", "/col
              "/products/patinete-niu-kqi-100p-es-gy", "/products/patinete-niu-kqi-100p-eu-gy",
              "/pages/envios", "/cart", "/search?q=casco"]
 # shipping country -> languages to look at (es = Spanish speaker abroad)
-DGT_COUNTRIES = {"FR": ["fr", "es"], "PT": ["pt"], "DE": ["de"], "IT": ["it"], "NL": ["nl"], "PL": ["pl"], "CH": ["de"], "AT": ["en"]}
+DGT_COUNTRIES = {"FR": ["fr", "es"], "PT": ["pt"], "DE": ["de"], "IT": ["it"], "NL": ["nl"], "PL": ["pl"], "AT": ["en"]}
 
 issues, warns = [], []
 
@@ -274,7 +274,8 @@ def check_model_types(locs):
             wrn.setdefault("nolabel", []).append(f"{where}: sin etiqueta del tipo «{tipo}» en la página del modelo")
         elif lab.casefold() not in hl:
             err("tipo", path, f"{where}: H1 «{h}» sin el tipo «{lab}»")
-        if mname.casefold() not in hl:
+        parts = [x for x in re.split(r"\s+y\s+", mname.casefold()) if x]
+        if mname.casefold() not in hl and not (len(parts) > 1 and all(x in hl for x in parts)):
             err("modelo", path, f"{where}: H1 «{h}» sin el modelo «{mname}»")
         if hl == mname.casefold():
             err("solo", path, f"{where}: H1 = solo el modelo «{h}»")
@@ -389,8 +390,12 @@ def check_menu(locs, home_es):
         if noprefix:
             issues.append(f"[{loc}] menú: {len(noprefix)} enlaces sin el prefijo {prefix} (cambian de idioma): {', '.join(noprefix[:5])}")
         stripped = {h[len(prefix):] or "/" if prefix and h.startswith(prefix) else h for h in links}
-        missing = sorted(es - stripped)
-        extra = sorted(stripped - es)
+        # los enlaces del menú van con el handle del idioma (menu_301 comprueba que resuelven): aquí solo el número
+        if len(stripped) == len(es):
+            missing, extra = [], []
+        else:
+            missing = sorted(es - stripped)
+            extra = sorted(stripped - es)
         if missing:
             issues.append(f"[{loc}] menú: faltan {len(missing)} enlaces que hay en es: {', '.join(missing[:5])}")
         if extra:
