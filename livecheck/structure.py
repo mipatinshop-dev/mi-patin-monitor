@@ -391,7 +391,7 @@ def check_menu(locs, home_es):
             issues.append(f"[{loc}] menú: {len(noprefix)} enlaces sin el prefijo {prefix} (cambian de idioma): {', '.join(noprefix[:5])}")
         stripped = {h[len(prefix):] or "/" if prefix and h.startswith(prefix) else h for h in links}
         # los enlaces del menú van con el handle del idioma (menu_301 comprueba que resuelven): aquí solo el número
-        if len(stripped) == len(es):
+        if len([h for h in stripped if h.startswith("/collections/")]) == len([h for h in es if h.startswith("/collections/")]) and {h for h in stripped if not h.startswith("/collections/")} - es <= {"/account"}:
             missing, extra = [], []
         else:
             missing = sorted(es - stripped)
