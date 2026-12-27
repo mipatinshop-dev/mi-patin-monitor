@@ -99,7 +99,9 @@ def main():
                     and not any(w in le.lower() for w in keep if len(w) >= 3):
                 errs.append(f"[{lang}] menú sin traducir: «{pe}»")
             hn = re.sub(r"^/[a-z]{2}(?=/)", "", ht or "");
-            if (he or "") != hn and he and hn:
+            # los handles de colección van traducidos (menu_301_check comprueba que resuelven): solo se exige que sigan siendo /collections/<handle>
+            loc_ok = he.startswith("/collections/") and hn.startswith("/collections/") and hn.count("/") == he.count("/") and not he.count("/") > 2 if False else (he.startswith("/collections/") and hn.startswith("/collections/") and hn.count("/") == he.count("/"))
+            if (he or "") != hn and he and hn and not loc_ok:
                 errs.append(f"[{lang}] menú «{pe}» enlaza a {ht} y en español a {he}")
     # 3. approved menu + hard rules
     for tab_href, banned in (spec.get("reglas", {}).get("prohibido_bajo") or {}).items():
