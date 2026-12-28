@@ -64,3 +64,5 @@ Por qué `estilo-blanco` (6 productos, 2 tarjetas) no se vio: `filtros.py` solo 
 - `buscar_cat.py`: tallas de neumático (3 grafías), códigos de producto, «pieza + modelo» contra los miembros reales. `EXPORT_DIR=... N=25 LANGS=es python3 buscar_cat.py`.
 - `lang_return_check.mjs [--proposal]`: segunda visita de un navegador ru a «/» (script mp_lang): hoy vuelve a español; `lang_return_fix.js` es la propuesta y pasa A–F (bots nunca redirigidos).
 Todos con `--selftest` (malo falla, bueno pasa).
+- `back_filters_check.mjs` (tester 100): filtros + «Atrás» ×2 = página sin filtros, mismo contador, nada marcado (secciones y búsqueda, `W=390|1280`). Causa: assets/facets.js hace `history.pushState` y nadie escucha `popstate`. `--selftest` con página mala/buena.
+- `cat_data.py`: `tag_not_member` (A) y `title_not_member` (B): la página del modelo = productos con la etiqueta modelo: o con el modelo en el título (alias de generación).
