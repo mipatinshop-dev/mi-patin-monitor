@@ -35,4 +35,5 @@ say("ar units outside ltr: "+await p.evaluate(()=>{const re=/\d+(?:[.,]\d+)?\s?(
 await nap();await p.goto("https://tienda.mi-patin.es/",{waitUntil:"domcontentloaded"});
 for(const h of ["cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi","cargador-60v-salida-66-4v-6-5a-conector-gx16"]){await nap();const r=await p.evaluate(async h=>{const t=await (await fetch("/products/"+h)).text();const d=(t.match(/name="description"\s+content="([^"]*)/)||[])[1]||"";const pr=(t.match(/og:price:amount"\s+content="([^"]*)/)||[])[1]||"";return {dl:d.length,pr}},h);
 say("product meta "+h.slice(0,20)+": desc "+r.dl+" price "+r.pr+((r.dl>200||r.dl<20||!/^\d+\.\d{2}$/.test(r.pr))?" BAD":""))}
+await nap();const fq=await p.evaluate(async()=>{const t=await (await fetch("/pages/preguntas-frecuentes")).text();return [...t.matchAll(/application\/ld\+json">(.*?)<\/script>/gs)].some(m=>{try{return JSON.parse(m[1])["@type"]==="FAQPage"}catch(e){return false}})});say("FAQPage on faq page: "+(fq?"ok":"BAD missing"));
 await b.close();console.log('problems',bad);
