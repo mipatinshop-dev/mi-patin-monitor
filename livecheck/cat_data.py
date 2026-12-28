@@ -2,18 +2,18 @@
 """Categories / filters / listings from DATA (no site requests). Input = read-only export of ewheel-shopify branch
 claude/project-thread-aen7li: cat_export/out/{products.json.gz,collections.json,membership.json.gz} (workflow cat-export.yml, 1 min).
   python3 -I cat_data.py <export_dir> [--json out.json]     |     python3 -I cat_data.py --selftest
-Kinds A (exit 1): smart_rule (smart collection members != its own rules), hub_tipo (hub != active/draft products with tag tipo:<hub> minus catalogo:solo-ebike),
+Kinds A (exit 1): tag_not_member (product has the model tag but is not on the model page), smart_rule (smart collection members != its own rules), hub_tipo (hub != active/draft products with tag tipo:<hub> minus catalogo:solo-ebike),
   spec_junk (mp_spec filter value that is not a valid value: typo, sentence, wrong unit), spec_dup (two spellings of one value: «10x2.5» and «10x2,5»),
   no_tipo_sub (active product without exactly one tipo: tag or without sub: tag).
 Kinds B (notes, listed, never fail): spec_gap (active product of a sub-type that has a filter but no value: it vanishes when the buyer filters),
-  thin (model/brand collection with 0 active products), model_missing (active title contains the collection's full name but the product is not a member)."""
+  thin (model/brand collection with 0 active products), title_not_member (active title names the model, generation aliases folded, but the product is not on the page; was model_missing), old: model_missing (active title contains the collection's full name but the product is not a member)."""
 import gzip, json, os, re, sys, collections
 HUBS = ['ruedas', 'frenos', 'baterias-bms', 'cargadores', 'electronica', 'motor', 'suspension', 'mecanica', 'iluminacion', 'consumibles-herramientas', 'accesorios', 'cascos-chalecos']
 VALID = {
     'diametro_mm': re.compile(r'^\d{2,3} mm$'),
     'anclaje': re.compile(r'^[56]H$'),
     'medida_neumatico': re.compile(r'^(\d{1,3}(,\d{1,2})?(/\d{1,3}(,\d{1,2})?)?x\d{1,3}(,\d{1,3})?(-\d{1,2}(,\d{1,2})?)?|\d{2,3}/\d{2,3}-\d{1,2}(,\d)?|\d{3}x\d{2,3})$'),
-    'voltaje': re.compile(r'^\d{1,3} V$'),
+    'voltaje': re.compile(r'^\d{1,3}(,\d)? V$'),
     'talla': re.compile(r'^(XXS|XS|S|M|L|XL|XXL|Única)$'),
 }
 CONN = re.compile(r'^(DC \d(,\d)?(x\d(,\d)?)? mm|GTC 8 mm|GX1[26]|LP16|NIU|SM|XLR|XT\d{0,2}|Julet \d+|Bala|Tipo-T|JST|USB-?C?|Mini-?DIN|Anderson)$')
@@ -95,7 +95,43 @@ def models(P, C, M):
             if miss: out.append(('B', 'model_missing', h, f'{len(miss)} active titles name «{c["title"]}» but are not members, e.g. {miss[0]["title"][:50]}'))
     return out
 
-def run(P, C, M): return smart(P, C, M) + hubs(P, M) + specs(P) + models(P, C, M)
+# ---- model pages = the products that carry the model tag or name the model in the title (tester 97/98/99/103, 28.12) ----
+MODEL_HANDLE = {"Cecotec Bongo Serie S+": "cecotec-bongo-serie-s-plus", "Cecotec Bongo Serie A+": "cecotec-bongo-serie-a-plus", "Cecotec Bongo Serie A+ Connected": "cecotec-bongo-serie-a-plus-connected",
+                "Vsett 9+": "vsett-9-plus", "Kaabo Mantis 10 Pro +": "kaabo-mantis-10-pro-plus"}   # = connector/mapping.py
+def slug(s):
+    import unicodedata
+    return re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()).strip('-')
+def model_slug(m): return MODEL_HANDLE.get(m) or slug(m)
+def fold(s):
+    """title/model name -> comparable text: no accents, «+» = plus, «Mi4»=«Mi 4», no lone «mi», generation words -> g<n> (2nd generation, 2ª generación, Gen2, segunda generación)."""
+    import unicodedata
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower().replace('+', ' plus ').replace('2a generacion', 'g2')
+    s = re.sub(r'\bmi(\d)', r'mi \1', s)
+    s = re.sub(r'\b(\d)(?:st|nd|rd|th)?\s*gen(?:eration|eracion)?\b|\bgen(?:eration|eracion)?\s*(\d)\b', lambda m: 'g' + (m[1] or m[2]), s)
+    s = re.sub(r'\b(primera|segunda|tercera)\s+generacion\b', lambda m: 'g' + str(['primera', 'segunda', 'tercera'].index(m[1]) + 1), s)
+    s = re.sub(r'\b(?:mi|version|de|del|para|original)\b', ' ', s)
+    return ' ' + re.sub(r'[^a-z0-9]+', ' ', s).strip() + ' '
+def model_members(P, C, M):
+    out, A = [], [p for p in P if act(p) and 'catalogo:solo-ebike' not in p['tags'] or act(p) and 'tipo:bicicletas' not in p['tags']]
+    bh = {p['handle']: p for p in P}; cols = {c['handle']: c for c in C}
+    exp = collections.defaultdict(set)
+    for p in P:
+        for t in p['tags']:
+            if t.startswith('modelo:'): exp[model_slug(t[7:])].add(p['handle'])
+    for h, tagged in exp.items():
+        if h not in cols: continue
+        miss = tagged - set(M.get(h, []))
+        if miss: out.append(('A', 'tag_not_member', h, f'{len(miss)} products carry the model tag but are not in the page, e.g. {sorted(miss)[:2]}'))
+    TT = {c['handle']: c['title'] for c in C if not c.get('ruleSet') and c['handle'] not in HUBS and len(c['title'].split()) >= 2 and not any(k.startswith('mp_hub') for k in c.get('mf', []))}
+    F = {p['handle']: fold(p['title']) for p in P if act(p)}
+    for h, t in TT.items():
+        ft = fold(t); w = ft.split()
+        if len(w) < 2: continue
+        mem = set(M.get(h, []))
+        miss = [p for p in P if act(p) and p['handle'] not in mem and ft in F[p['handle']]]
+        if miss: out.append(('B', 'title_not_member', h, f'{len(miss)} active titles name «{t}» but are not in the page, e.g. {miss[0]["title"][:50]}'))
+    return out
+def run(P, C, M): return smart(P, C, M) + hubs(P, M) + specs(P) + [r for r in models(P, C, M) if r[1] != 'model_missing'] + model_members(P, C, M)
 
 def selftest():
     mk = lambda h, tags, st='ACTIVE', mp=None, title='x', typ='T': dict(handle=h, tags=tags, status=st, mp_spec=mp or {}, title=title, productType=typ)
@@ -104,6 +140,12 @@ def selftest():
     M = {'ruedas': ['a', 'b'], 'estilo': []}
     assert not [r for r in run(good, C, M) if r[0] == 'A'], run(good, C, M)
     bad = good + [mk('c', ['tipo:ruedas', 'estilo', 'sub:neumatico'], mp={'medida_neumatico': '10x2.5'}), mk('d', ['tipo:ruedas'], mp={'diametro_mm': 'grande'})]
+    # model page = tag or title: tag without membership is A, title without membership is B
+    TP = [mk('t1', ['modelo:Viketory Zhepir', 'tipo:ruedas']), mk('t2', ['tipo:ruedas'], title='Rueda Xiaomi 4 Lite (2ª generación)')]
+    CM = [dict(handle='viketory-zhepir', title='Viketory Zhepir', mf=[], ruleSet=None), dict(handle='xiaomi-mi-4-lite-2nd-generation', title='Xiaomi Mi 4 Lite (2nd Generation)', mf=[], ruleSet=None)]
+    mm = model_members(TP, CM, {'viketory-zhepir': [], 'xiaomi-mi-4-lite-2nd-generation': []})
+    assert {r[1] for r in mm} == {'tag_not_member', 'title_not_member'}, mm
+    assert not model_members(TP, CM, {'viketory-zhepir': ['t1'], 'xiaomi-mi-4-lite-2nd-generation': ['t2']})
     kinds = {r[1] for r in run(bad, C, M)}
     for k in ('smart_rule', 'hub_tipo', 'spec_junk', 'spec_dup', 'no_tipo_sub'): assert k in kinds, (k, kinds)
     gap = good + [mk('e', ['tipo:ruedas', 'sub:disco'])]
