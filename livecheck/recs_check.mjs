@@ -13,6 +13,6 @@ for(const h of hs){ let t='';
  t=await pg.evaluate(()=>{const s=document.body.innerText,i=s.indexOf('También te puede interesar'); if(i<0)return null; return s.slice(i+26,i+26+1500)});
  if(t===null){console.log(h,'NO BLOCK');continue}
  const items=t.split('\n').map(x=>x.trim()).filter(x=>x&&!/^(Añadir|En stock|Precio solo online|[\d.,]+ €)$/.test(x)); const rec=[]; for(const x of items){ if(/^(Ayuda|Envíos)$/.test(x))break; rec.push(x)}
- const b=rec.filter(x=>BAD.test(x)); bad+=b.length; console.log(h,rec.length+' recs:',rec.join(' | ').slice(0,260), b.length?'  <<BAD':'');
+ const b=rec.filter(x=>BAD.test(x)); const kk=rec.map(x=>x.toLowerCase().slice(0,22)); const dp=kk.length-new Set(kk).size; if(dp){b.push('mismo modelo repetido (color/talla)')} bad+=b.length; console.log(h,rec.length+' recs:',rec.join(' | ').slice(0,260), b.length?'  <<BAD':'');
 }
 await br.close(); console.log('BAD total',bad); process.exit(bad?1:0);
