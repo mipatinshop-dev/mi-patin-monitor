@@ -56,3 +56,11 @@
 - Шаги: check, structure, seo, pais, regress, align, layout_qa, verstka, layout, journey, visual, console, i18n, kit, kitreg, speed.
 - GATE_LANES=2 = два браузера сразу (быстрее, но только когда очередь пуста и никто больше не обходит сайт, например ночью).
 - Пакеты node ставятся один раз на контейнер (/tmp/gate-node), а не при каждом запуске.
+
+## Categorías, filtros, búsqueda, idioma (28.12, hilo «Проверить все категории, фильтры и поиск»)
+Por qué `estilo-blanco` (6 productos, 2 tarjetas) no se vio: `filtros.py` solo recorría 4 categorías, en es, sin comparar la página SIN filtro con su contador y sin filtros de metacampos (mp_spec).
+- `filtros.py` ahora: página sin filtro (tarjetas = contador), cada valor de mp_spec (medida, diámetro, voltaje, conector, talla): >0 resultados y tarjetas = contador, suma ≤ total. `COLECCIONES=@hubs|@smart|@estilo|a,b EXPORT_DIR=cat_export/out LANGS=es,de SPEC_MAX=12 python3 filtros.py`.
+- `cat_data.py <export_dir>`: de los DATOS (sin peticiones): smart collections = sus reglas, hubs = tag tipo:, valores mp_spec válidos y sin duplicados, producto sin tipo/sub; notas: huecos de filtro, modelos casi vacíos, productos que nombran un modelo y no están en su página. Export: workflow cat-export.yml de ewheel-shopify (rama claude/project-thread-aen7li).
+- `buscar_cat.py`: tallas de neumático (3 grafías), códigos de producto, «pieza + modelo» contra los miembros reales. `EXPORT_DIR=... N=25 LANGS=es python3 buscar_cat.py`.
+- `lang_return_check.mjs [--proposal]`: segunda visita de un navegador ru a «/» (script mp_lang): hoy vuelve a español; `lang_return_fix.js` es la propuesta y pasa A–F (bots nunca redirigidos).
+Todos con `--selftest` (malo falla, bueno pasa).

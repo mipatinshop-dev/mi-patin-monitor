@@ -15,7 +15,17 @@ import html, os, re, subprocess, sys, time, urllib.parse
 BASE = (os.environ.get('STORE') or 'https://tienda.mi-patin.es').rstrip('/')
 PV = (os.environ.get('PREVIEW_THEME_ID') or '').strip()
 JAR = '/tmp/filtros_cookies_%d.txt' % os.getpid()   # 23.12: ?preview_theme_id answers 302 + cookie; without -L and a jar the script was blind
-COLS = [c for c in (os.environ.get('COLECCIONES') or 'cascos-chalecos,candados-alarmas,cargadores,frenos').split(',') if c]
+SPEC_MAX = int(os.environ.get('SPEC_MAX') or 12)   # metafield values tried per filter and category
+def cols_from_export(d, kind):
+    """COLECCIONES=@hubs|@smart|@estilo (needs EXPORT_DIR = cat_export/out): hubs (12), smart collections with >0 products, estilo-*. 28.12: before, only 4 categories were ever checked."""
+    import json
+    C = json.load(open(os.path.join(d, 'collections.json')))
+    if kind == '@hubs': return [c['handle'] for c in C if any(k.startswith('mp_hub') for k in c['mf']) and c['n']]
+    if kind == '@estilo': return [c['handle'] for c in C if c['handle'].startswith('estilo') and c['n']]
+    if kind == '@smart': return [c['handle'] for c in C if c['ruleSet'] and c['n'] and c['handle'] not in ('all', 'envio-general-sin-vehiculos') and not c['handle'].startswith('envio-')]
+    return []
+_cs = os.environ.get('COLECCIONES') or 'cascos-chalecos,candados-alarmas,cargadores,frenos'
+COLS = [c for p in _cs.split(',') for c in (cols_from_export(os.environ.get('EXPORT_DIR', 'cat_export/out'), p) if p.startswith('@') else [p]) if c]
 LANGS = [c for c in (os.environ.get('LANGS') or 'es').split(',') if c]
 UA = 'mp-livecheck/1.1'
 PAGE = 24
@@ -36,7 +46,12 @@ def parse(page):
         if v not in types:
             types.append(v)
     th = re.search(r'Shopify\.theme = \{[^}]*"id":(\d+)', page)
-    return {'count': int(m.group(1)) if m else None, 'cards': cards, 'types': types, 'theme': th.group(1) if th else ''}
+    spec = {}   # 28.12: metafield filters (mp_spec: medida de neumático, diámetro, voltaje, conector, talla ...) {param: [values]}
+    for k, v in re.findall(r'<input[^>]*name="(filter\.p\.m\.[^"]+)"[^>]*value="([^"]*)"', page):
+        v = html.unescape(v)
+        if v not in spec.setdefault(k, []):
+            spec[k].append(v)
+    return {'count': int(m.group(1)) if m else None, 'cards': cards, 'types': types, 'theme': th.group(1) if th else '', 'spec': spec}
 
 
 def judge(col, base, r):
@@ -47,6 +62,17 @@ def judge(col, base, r):
     def grid(name, pg):
         if pg['count'] and len(pg['cards']) != min(pg['count'], PAGE):
             add(f'filtro {name}: el contador dice {pg["count"]} y la primera página muestra {len(pg["cards"])} tarjetas')
+    grid('sin filtro', base)   # 28.12: the unfiltered page itself (Estilo: «6 artículos», 1-3 tarjetas)
+    for param, vals in (r.get('spec') or {}).items():
+        tot = 0
+        for v, pg in vals.items():
+            if not pg['count']:
+                add(f'{param.split(".")[-1]} «{v}»: 0 resultados')
+            else:
+                tot += pg['count']
+            grid(f'{param.split(".")[-1]} «{v}»', pg)
+        if param.split('.')[-1] != 'conector' and tot > n * 1.0001 and len(vals) == len(base['spec'].get(param, [])):
+            add(f'{param.split(".")[-1]}: la suma de valores ({tot}) supera el total {n}')
     a1, a0 = r.get('a1'), r.get('a0')
     if a1 and a0:
         if a1['count'] + a0['count'] != n:
@@ -103,11 +129,23 @@ def selftest():
         got = bool(judge('c', base, r))
         if got != want:
             bad += 1; print('FALLO', want, judge('c', base, r))
+    # 28.12 cases: unfiltered grid shorter than counter (Estilo), spec filter value with 0 results or cards != count
+    shortbase = pg(6, ok[:2], ['A', 'B']); shortbase['spec'] = {}
+    if not judge('c', shortbase, {**good, 'types': {}, 'a1': pg(5, ok[:5]), 'a0': pg(1, [(49.0, True)]), 'lte': pg(6, ok[:6]), 'gte': pg(0, [])}):
+        bad += 1; print('FALLO: base grid not checked')
+    sb = {**base, 'spec': {'filter.p.m.mp_spec.voltaje': ['36 V', '48 V']}}
+    gs = {**good, 'spec': {'filter.p.m.mp_spec.voltaje': {'36 V': pg(6, ok[:6]), '48 V': pg(4, ok[:4])}}}
+    if judge('c', sb, gs): bad += 1; print('FALLO good spec', judge('c', sb, gs))
+    for sp in ({'36 V': pg(6, ok[:6]), '48 V': pg(0, [])}, {'36 V': pg(6, ok[:6]), '48 V': pg(4, ok[:2])}, {'36 V': pg(9, ok[:9]), '48 V': pg(4, ok[:4])}):
+        if not judge('c', sb, {**good, 'spec': {'filter.p.m.mp_spec.voltaje': sp}}): bad += 1; print('FALLO bad spec not caught')
     sample = '<x data-results-count="2"><product-card class="a"><span class="price">1.019,95 €</span> En stock</product-card><product-card a><span>Agotado</span> 9,95 €</product-card><input type="checkbox" name="filter.p.product_type" value="Cascos &amp; m&aacute;s">'
     p = parse(sample)
+    if p['spec'] != {}: bad += 1; print('FALLO parse spec', p)
+    ps = parse('<x data-results-count="1"><product-card a>9,95 €</product-card><input name="filter.p.m.mp_spec.voltaje" value="36 V"><input name="filter.p.m.mp_spec.voltaje" value="36 V">')
+    if ps['spec'] != {'filter.p.m.mp_spec.voltaje': ['36 V']}: bad += 1; print('FALLO parse spec2', ps)
     if p['count'] != 2 or p['cards'] != [(1019.95, False), (9.95, True)] or p['types'] != ['Cascos & más']:
         bad += 1; print('FALLO parse', p)
-    print(f'filtros selftest: {len(T) + 1} casos, {bad} fallos')
+    print(f'filtros selftest: {len(T) + 5} casos, {bad} fallos')
     return 1 if bad else 0
 
 
@@ -140,8 +178,9 @@ def main():
             prices = sorted(p for p, _ in (r['a1'] or base)['cards'] if p)
             x = int(prices[len(prices) // 2]) if prices else 30
             r['x'] = x
+            r['spec'] = {k: {v: get(path, [(k, v)]) for v in vs[:SPEC_MAX]} for k, vs in base['spec'].items()}
             r['lte'] = get(path, [('filter.v.price.lte', str(x))]); r['gte'] = get(path, [('filter.v.price.gte', f'{x}.01')])
-            if any(v is None for v in (r['a1'], r['a0'], r['lte'], r['gte'])) or any(v is None for v in r['types'].values()):
+            if any(v is None for v in (r['a1'], r['a0'], r['lte'], r['gte'])) or any(v is None for v in r['types'].values()) or any(v is None for d in r['spec'].values() for v in d.values()):
                 blind += 1; notes.append(f'NO VERIFICADO {name}: alguna página con filtro no cargó'); continue
             done += 1
             p = judge(name, base, r)
