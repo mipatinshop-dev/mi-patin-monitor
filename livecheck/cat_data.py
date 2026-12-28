@@ -13,7 +13,7 @@ VALID = {
     'diametro_mm': re.compile(r'^\d{2,3} mm$'),
     'anclaje': re.compile(r'^[56]H$'),
     'medida_neumatico': re.compile(r'^(\d{1,3}(,\d{1,2})?(/\d{1,3}(,\d{1,2})?)?x\d{1,3}(,\d{1,3})?(-\d{1,2}(,\d{1,2})?)?|\d{2,3}/\d{2,3}-\d{1,2}(,\d)?|\d{3}x\d{2,3})$'),
-    'voltaje': re.compile(r'^\d{1,3} V$'),
+    'voltaje': re.compile(r'^\d{1,3}(,\d)? V$'),
     'talla': re.compile(r'^(XXS|XS|S|M|L|XL|XXL|Única)$'),
 }
 CONN = re.compile(r'^(DC \d(,\d)?(x\d(,\d)?)? mm|GTC 8 mm|GX1[26]|LP16|NIU|SM|XLR|XT\d{0,2}|Julet \d+|Bala|Tipo-T|JST|USB-?C?|Mini-?DIN|Anderson)$')
