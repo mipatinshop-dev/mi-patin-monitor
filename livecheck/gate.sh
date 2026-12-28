@@ -2,6 +2,9 @@
 # GATE «0 problemas en la copia» (17.12.2026): run ALL scripted checks against an UNPUBLISHED theme copy
 # before any «publicar» card to Alex. Read-only.  Rule: card only if this prints «GATE OK».
 #   bash gate.sh <preview_theme_id> [fast] [only=step,step]
+# Verdict since 28.12 (Alex): «GATE OK — 0 problemas nuevos» = nothing that the last FULL gate of the published theme does not
+#   also have (gate_base.py; blind or broken steps always block). After every publish run the full gate on the published
+#   theme: it is the reference of the next version. No reference -> every line blocks, as before. GATE_BASELINE=0 = old rule.
 #   fast = languages es,en,ru,uk + 10 model+type pages; default = all 20 languages.
 #   only=align,layout_qa = re-run just these steps while fixing (summary says PARCIAL: never enough for a publish card).
 # Speed (17.12): the browser lane starts at once (it used to wait 13-16 min for check.py, only layout.mjs needs it),
@@ -189,6 +192,9 @@ step journey node journey.mjs "$OUT"   # 4 checkouts max (Cloudflare)
 cp livecheck-out/report.md "$OUT/check-report.md" 2>/dev/null
 echo "TOTAL $(( $(date +%s) - T_RUN ))" >> "$OUT/timing.txt"; echo "COLA $(( T_RUN - T_START ))" >> "$OUT/timing.txt"
 export GATE_ONLY="$ONLY" GATE_MODE="$MODE"
+# 28.12 (Alex, card «блокирует только новое»): verdict by regression against the last full gate of the published theme, see gate_base.py
+GATE_MAIN=$(curl -s -m 30 -A 'mp-livecheck/1.1' https://tienda.mi-patin.es/ | grep -o 'Shopify\.theme = {[^}]*"role":"main"' | grep -o '"id":[0-9]*' | head -1 | cut -d: -f2)
+export GATE_MAIN GATE_HERE="$HERE" GATE_ROOT="$(dirname "$OUT")"
 python3 - "$OUT" "$ID" <<'PY'
 import json, os, re, sys
 out, pid = sys.argv[1], sys.argv[2]
@@ -354,6 +360,21 @@ for p in probs:
     if t: g[1].add(t[0]); t[1] and g[2].add(t[1])
 probs_raw = probs
 probs = [k + (f"  ×{n} ({','.join(sorted(l))}{' · ' + ','.join(sorted(w)) if w else ''})" if n > 1 or l else "") for k, (n, l, w) in groups.items()]
+# 28.12: problems that the last full gate of the published theme also has do not block this version (gate_base.py)
+sys.path.insert(0, os.environ.get("GATE_HERE", "."))
+known, base_dir, base_why = [], "", "módulo gate_base no disponible"
+try:
+    import gate_base
+    base_dir, base_why = ("", "pasada parcial") if only else gate_base.find(os.environ.get("GATE_ROOT", ""), os.environ.get("GATE_MAIN", ""), pid, os.environ.get("GATE_BASELINE", ""))
+    if base_dir:
+        bg = {}
+        for bl in open(os.path.join(base_dir, "problemas-todos.txt"), encoding="utf-8").read().splitlines():
+            if bl.strip(): bg[_key(bl)[0]] = 1
+        by_key = dict(zip(groups.keys(), probs))
+        new_k, known_k = gate_base.split(list(groups.keys()), list(bg))
+        probs, known = [by_key[k] for k in new_k], [by_key[k] for k in known_k]
+except Exception as e:
+    base_dir, base_why = "", f"referencia no usada ({type(e).__name__}: {e})"
 ok = not probs
 tm = dict(l.split() for l in lines("timing.txt", None) if len(l.split()) == 2 and l.split()[1].isdigit())
 mins = lambda k: f"{int(tm.get(k, 0)) // 60}:{int(tm.get(k, 0)) % 60:02d}"
@@ -361,6 +382,11 @@ mins = lambda k: f"{int(tm.get(k, 0)) // 60}:{int(tm.get(k, 0)) % 60:02d}"
 n429 = {f[:-4]: sum(l.count("429") for l in lines(f, None)) for f in sorted(os.listdir(out)) if f.endswith(".txt") and f not in ("timing.txt", "lock.txt")}
 n429 = {k: v for k, v in n429.items() if v}
 verdict = ('GATE OK — 0 problemas' if ok else f'NO PASA — {len(probs)} problemas distintos ({len(probs_raw)} líneas)')
+if base_dir:
+    ref = f"{len(known)} ya están en el tema publicado {os.environ.get('GATE_MAIN', '')}, referencia {os.path.basename(base_dir)}"
+    verdict = (f"GATE OK — 0 problemas nuevos ({ref})" if ok else f"NO PASA — {len(probs)} problemas nuevos ({ref})")
+else:
+    notes.insert(0, f"sin referencia del tema publicado, bloquean todas las líneas: {base_why}")
 if ok and os.environ.get("GATE_MODE") == "fast":   # 18.12 (Alex: links + translations ALWAYS on all languages)
     verdict = "RÁPIDO OK — 0 problemas en es,en,ru,uk (NO vale para publicar: para la tarjeta hace falta el gate completo, 17 idiomas)"
 if only:  # partial re-run while fixing: never a reason for a publish card
@@ -369,7 +395,9 @@ notes.insert(0, f"tiempos ({os.environ.get('GATE_MODE', '')}): total {mins('TOTA
 if n429: notes.append("menciones de 429 en las salidas: " + ", ".join(f"{k} {v}" for k, v in n429.items()))
 s = [f"# GATE copia {pid}: {verdict}",
      f"Cambios visuales a revisar (no son errores, confirmar que son intencionados): {len(chg)} → visual/<página>_cmp.png", ""]
-s += ["## Problemas"] + [f"- {p}" for p in probs[:300]] + ["", "## Cambios visuales"] + [f"- {c}" for c in chg]
+s += ["## Problemas"] + [f"- {p}" for p in probs[:300]]
+if known: s += ["", f"## Ya en el tema publicado (no bloquean esta versión, hay que arreglarlos; {len(known)})"] + [f"- {p}" for p in known[:300]]
+s += ["", "## Cambios visuales"] + [f"- {c}" for c in chg]
 s += ["", f"## Notas (no bloquean, {len(notes)})"] + [f"- {n}" for n in notes[:150]]
 open(os.path.join(out, "summary.md"), "w").write("\n".join(s) + "\n")
 open(os.path.join(out, "problemas-todos.txt"), "w").write("\n".join(probs_raw) + "\n")   # every line before grouping
