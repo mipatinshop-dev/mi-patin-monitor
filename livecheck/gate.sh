@@ -155,6 +155,7 @@ lane_a() {
   step home_rows node home_rows_check.mjs "$PREVIEW_THEME_ID"   # 28.12 home «Estilo y accesorios»: rows of 5 without gaps, Ver todo links, real count, 17 languages
   step menu_hover node menu_hover_check.mjs "$PREVIEW_THEME_ID"   # 28.12 top menu: header and items do not move 1 px on hover
   step menu_panel node menu_panel_inside_check.mjs "$PREVIEW_THEME_ID"   # 28.12 mega panels stay inside the window at zoom 80-125%
+  step es_only_spain node es_only_spain_check.mjs "$PREVIEW_THEME_ID"   # 28.12 ES-version scooters only for delivery country ES (note + no buy form elsewhere, mirror in Spain)
   step country_sort node country_sort_check.mjs "$PREVIEW_THEME_ID"   # 27.12: country lists sorted by name in the page language (17 langs, PC + phone)
   step blog_dates node blog_dates_check.mjs "$PREVIEW_THEME_ID"   # 27.12 F2: blog dates with genitive month (ru uk pl cs hr el)
   step cartlabel node cartlabel_check.mjs https://tienda.mi-patin.es "$PREVIEW_THEME_ID"   # 25.12 remove icon in cart has a visible label (20 langs, 390+1280)
