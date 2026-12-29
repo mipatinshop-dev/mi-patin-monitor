@@ -53,7 +53,11 @@ for country in ("ES", "DE"):
             dgt = 'class="mp-dgt"' in body; euw = 'class="mp-euw"' in body
             if country == "ES" and k == "es" and not dgt: probs.append(f"país ES idioma {l}: la versión ES no muestra el certificado DGT (¿handle traducido?) {u}")
             if country == "ES" and k == "eu" and not euw: probs.append(f"país ES idioma {l}: la versión EU no muestra el aviso de versión (¿handle traducido?) {u}")
-            if country == "DE" and (dgt or euw): probs.append(f"país DE idioma {l} {k}: caja DGT/EU visible fuera de España {u}")
+            if country == "DE":
+                # 28.12: the ES scooter outside Spain must show the «solo se vende en España» notice (mp-euw) and never the DGT certificate; the EU one neither.
+                if k == "es" and dgt: probs.append(f"país DE idioma {l} {k}: certificado DGT visible fuera de España {u}")
+                if k == "es" and not euw: probs.append(f"país DE idioma {l} {k}: falta el aviso «solo se vende en España» {u}")
+                if k == "eu" and (dgt or euw): probs.append(f"país DE idioma {l} {k}: caja DGT/EU visible fuera de España {u}")
 print("## Problemas" if probs else "## OK")
 for x in probs: print("-", x)
 print("handles_logic:", len(probs), "problemas")
