@@ -50,7 +50,7 @@ for country in ("ES", "DE"):
             c, h = get(op, u); time.sleep(1.2)
             if c != 200: probs.append(f"{country}/{l} {k}: HTTP {c} {u}"); continue
             body = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", h)
-            dgt = 'class="mp-dgt"' in body; euw = 'class="mp-euw"' in body
+            dgt = 'class="mp-dgt"' in body; euw = bool(re.search(r'class="mp-euw[ "]', body))
             if country == "ES" and k == "es" and not dgt: probs.append(f"país ES idioma {l}: la versión ES no muestra el certificado DGT (¿handle traducido?) {u}")
             if country == "ES" and k == "eu" and not euw: probs.append(f"país ES idioma {l}: la versión EU no muestra el aviso de versión (¿handle traducido?) {u}")
             if country == "DE":
