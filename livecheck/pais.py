@@ -129,7 +129,7 @@ def spain_words(h, cc, lang, path):
     h = no_selectors(h)
     for w, ctx in _words(visible(BLOGLINK.sub(" ", h))).items():
         # 28.12 intended mentions: the warranty sentence lists the countries with 3 years (Spain, Portugal, Sweden) and the ES scooter page says «only sold in Spain»
-        if re.search(r"(?i)portu|португал|πορτογαλ", ctx) or "-es-" in path: continue
+        if re.search(r"(?i)portu|portog|португал|πορτογαλ", ctx) or "-es-" in path: continue
         HITS.setdefault((path, w, ctx[:90]), []).append(f"{cc}·{lang}")
     for w, ctx in _words(visible(" ".join(BLOGLINK.findall(h)))).items():
         BLOG.setdefault((path, w, ctx[:90]), []).append(f"{cc}·{lang}")
