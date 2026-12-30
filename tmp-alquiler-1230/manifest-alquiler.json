@@ -1,0 +1,117 @@
+[
+ {
+  "lang": "es",
+  "address": "alquiler",
+  "url": "https://mi-patin.es/alquiler",
+  "title": "Alquiler de patinetes eléctricos en Torrevieja, desde 7 días | Mi Patín",
+  "description": "Alquiler de patinetes eléctricos en Torrevieja desde 7 días. Casco, chaleco, candado, cargador, soporte de móvil y seguro incluidos. Abrimos pronto.",
+  "head": "pages/es/rental.head.html",
+  "body": [
+   "pages/es/rental.body.html",
+   "pages/es/rental.body-2.html"
+  ],
+  "form": {
+   "title": "Avísame cuando abráis",
+   "descr": "Déjanos tu nombre y tu teléfono y te avisamos cuando abramos el alquiler.",
+   "fields": [
+    "Tu nombre",
+    "Tu teléfono"
+   ],
+   "button": "Avísame cuando abráis",
+   "success": "¡Gracias! Te avisamos cuando abramos.",
+   "agree": "Al enviar aceptas la política de privacidad."
+  }
+ },
+ {
+  "lang": "en",
+  "address": "en/rental",
+  "url": "https://mi-patin.es/en/rental",
+  "title": "Electric scooter hire in Torrevieja, from 7 days | Mi Patín",
+  "description": "Electric scooter hire in Torrevieja from 7 days. Helmet, vest, lock, charger, phone holder and insurance included. Opening soon.",
+  "head": "pages/en/rental.head.html",
+  "body": [
+   "pages/en/rental.body.html",
+   "pages/en/rental.body-2.html"
+  ],
+  "form": {
+   "title": "Tell me when you open",
+   "descr": "Leave your name and phone number and we will let you know when hire opens.",
+   "fields": [
+    "Your name",
+    "Your phone"
+   ],
+   "button": "Tell me when you open",
+   "success": "Thank you! We will let you know when we open.",
+   "agree": "By submitting you accept the privacy policy."
+  }
+ },
+ {
+  "lang": "ru",
+  "address": "ru/arenda",
+  "url": "https://mi-patin.es/ru/arenda",
+  "title": "Аренда электросамокатов в Торревьехе от 7 дней | Mi Patín",
+  "description": "Аренда электросамокатов в Торревьехе от 7 дней. Шлем, жилет, замок, зарядка, держатель для телефона и страховка уже в цене. Скоро открываемся.",
+  "head": "pages/ru/rental.head.html",
+  "body": [
+   "pages/ru/rental.body.html",
+   "pages/ru/rental.body-2.html"
+  ],
+  "form": {
+   "title": "Сообщите мне об открытии",
+   "descr": "Оставьте имя и телефон, и мы сообщим, когда откроется аренда.",
+   "fields": [
+    "Ваше имя",
+    "Ваш телефон"
+   ],
+   "button": "Сообщите мне об открытии",
+   "success": "Спасибо! Мы сообщим об открытии.",
+   "agree": "Отправляя форму, вы принимаете политику конфиденциальности."
+  }
+ },
+ {
+  "lang": "ua",
+  "address": "ua/orenda",
+  "url": "https://mi-patin.es/ua/orenda",
+  "title": "Оренда електросамокатів у Торев'єсі від 7 днів | Mi Patín",
+  "description": "Оренда електросамокатів у Торев'єсі від 7 днів. Шолом, жилет, замок, зарядка, тримач для телефона та страховка вже в ціні. Незабаром відкриваємося.",
+  "head": "pages/ua/rental.head.html",
+  "body": [
+   "pages/ua/rental.body.html",
+   "pages/ua/rental.body-2.html"
+  ],
+  "form": {
+   "title": "Повідомте мені про відкриття",
+   "descr": "Залиште ім'я та телефон, і ми повідомимо, коли відкриється оренда.",
+   "fields": [
+    "Ваше ім'я",
+    "Ваш телефон"
+   ],
+   "button": "Повідомте мені про відкриття",
+   "success": "Дякуємо! Ми повідомимо про відкриття.",
+   "agree": "Надсилаючи форму, ви приймаєте політику конфіденційності."
+  }
+ },
+ {
+  "lang": "fr",
+  "address": "fr/location",
+  "url": "https://mi-patin.es/fr/location",
+  "title": "Location de trottinettes électriques à Torrevieja, dès 7 jours | Mi Patín",
+  "description": "Location de trottinettes électriques à Torrevieja dès 7 jours. Casque, gilet, antivol, chargeur, support de téléphone et assurance inclus. Ouverture prochaine.",
+  "head": "pages/fr/rental.head.html",
+  "body": [
+   "pages/fr/rental.body.html",
+   "pages/fr/rental.body-2.html"
+  ],
+  "form": {
+   "title": "Prévenez-moi à l'ouverture",
+   "descr": "Laissez votre nom et votre téléphone, nous vous prévenons à l'ouverture de la location.",
+   "fields": [
+    "Votre nom",
+    "Votre téléphone"
+   ],
+   "button": "Prévenez-moi à l'ouverture",
+   "success": "Merci ! Nous vous prévenons à l'ouverture.",
+   "agree": "En envoyant, vous acceptez la politique de confidentialité."
+  }
+ }
+]
