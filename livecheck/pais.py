@@ -30,9 +30,9 @@ HITS, BLOG = {}, {}  # (path, word, context) -> [país·idioma]
 CASCO = {"todos": "Casco obligatorio para todos", "no": "Casco no obligatorio", "fuera_poblado": "Casco obligatorio fuera de poblado",
          "mas_20kmh": "Casco obligatorio en patinetes de más de 20 km/h"}
 REFL = {"noche": "Ropa reflectante obligatoria de noche", "poca_visibilidad": "Ropa reflectante obligatoria con poca visibilidad",
-        "siempre": "Ropa de alta visibilidad obligatoria", "no": "De noche, que te vean", "no_aplica": ""}
+        "siempre": "Ropa de alta visibilidad obligatoria", "no": "De noche, que te vean", "no_aplica": "", "sin_dato": "", "sin_datos": ""}
 LUCES = {"luces_del_tras": "Luces delantera y trasera obligatorias", "luces_reflectores": "Luces y reflectores obligatorios",
-         "luces_reflectores_intermitentes_timbre": "Luces, reflectores, intermitentes y timbre obligatorios", "": ""}
+         "luces_reflectores_intermitentes_timbre": "Luces, reflectores, intermitentes y timbre obligatorios", "": "", "sin_dato": "", "sin_datos": ""}
 ALL_CLAIMS = [v for d in (CASCO, REFL, LUCES) for v in d.values() if v and "que te vean" not in v] + ["Casco obligatorio para menores"]
 
 SPAIN = re.compile(r"""(?ix)(?<![\w-])(DGT|VMP|VPL|homologad[oa]s?|matr[ií]culas?|pen[ií]nsula\w*|peninsular\w*|Baleares|Real\ Decreto|
@@ -175,7 +175,7 @@ def check_law_blocks():
         if h is None: continue
         b = law_block(h); tag = f"[país {cc} · es] portada, bloque de normas"
         spain_words(h, cc, "es", "/")
-        if n["casco"] == "sin_dato" or n.get("fiabilidad") == "baja":
+        if n["casco"] in ("sin_dato", "sin_datos") or n.get("fiabilidad") == "baja":
             if re.search(r"(?i)obligatori", b): errs.append(f"{tag}: afirma obligatoriedad sin dato fiable: «{b[:140]}»")
             continue
         if not b:
