@@ -148,7 +148,7 @@ def check_normativa_file():
             if not str(n.get("fuente", "")).startswith("http") or not n.get("verificado"):
                 errs.append(f"normativa.json {cc}: fiabilidad alta sin fuente https o sin fecha «verificado»")
             else:
-                age = (datetime.date.today() - datetime.date.fromisoformat(n["verificado"])).days
+                age = (datetime.date.today() - datetime.date.fromisoformat(str(n["verificado"])[:10])).days
                 if age > 120: warns.append(f"normativa.json {cc}: verificado hace {age} días, revisar la fuente")
     for cc, want in VERIFIED.items():
         for k, v in want.items():
