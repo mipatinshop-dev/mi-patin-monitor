@@ -1,0 +1,2 @@
+Nueva entrada del blog del taller (plazo 22-01-2027), 5 idiomas. Por idioma: <l>.info.json (ruta, h1, title tag, meta description, migas, línea meta), <l>.content.html (contenido del artículo dentro de .ab), <l>.head.html (hreflang + 3 JSON-LD; sustituir __IMAGE__ por la og:image de la página plantilla y __DATE__ por la fecha de publicación AAAA-MM-DD).
+Plantilla: duplicar la página viva del artículo 06 (pinchazo) de cada idioma.
