@@ -1,0 +1,364 @@
+[
+ {
+  "label": "Ersatzteile",
+  "href": "/de/collections",
+  "groups": [
+   {
+    "label": "RÄDER, REIFEN UND SCHLÄUCHE",
+    "href": "/de/collections/raeder-reifen-und-schlaeuche",
+    "kids": [
+     {
+      "label": "Reifen",
+      "href": "/de/collections/raeder-reifen-und-schlaeuche/sub-neumatico"
+     },
+     {
+      "label": "Vollgummireifen",
+      "href": "/de/collections/raeder-reifen-und-schlaeuche/sub-rueda-maciza"
+     },
+     {
+      "label": "Schlauch",
+      "href": "/de/collections/raeder-reifen-und-schlaeuche/sub-camara"
+     },
+     {
+      "label": "Felge",
+      "href": "/de/collections/raeder-reifen-und-schlaeuche/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "BREMSEN",
+    "href": "/de/collections/bremsen",
+    "kids": [
+     {
+      "label": "Bremsscheibe",
+      "href": "/de/collections/bremsen/sub-disco"
+     },
+     {
+      "label": "Bremsbelag",
+      "href": "/de/collections/bremsen/sub-pastilla"
+     },
+     {
+      "label": "Bremshebel",
+      "href": "/de/collections/bremsen/sub-maneta-de-freno"
+     },
+     {
+      "label": "Bremssattel und Halterung",
+      "href": "/de/collections/bremsen/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Bremsen-Set",
+      "href": "/de/collections/bremsen/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "AKKUS UND BMS",
+    "href": "/de/collections/akkus-und-bms",
+    "kids": [
+     {
+      "label": "Akku",
+      "href": "/de/collections/akkus-und-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/de/collections/akkus-und-bms/sub-bms"
+     },
+     {
+      "label": "Ladebuchse",
+      "href": "/de/collections/akkus-und-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Akku-Anschlusskabel",
+      "href": "/de/collections/akkus-und-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELEKTRONIK",
+    "href": "/de/collections/elektronik-controller-displays-gasgriffe",
+    "kids": [
+     {
+      "label": "Controller",
+      "href": "/de/collections/elektronik-controller-displays-gasgriffe/sub-controladora"
+     },
+     {
+      "label": "Display",
+      "href": "/de/collections/elektronik-controller-displays-gasgriffe/sub-pantalla-display"
+     },
+     {
+      "label": "Gashebel und PAS-Sensor",
+      "href": "/de/collections/elektronik-controller-displays-gasgriffe/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Bedienfeld",
+      "href": "/de/collections/elektronik-controller-displays-gasgriffe/sub-botonera"
+     },
+     {
+      "label": "Buskabel und Zubehör",
+      "href": "/de/collections/elektronik-controller-displays-gasgriffe/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTOREN",
+    "href": "/de/collections/motoren-und-hall-sensoren",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/de/collections/motoren-und-hall-sensoren/sub-motor"
+     },
+     {
+      "label": "Hall-Sensor-Platine",
+      "href": "/de/collections/motoren-und-hall-sensoren/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Motorkabel",
+      "href": "/de/collections/motoren-und-hall-sensoren/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "FEDERUNG",
+    "href": "/de/collections/gabeln-und-federung",
+    "kids": [
+     {
+      "label": "Federgabel",
+      "href": "/de/collections/gabeln-und-federung/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Starrgabel",
+      "href": "/de/collections/gabeln-und-federung/sub-horquilla-rigida"
+     },
+     {
+      "label": "Stoßdämpfer",
+      "href": "/de/collections/gabeln-und-federung/sub-amortiguador"
+     },
+     {
+      "label": "Federungsarm",
+      "href": "/de/collections/gabeln-und-federung/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MECHANIK",
+    "href": "/de/collections/mechanik-lenksaeule-klappmechanismus-schrauben-schutzbleche",
+    "kids": [
+     {
+      "label": "Schutzblech",
+      "href": "/de/collections/mechanik-lenksaeule-klappmechanismus-schrauben-schutzbleche/sub-guardabarros"
+     },
+     {
+      "label": "Lenkerstange und Zubehör",
+      "href": "/de/collections/mechanik-lenksaeule-klappmechanismus-schrauben-schutzbleche/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Faltmechanismus und Zubehör",
+      "href": "/de/collections/mechanik-lenksaeule-klappmechanismus-schrauben-schutzbleche/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Lenker",
+      "href": "/de/collections/mechanik-lenksaeule-klappmechanismus-schrauben-schutzbleche/sub-manillares"
+     },
+     {
+      "label": "Ständer",
+      "href": "/de/collections/mechanik-lenksaeule-klappmechanismus-schrauben-schutzbleche/sub-caballete"
+     },
+     {
+      "label": "Schrauben und Muttern",
+      "href": "/de/collections/mechanik-lenksaeule-klappmechanismus-schrauben-schutzbleche/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "VERBRAUCHSMATERIAL UND WERKZEUG",
+    "href": "/de/collections/verbrauchsmaterial-und-werkzeug",
+    "kids": [
+     {
+      "label": "Werkzeug",
+      "href": "/de/collections/verbrauchsmaterial-und-werkzeug/sub-herramienta"
+     },
+     {
+      "label": "Handpumpen",
+      "href": "/de/collections/verbrauchsmaterial-und-werkzeug/sub-infladores-manuales"
+     },
+     {
+      "label": "Schrumpfschlauch",
+      "href": "/de/collections/verbrauchsmaterial-und-werkzeug/sub-termorretractil"
+     },
+     {
+      "label": "Klebeband und Isolierband",
+      "href": "/de/collections/verbrauchsmaterial-und-werkzeug/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "NACH PROBLEM",
+    "href": "/de/collections",
+    "kids": [
+     {
+      "label": "Platten oder abgefahrener Reifen",
+      "href": "/de/collections/raeder-reifen-und-schlaeuche"
+     },
+     {
+      "label": "Lädt nicht",
+      "href": "/de/collections/ladegeraete"
+     },
+     {
+      "label": "Bremst schlecht",
+      "href": "/de/collections/bremsen"
+     },
+     {
+      "label": "Startet nicht oder zeigt Fehler",
+      "href": "/de/collections/elektronik-controller-displays-gasgriffe"
+     },
+     {
+      "label": "Akku hält nicht lange",
+      "href": "/de/collections/akkus-und-bms"
+     },
+     {
+      "label": "Spiel oder Geräusche",
+      "href": "/de/collections/mechanik-lenksaeule-klappmechanismus-schrauben-schutzbleche"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Ladegeräte",
+  "href": "/de/collections/ladegeraete",
+  "groups": [
+   {
+    "label": "Basis",
+    "href": "/de/collections/ladegeraete/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Hochleistung",
+    "href": "/de/collections/ladegeraete/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/de/collections/ladegeraete/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adapter",
+    "href": "/de/collections/ladegeraete/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Zubehör",
+  "href": "/de/collections/zubehoer-helme-schloesser-taschen-pumpen",
+  "groups": [
+   {
+    "label": "HELME UND WARNWESTEN",
+    "href": "/de/collections/helme-und-warnwesten",
+    "kids": [
+     {
+      "label": "Helme",
+      "href": "/de/collections/helme-und-warnwesten/sub-cascos"
+     },
+     {
+      "label": "Westen & Reflektoren",
+      "href": "/de/collections/helme-und-warnwesten/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Protektoren",
+      "href": "/de/collections/helme-und-warnwesten/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STYLE",
+    "href": "/de/collections/style-gestalte-deinen-e-scooter",
+    "kids": [
+     {
+      "label": "Rot",
+      "href": "/de/collections/style-rot"
+     },
+     {
+      "label": "Blau",
+      "href": "/de/collections/style-blau"
+     },
+     {
+      "label": "Silber",
+      "href": "/de/collections/style-silber"
+     },
+     {
+      "label": "Gelb",
+      "href": "/de/collections/style-gelb"
+     },
+     {
+      "label": "Grün",
+      "href": "/de/collections/style-gruen"
+     },
+     {
+      "label": "Orange",
+      "href": "/de/collections/style-orange-de"
+     },
+     {
+      "label": "Weiß",
+      "href": "/de/collections/style-weiss"
+     },
+     {
+      "label": "Violett",
+      "href": "/de/collections/style-violett"
+     },
+     {
+      "label": "Mehrfarbig",
+      "href": "/de/collections/style-mehrfarbig"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "E-Scooter",
+  "href": "/de/collections/e-scooter",
+  "groups": []
+ },
+ {
+  "label": "E-Bikes",
+  "href": "/de/collections/e-bikes",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/de/collections/e-bikes/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Faltbare Fatbikes",
+    "href": "/de/collections/e-bikes/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Stadträder",
+    "href": "/de/collections/e-bikes/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Mountainbikes",
+    "href": "/de/collections/e-bikes/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Ersatzteile für E-Bikes",
+    "href": "/de/collections/e-bike-ersatzteile",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/de/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Hilfe",
+  "href": "/de/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

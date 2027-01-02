@@ -1,0 +1,364 @@
+[
+ {
+  "label": "Onderdelen",
+  "href": "/nl/collections",
+  "groups": [
+   {
+    "label": "WIELEN, BANDEN EN BINNENBANDEN",
+    "href": "/nl/collections/wielen-banden-en-binnenbanden",
+    "kids": [
+     {
+      "label": "Band",
+      "href": "/nl/collections/wielen-banden-en-binnenbanden/sub-neumatico"
+     },
+     {
+      "label": "Massieve band",
+      "href": "/nl/collections/wielen-banden-en-binnenbanden/sub-rueda-maciza"
+     },
+     {
+      "label": "Binnenband",
+      "href": "/nl/collections/wielen-banden-en-binnenbanden/sub-camara"
+     },
+     {
+      "label": "Velg",
+      "href": "/nl/collections/wielen-banden-en-binnenbanden/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "REMMEN",
+    "href": "/nl/collections/remmen",
+    "kids": [
+     {
+      "label": "Remschijf",
+      "href": "/nl/collections/remmen/sub-disco"
+     },
+     {
+      "label": "Remblok",
+      "href": "/nl/collections/remmen/sub-pastilla"
+     },
+     {
+      "label": "Remhendel",
+      "href": "/nl/collections/remmen/sub-maneta-de-freno"
+     },
+     {
+      "label": "Remklauw en beugel",
+      "href": "/nl/collections/remmen/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Remset",
+      "href": "/nl/collections/remmen/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "ACCU'S EN BMS",
+    "href": "/nl/collections/accu-s-en-bms",
+    "kids": [
+     {
+      "label": "Accu",
+      "href": "/nl/collections/accu-s-en-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/nl/collections/accu-s-en-bms/sub-bms"
+     },
+     {
+      "label": "Oplaadpoort",
+      "href": "/nl/collections/accu-s-en-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Accuaansluitkabel",
+      "href": "/nl/collections/accu-s-en-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELEKTRONICA",
+    "href": "/nl/collections/elektronica",
+    "kids": [
+     {
+      "label": "Controller",
+      "href": "/nl/collections/elektronica/sub-controladora"
+     },
+     {
+      "label": "Display",
+      "href": "/nl/collections/elektronica/sub-pantalla-display"
+     },
+     {
+      "label": "Gashendel en PAS-sensor",
+      "href": "/nl/collections/elektronica/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Knoppenpaneel",
+      "href": "/nl/collections/elektronica/sub-botonera"
+     },
+     {
+      "label": "Buskabel en accessoires",
+      "href": "/nl/collections/elektronica/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTOREN",
+    "href": "/nl/collections/motoren-en-hallsensoren",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/nl/collections/motoren-en-hallsensoren/sub-motor"
+     },
+     {
+      "label": "Hallsensorprint",
+      "href": "/nl/collections/motoren-en-hallsensoren/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Motorkabel",
+      "href": "/nl/collections/motoren-en-hallsensoren/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "VERING",
+    "href": "/nl/collections/vorken-en-vering",
+    "kids": [
+     {
+      "label": "Veerfork",
+      "href": "/nl/collections/vorken-en-vering/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Starre vork",
+      "href": "/nl/collections/vorken-en-vering/sub-horquilla-rigida"
+     },
+     {
+      "label": "Schokdemper",
+      "href": "/nl/collections/vorken-en-vering/sub-amortiguador"
+     },
+     {
+      "label": "Veringsarm",
+      "href": "/nl/collections/vorken-en-vering/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MECHANICA",
+    "href": "/nl/collections/mechanische-onderdelen",
+    "kids": [
+     {
+      "label": "Spatbord",
+      "href": "/nl/collections/mechanische-onderdelen/sub-guardabarros"
+     },
+     {
+      "label": "Stuurkolom en accessoires",
+      "href": "/nl/collections/mechanische-onderdelen/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Vouwmechanisme en accessoires",
+      "href": "/nl/collections/mechanische-onderdelen/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Stuuren",
+      "href": "/nl/collections/mechanische-onderdelen/sub-manillares"
+     },
+     {
+      "label": "Standaard",
+      "href": "/nl/collections/mechanische-onderdelen/sub-caballete"
+     },
+     {
+      "label": "Bouten en moeren",
+      "href": "/nl/collections/mechanische-onderdelen/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "VERBRUIKSARTIKELEN EN GEREEDSCHAP",
+    "href": "/nl/collections/verbruiksartikelen-en-gereedschap",
+    "kids": [
+     {
+      "label": "Gereedschap",
+      "href": "/nl/collections/verbruiksartikelen-en-gereedschap/sub-herramienta"
+     },
+     {
+      "label": "Handpompen",
+      "href": "/nl/collections/verbruiksartikelen-en-gereedschap/sub-infladores-manuales"
+     },
+     {
+      "label": "Krimpkous",
+      "href": "/nl/collections/verbruiksartikelen-en-gereedschap/sub-termorretractil"
+     },
+     {
+      "label": "Plak- en isolatietape",
+      "href": "/nl/collections/verbruiksartikelen-en-gereedschap/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "PER PROBLEEM",
+    "href": "/nl/collections",
+    "kids": [
+     {
+      "label": "Lekke of versleten band",
+      "href": "/nl/collections/wielen-banden-en-binnenbanden"
+     },
+     {
+      "label": "Laadt niet op",
+      "href": "/nl/collections/laders"
+     },
+     {
+      "label": "Remt slecht",
+      "href": "/nl/collections/remmen"
+     },
+     {
+      "label": "Gaat niet aan of geeft foutmelding",
+      "href": "/nl/collections/elektronica"
+     },
+     {
+      "label": "Accu gaat niet lang mee",
+      "href": "/nl/collections/accu-s-en-bms"
+     },
+     {
+      "label": "Speling of geluiden",
+      "href": "/nl/collections/mechanische-onderdelen"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Opladers",
+  "href": "/nl/collections/laders",
+  "groups": [
+   {
+    "label": "Basis",
+    "href": "/nl/collections/laders/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Hoog vermogen",
+    "href": "/nl/collections/laders/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/nl/collections/laders/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adapters",
+    "href": "/nl/collections/laders/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Accessoires",
+  "href": "/nl/collections/accessoires",
+  "groups": [
+   {
+    "label": "HELMEN EN REFLECTERENDE HESJES",
+    "href": "/nl/collections/helmen-en-reflecterende-hesjes",
+    "kids": [
+     {
+      "label": "Helmen",
+      "href": "/nl/collections/helmen-en-reflecterende-hesjes/sub-cascos"
+     },
+     {
+      "label": "Hesjes en reflectoren",
+      "href": "/nl/collections/helmen-en-reflecterende-hesjes/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Bescherming",
+      "href": "/nl/collections/helmen-en-reflecterende-hesjes/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "STIJL",
+    "href": "/nl/collections/stijl-personaliseer-je-step",
+    "kids": [
+     {
+      "label": "Rood",
+      "href": "/nl/collections/stijl-rood"
+     },
+     {
+      "label": "Blauw",
+      "href": "/nl/collections/stijl-blauw"
+     },
+     {
+      "label": "Zilver",
+      "href": "/nl/collections/stijl-zilver"
+     },
+     {
+      "label": "Geel",
+      "href": "/nl/collections/stijl-geel"
+     },
+     {
+      "label": "Groen",
+      "href": "/nl/collections/stijl-groen"
+     },
+     {
+      "label": "Oranje",
+      "href": "/nl/collections/stijl-oranje"
+     },
+     {
+      "label": "Wit",
+      "href": "/nl/collections/stijl-wit"
+     },
+     {
+      "label": "Paars",
+      "href": "/nl/collections/stijl-paars"
+     },
+     {
+      "label": "Meerkleurig",
+      "href": "/nl/collections/stijl-veelkleurig"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Elektrische steps",
+  "href": "/nl/collections/elektrische-steps",
+  "groups": []
+ },
+ {
+  "label": "Elektrische fietsen",
+  "href": "/nl/collections/elektrische-fietsen",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/nl/collections/elektrische-fietsen/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Opvouwbare fatbike",
+    "href": "/nl/collections/elektrische-fietsen/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Stadsfietsen",
+    "href": "/nl/collections/elektrische-fietsen/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Mountainbikes",
+    "href": "/nl/collections/elektrische-fietsen/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Onderdelen voor elektrische fietsen",
+    "href": "/nl/collections/onderdelen-voor-elektrische-fiets",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/nl/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Help",
+  "href": "/nl/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

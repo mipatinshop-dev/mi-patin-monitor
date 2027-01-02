@@ -1,0 +1,364 @@
+[
+ {
+  "label": "Запчастини",
+  "href": "/uk/collections",
+  "groups": [
+   {
+    "label": "КОЛЕСА, ШИНИ ТА КАМЕРИ",
+    "href": "/uk/collections/kolesa-pokryshky-ta-kamery",
+    "kids": [
+     {
+      "label": "Шина",
+      "href": "/uk/collections/kolesa-pokryshky-ta-kamery/sub-neumatico"
+     },
+     {
+      "label": "Суцільнолита шина",
+      "href": "/uk/collections/kolesa-pokryshky-ta-kamery/sub-rueda-maciza"
+     },
+     {
+      "label": "Камера",
+      "href": "/uk/collections/kolesa-pokryshky-ta-kamery/sub-camara"
+     },
+     {
+      "label": "Обід",
+      "href": "/uk/collections/kolesa-pokryshky-ta-kamery/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "ГАЛЬМА",
+    "href": "/uk/collections/halma",
+    "kids": [
+     {
+      "label": "Гальмівний диск",
+      "href": "/uk/collections/halma/sub-disco"
+     },
+     {
+      "label": "Гальмівна колодка",
+      "href": "/uk/collections/halma/sub-pastilla"
+     },
+     {
+      "label": "Гальмівна ручка",
+      "href": "/uk/collections/halma/sub-maneta-de-freno"
+     },
+     {
+      "label": "Супорт і кріплення",
+      "href": "/uk/collections/halma/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Комплект гальм",
+      "href": "/uk/collections/halma/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "АКУМУЛЯТОРИ ТА BMS",
+    "href": "/uk/collections/akumuliatory-ta-bms",
+    "kids": [
+     {
+      "label": "Акумулятор",
+      "href": "/uk/collections/akumuliatory-ta-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/uk/collections/akumuliatory-ta-bms/sub-bms"
+     },
+     {
+      "label": "Порт заряджання",
+      "href": "/uk/collections/akumuliatory-ta-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "З'єднувальний кабель акумулятора",
+      "href": "/uk/collections/akumuliatory-ta-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ЕЛЕКТРОНІКА",
+    "href": "/uk/collections/elektronika-kontrolery-dysplei-kurky-hazu",
+    "kids": [
+     {
+      "label": "Контролер",
+      "href": "/uk/collections/elektronika-kontrolery-dysplei-kurky-hazu/sub-controladora"
+     },
+     {
+      "label": "Дисплей",
+      "href": "/uk/collections/elektronika-kontrolery-dysplei-kurky-hazu/sub-pantalla-display"
+     },
+     {
+      "label": "Курок газу та датчик PAS",
+      "href": "/uk/collections/elektronika-kontrolery-dysplei-kurky-hazu/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Блок кнопок",
+      "href": "/uk/collections/elektronika-kontrolery-dysplei-kurky-hazu/sub-botonera"
+     },
+     {
+      "label": "Bus-кабель та аксесуари",
+      "href": "/uk/collections/elektronika-kontrolery-dysplei-kurky-hazu/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "МОТОРИ",
+    "href": "/uk/collections/motory-ta-datchyky-kholla",
+    "kids": [
+     {
+      "label": "Мотор",
+      "href": "/uk/collections/motory-ta-datchyky-kholla/sub-motor"
+     },
+     {
+      "label": "Плата датчика Холла",
+      "href": "/uk/collections/motory-ta-datchyky-kholla/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Кабель мотора",
+      "href": "/uk/collections/motory-ta-datchyky-kholla/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "ПІДВІСКА",
+    "href": "/uk/collections/vylky-ta-amortyzatsiia",
+    "kids": [
+     {
+      "label": "Амортизаційна вилка",
+      "href": "/uk/collections/vylky-ta-amortyzatsiia/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Жорстка вилка",
+      "href": "/uk/collections/vylky-ta-amortyzatsiia/sub-horquilla-rigida"
+     },
+     {
+      "label": "Амортизатор",
+      "href": "/uk/collections/vylky-ta-amortyzatsiia/sub-amortiguador"
+     },
+     {
+      "label": "Важіль підвіски",
+      "href": "/uk/collections/vylky-ta-amortyzatsiia/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "МЕХАНІКА",
+    "href": "/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla",
+    "kids": [
+     {
+      "label": "Крило",
+      "href": "/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla/sub-guardabarros"
+     },
+     {
+      "label": "Кермова стійка та аксесуари",
+      "href": "/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Механізм складання та аксесуари",
+      "href": "/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Керма",
+      "href": "/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla/sub-manillares"
+     },
+     {
+      "label": "Підставка",
+      "href": "/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla/sub-caballete"
+     },
+     {
+      "label": "Кріплення",
+      "href": "/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "ВИТРАТНІ МАТЕРІАЛИ ТА ІНСТРУМЕНТИ",
+    "href": "/uk/collections/vytratni-materialy-ta-instrumenty",
+    "kids": [
+     {
+      "label": "Інструмент",
+      "href": "/uk/collections/vytratni-materialy-ta-instrumenty/sub-herramienta"
+     },
+     {
+      "label": "Ручні насоси",
+      "href": "/uk/collections/vytratni-materialy-ta-instrumenty/sub-infladores-manuales"
+     },
+     {
+      "label": "Термоусадка",
+      "href": "/uk/collections/vytratni-materialy-ta-instrumenty/sub-termorretractil"
+     },
+     {
+      "label": "Скотч та ізострічка",
+      "href": "/uk/collections/vytratni-materialy-ta-instrumenty/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "ЗА ПРОБЛЕМОЮ",
+    "href": "/uk/collections",
+    "kids": [
+     {
+      "label": "Прокол або зношена шина",
+      "href": "/uk/collections/kolesa-pokryshky-ta-kamery"
+     },
+     {
+      "label": "Не заряджається",
+      "href": "/uk/collections/zariadni-prystroi"
+     },
+     {
+      "label": "Погано гальмує",
+      "href": "/uk/collections/halma"
+     },
+     {
+      "label": "Не вмикається або видає помилку",
+      "href": "/uk/collections/elektronika-kontrolery-dysplei-kurky-hazu"
+     },
+     {
+      "label": "Акумулятор швидко сідає",
+      "href": "/uk/collections/akumuliatory-ta-bms"
+     },
+     {
+      "label": "Люфт або шум",
+      "href": "/uk/collections/mekhanika-kermova-stiika-skladanyi-mekhanizm-kriplennia-kryla"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Зарядки",
+  "href": "/uk/collections/zariadni-prystroi",
+  "groups": [
+   {
+    "label": "Базові",
+    "href": "/uk/collections/zariadni-prystroi/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Потужні",
+    "href": "/uk/collections/zariadni-prystroi/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/uk/collections/zariadni-prystroi/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Адаптери",
+    "href": "/uk/collections/zariadni-prystroi/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Аксесуари",
+  "href": "/uk/collections/aksesuary-sholomy-zamky-sumky-nasosy",
+  "groups": [
+   {
+    "label": "ШОЛОМИ ТА СВІТЛОВІДБИВНІ ЖИЛЕТИ",
+    "href": "/uk/collections/sholomy-ta-svitlovidbyvni-zhylety",
+    "kids": [
+     {
+      "label": "Шоломи",
+      "href": "/uk/collections/sholomy-ta-svitlovidbyvni-zhylety/sub-cascos"
+     },
+     {
+      "label": "Жилети та світловідбивачі",
+      "href": "/uk/collections/sholomy-ta-svitlovidbyvni-zhylety/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Захист",
+      "href": "/uk/collections/sholomy-ta-svitlovidbyvni-zhylety/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "СТИЛЬ",
+    "href": "/uk/collections/styl-personalizuite-svii-samokat",
+    "kids": [
+     {
+      "label": "Червоний",
+      "href": "/uk/collections/styl-chervonyi"
+     },
+     {
+      "label": "Синій",
+      "href": "/uk/collections/styl-synii"
+     },
+     {
+      "label": "Сріблястий",
+      "href": "/uk/collections/styl-sribliastyi"
+     },
+     {
+      "label": "Жовтий",
+      "href": "/uk/collections/styl-zhovtyi"
+     },
+     {
+      "label": "Зелений",
+      "href": "/uk/collections/styl-zelenyi"
+     },
+     {
+      "label": "Помаранчевий",
+      "href": "/uk/collections/styl-pomaranchevyi"
+     },
+     {
+      "label": "Білий",
+      "href": "/uk/collections/styl-bilyi"
+     },
+     {
+      "label": "Фіолетовий",
+      "href": "/uk/collections/styl-fioletovyi"
+     },
+     {
+      "label": "Різнокольоровий",
+      "href": "/uk/collections/styl-riznokolorovyi"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Електросамокати",
+  "href": "/uk/collections/elektrosamokaty-uk",
+  "groups": []
+ },
+ {
+  "label": "Електровелосипеди",
+  "href": "/uk/collections/elektrovelosypedy",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/uk/collections/elektrovelosypedy/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Складний фетбайк",
+    "href": "/uk/collections/elektrovelosypedy/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Міські велосипеди",
+    "href": "/uk/collections/elektrovelosypedy/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Гірські велосипеди",
+    "href": "/uk/collections/elektrovelosypedy/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Запчастини для електровелосипеда",
+    "href": "/uk/collections/zapchastyny-dlia-elektrovelosypeda",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Блог",
+  "href": "/uk/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Більше",
+  "href": null,
+  "groups": []
+ }
+]

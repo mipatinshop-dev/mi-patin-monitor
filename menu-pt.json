@@ -1,0 +1,364 @@
+[
+ {
+  "label": "Peças",
+  "href": "/pt/collections",
+  "groups": [
+   {
+    "label": "RODAS, PNEUS E CÂMARAS DE AR",
+    "href": "/pt/collections/rodas-pneus-e-camaras-de-ar",
+    "kids": [
+     {
+      "label": "Pneu",
+      "href": "/pt/collections/rodas-pneus-e-camaras-de-ar/sub-neumatico"
+     },
+     {
+      "label": "Roda maciça",
+      "href": "/pt/collections/rodas-pneus-e-camaras-de-ar/sub-rueda-maciza"
+     },
+     {
+      "label": "Câmara de ar",
+      "href": "/pt/collections/rodas-pneus-e-camaras-de-ar/sub-camara"
+     },
+     {
+      "label": "Jante",
+      "href": "/pt/collections/rodas-pneus-e-camaras-de-ar/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "TRAVÕES",
+    "href": "/pt/collections/travoes",
+    "kids": [
+     {
+      "label": "Disco de travão",
+      "href": "/pt/collections/travoes/sub-disco"
+     },
+     {
+      "label": "Pastilha de travão",
+      "href": "/pt/collections/travoes/sub-pastilla"
+     },
+     {
+      "label": "Manete de travão",
+      "href": "/pt/collections/travoes/sub-maneta-de-freno"
+     },
+     {
+      "label": "Pinça e suporte",
+      "href": "/pt/collections/travoes/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Kit de travões",
+      "href": "/pt/collections/travoes/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "BATERIAS E BMS",
+    "href": "/pt/collections/baterias-e-bms",
+    "kids": [
+     {
+      "label": "Bateria",
+      "href": "/pt/collections/baterias-e-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/pt/collections/baterias-e-bms/sub-bms"
+     },
+     {
+      "label": "Porta de carregamento",
+      "href": "/pt/collections/baterias-e-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Cabo de ligação da bateria",
+      "href": "/pt/collections/baterias-e-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ELETRÓNICA",
+    "href": "/pt/collections/eletronica-controladores-displays-aceleradores",
+    "kids": [
+     {
+      "label": "Controlador",
+      "href": "/pt/collections/eletronica-controladores-displays-aceleradores/sub-controladora"
+     },
+     {
+      "label": "Ecrã / Display",
+      "href": "/pt/collections/eletronica-controladores-displays-aceleradores/sub-pantalla-display"
+     },
+     {
+      "label": "Acelerador e sensor PAS",
+      "href": "/pt/collections/eletronica-controladores-displays-aceleradores/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Botoneira",
+      "href": "/pt/collections/eletronica-controladores-displays-aceleradores/sub-botonera"
+     },
+     {
+      "label": "Cabo bus e acessórios",
+      "href": "/pt/collections/eletronica-controladores-displays-aceleradores/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "MOTORES",
+    "href": "/pt/collections/motores-e-sensores-hall",
+    "kids": [
+     {
+      "label": "Motor",
+      "href": "/pt/collections/motores-e-sensores-hall/sub-motor"
+     },
+     {
+      "label": "Placa do sensor Hall",
+      "href": "/pt/collections/motores-e-sensores-hall/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Cabo do motor",
+      "href": "/pt/collections/motores-e-sensores-hall/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "SUSPENSÃO",
+    "href": "/pt/collections/forquetas-e-suspensao",
+    "kids": [
+     {
+      "label": "Forquilha com suspensão",
+      "href": "/pt/collections/forquetas-e-suspensao/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Forquilha rígida",
+      "href": "/pt/collections/forquetas-e-suspensao/sub-horquilla-rigida"
+     },
+     {
+      "label": "Amortecedor",
+      "href": "/pt/collections/forquetas-e-suspensao/sub-amortiguador"
+     },
+     {
+      "label": "Braço de suspensão",
+      "href": "/pt/collections/forquetas-e-suspensao/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "MECÂNICA",
+    "href": "/pt/collections/mecanica-coluna-de-direcao-dobradica-parafusos-guarda-lamas",
+    "kids": [
+     {
+      "label": "Guarda-lamas",
+      "href": "/pt/collections/mecanica-coluna-de-direcao-dobradica-parafusos-guarda-lamas/sub-guardabarros"
+     },
+     {
+      "label": "Coluna e acessórios",
+      "href": "/pt/collections/mecanica-coluna-de-direcao-dobradica-parafusos-guarda-lamas/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Mecanismo de dobragem e acessórios",
+      "href": "/pt/collections/mecanica-coluna-de-direcao-dobradica-parafusos-guarda-lamas/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Guiadores",
+      "href": "/pt/collections/mecanica-coluna-de-direcao-dobradica-parafusos-guarda-lamas/sub-manillares"
+     },
+     {
+      "label": "Pé de apoio",
+      "href": "/pt/collections/mecanica-coluna-de-direcao-dobradica-parafusos-guarda-lamas/sub-caballete"
+     },
+     {
+      "label": "Parafusos",
+      "href": "/pt/collections/mecanica-coluna-de-direcao-dobradica-parafusos-guarda-lamas/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "CONSUMÍVEIS E FERRAMENTAS",
+    "href": "/pt/collections/consumiveis-e-ferramentas",
+    "kids": [
+     {
+      "label": "Ferramenta",
+      "href": "/pt/collections/consumiveis-e-ferramentas/sub-herramienta"
+     },
+     {
+      "label": "Bombas manuais",
+      "href": "/pt/collections/consumiveis-e-ferramentas/sub-infladores-manuales"
+     },
+     {
+      "label": "Tubo termorretrátil",
+      "href": "/pt/collections/consumiveis-e-ferramentas/sub-termorretractil"
+     },
+     {
+      "label": "Fita adesiva e isoladora",
+      "href": "/pt/collections/consumiveis-e-ferramentas/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "POR PROBLEMA",
+    "href": "/pt/collections",
+    "kids": [
+     {
+      "label": "Furo ou roda gasta",
+      "href": "/pt/collections/rodas-pneus-e-camaras-de-ar"
+     },
+     {
+      "label": "Não carrega",
+      "href": "/pt/collections/carregadores"
+     },
+     {
+      "label": "Trava mal",
+      "href": "/pt/collections/travoes"
+     },
+     {
+      "label": "Não liga ou dá erro",
+      "href": "/pt/collections/eletronica-controladores-displays-aceleradores"
+     },
+     {
+      "label": "A bateria dura pouco",
+      "href": "/pt/collections/baterias-e-bms"
+     },
+     {
+      "label": "Folga ou ruídos",
+      "href": "/pt/collections/mecanica-coluna-de-direcao-dobradica-parafusos-guarda-lamas"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Carregadores",
+  "href": "/pt/collections/carregadores",
+  "groups": [
+   {
+    "label": "Básicos",
+    "href": "/pt/collections/carregadores/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Alta potência",
+    "href": "/pt/collections/carregadores/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/pt/collections/carregadores/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Adaptadores",
+    "href": "/pt/collections/carregadores/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Acessórios",
+  "href": "/pt/collections/acessorios-capacetes-cadeados-bolsas-bombas",
+  "groups": [
+   {
+    "label": "CAPACETES E COLETES REFLETORES",
+    "href": "/pt/collections/capacetes-e-coletes-refletores",
+    "kids": [
+     {
+      "label": "Capacetes",
+      "href": "/pt/collections/capacetes-e-coletes-refletores/sub-cascos"
+     },
+     {
+      "label": "Coletes e refletores",
+      "href": "/pt/collections/capacetes-e-coletes-refletores/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Proteções",
+      "href": "/pt/collections/capacetes-e-coletes-refletores/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "ESTILO",
+    "href": "/pt/collections/estilo-personalize-a-sua-trotinete",
+    "kids": [
+     {
+      "label": "Vermelho",
+      "href": "/pt/collections/estilo-vermelho"
+     },
+     {
+      "label": "Azul",
+      "href": "/pt/collections/estilo-azul"
+     },
+     {
+      "label": "Prateado",
+      "href": "/pt/collections/estilo-prateado"
+     },
+     {
+      "label": "Amarelo",
+      "href": "/pt/collections/estilo-amarelo"
+     },
+     {
+      "label": "Verde",
+      "href": "/pt/collections/estilo-verde"
+     },
+     {
+      "label": "Laranja",
+      "href": "/pt/collections/estilo-laranja"
+     },
+     {
+      "label": "Branco",
+      "href": "/pt/collections/estilo-branco"
+     },
+     {
+      "label": "Violeta",
+      "href": "/pt/collections/estilo-violeta"
+     },
+     {
+      "label": "Multicolor",
+      "href": "/pt/collections/estilo-multicolor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Trotinetes elétricas",
+  "href": "/pt/collections/trotinetes-eletricas",
+  "groups": []
+ },
+ {
+  "label": "Bicicletas elétricas",
+  "href": "/pt/collections/bicicletas-eletricas",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/pt/collections/bicicletas-eletricas/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Fatbike dobrável",
+    "href": "/pt/collections/bicicletas-eletricas/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Bicicletas urbanas",
+    "href": "/pt/collections/bicicletas-eletricas/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Bicicletas de montanha",
+    "href": "/pt/collections/bicicletas-eletricas/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Peças para bicicleta elétrica",
+    "href": "/pt/collections/pecas-para-bicicleta-eletrica",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Blog",
+  "href": "/pt/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Ajuda",
+  "href": "/pt/pages/preguntas-frecuentes",
+  "groups": []
+ }
+]

@@ -1,0 +1,364 @@
+[
+ {
+  "label": "Запчасти",
+  "href": "/ru/collections",
+  "groups": [
+   {
+    "label": "КОЛЁСА, ШИНЫ И КАМЕРЫ",
+    "href": "/ru/collections/kolesa-pokryshki-i-kamery",
+    "kids": [
+     {
+      "label": "Шина",
+      "href": "/ru/collections/kolesa-pokryshki-i-kamery/sub-neumatico"
+     },
+     {
+      "label": "Цельнолитая шина",
+      "href": "/ru/collections/kolesa-pokryshki-i-kamery/sub-rueda-maciza"
+     },
+     {
+      "label": "Камера",
+      "href": "/ru/collections/kolesa-pokryshki-i-kamery/sub-camara"
+     },
+     {
+      "label": "Обод",
+      "href": "/ru/collections/kolesa-pokryshki-i-kamery/sub-llanta"
+     }
+    ]
+   },
+   {
+    "label": "ТОРМОЗА",
+    "href": "/ru/collections/tormoza",
+    "kids": [
+     {
+      "label": "Тормозной диск",
+      "href": "/ru/collections/tormoza/sub-disco"
+     },
+     {
+      "label": "Тормозная колодка",
+      "href": "/ru/collections/tormoza/sub-pastilla"
+     },
+     {
+      "label": "Тормозная ручка",
+      "href": "/ru/collections/tormoza/sub-maneta-de-freno"
+     },
+     {
+      "label": "Суппорт и крепление",
+      "href": "/ru/collections/tormoza/sub-pinza-y-soporte"
+     },
+     {
+      "label": "Комплект тормозов",
+      "href": "/ru/collections/tormoza/sub-kit-frenos"
+     }
+    ]
+   },
+   {
+    "label": "АККУМУЛЯТОРЫ И BMS",
+    "href": "/ru/collections/akkumulyatory-i-bms",
+    "kids": [
+     {
+      "label": "Аккумулятор",
+      "href": "/ru/collections/akkumulyatory-i-bms/sub-bateria"
+     },
+     {
+      "label": "BMS",
+      "href": "/ru/collections/akkumulyatory-i-bms/sub-bms"
+     },
+     {
+      "label": "Порт зарядки",
+      "href": "/ru/collections/akkumulyatory-i-bms/sub-puerto-de-carga"
+     },
+     {
+      "label": "Соединительный кабель батареи",
+      "href": "/ru/collections/akkumulyatory-i-bms/sub-cable-de-conexion-bateria"
+     }
+    ]
+   },
+   {
+    "label": "ЭЛЕКТРОНИКА",
+    "href": "/ru/collections/elektronika-kontrollery-displei-kurki-gaza",
+    "kids": [
+     {
+      "label": "Контроллер",
+      "href": "/ru/collections/elektronika-kontrollery-displei-kurki-gaza/sub-controladora"
+     },
+     {
+      "label": "Дисплей",
+      "href": "/ru/collections/elektronika-kontrollery-displei-kurki-gaza/sub-pantalla-display"
+     },
+     {
+      "label": "Курок газа и датчик PAS",
+      "href": "/ru/collections/elektronika-kontrollery-displei-kurki-gaza/sub-acelerador-y-sensor-pass"
+     },
+     {
+      "label": "Блок кнопок",
+      "href": "/ru/collections/elektronika-kontrollery-displei-kurki-gaza/sub-botonera"
+     },
+     {
+      "label": "Bus-кабель и аксессуары",
+      "href": "/ru/collections/elektronika-kontrollery-displei-kurki-gaza/sub-cable-bus-y-accesorios"
+     }
+    ]
+   },
+   {
+    "label": "МОТОРЫ",
+    "href": "/ru/collections/motory-i-datchiki-kholla",
+    "kids": [
+     {
+      "label": "Мотор",
+      "href": "/ru/collections/motory-i-datchiki-kholla/sub-motor"
+     },
+     {
+      "label": "Плата датчика Холла",
+      "href": "/ru/collections/motory-i-datchiki-kholla/sub-placa-sensor-hall"
+     },
+     {
+      "label": "Кабель мотора",
+      "href": "/ru/collections/motory-i-datchiki-kholla/sub-cable-motor"
+     }
+    ]
+   },
+   {
+    "label": "ПОДВЕСКА",
+    "href": "/ru/collections/vilki-i-amortizatsiya",
+    "kids": [
+     {
+      "label": "Амортизированная вилка",
+      "href": "/ru/collections/vilki-i-amortizatsiya/sub-horquilla-de-suspension"
+     },
+     {
+      "label": "Жёсткая вилка",
+      "href": "/ru/collections/vilki-i-amortizatsiya/sub-horquilla-rigida"
+     },
+     {
+      "label": "Амортизатор",
+      "href": "/ru/collections/vilki-i-amortizatsiya/sub-amortiguador"
+     },
+     {
+      "label": "Рычаг подвески",
+      "href": "/ru/collections/vilki-i-amortizatsiya/sub-brazo-de-suspension"
+     }
+    ]
+   },
+   {
+    "label": "МЕХАНИКА",
+    "href": "/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya",
+    "kids": [
+     {
+      "label": "Крыло",
+      "href": "/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya/sub-guardabarros"
+     },
+     {
+      "label": "Рулевая стойка и аксессуары",
+      "href": "/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya/sub-mastil-y-accesorios"
+     },
+     {
+      "label": "Механизм складывания и аксессуары",
+      "href": "/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya/sub-pliegue-y-accesorios"
+     },
+     {
+      "label": "Рули",
+      "href": "/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya/sub-manillares"
+     },
+     {
+      "label": "Подставка",
+      "href": "/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya/sub-caballete"
+     },
+     {
+      "label": "Крепёж",
+      "href": "/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya/sub-tornilleria"
+     }
+    ]
+   },
+   {
+    "label": "РАСХОДНИКИ И ИНСТРУМЕНТЫ",
+    "href": "/ru/collections/raskhodniki-i-instrumenty",
+    "kids": [
+     {
+      "label": "Инструмент",
+      "href": "/ru/collections/raskhodniki-i-instrumenty/sub-herramienta"
+     },
+     {
+      "label": "Ручные насосы",
+      "href": "/ru/collections/raskhodniki-i-instrumenty/sub-infladores-manuales"
+     },
+     {
+      "label": "Термоусадка",
+      "href": "/ru/collections/raskhodniki-i-instrumenty/sub-termorretractil"
+     },
+     {
+      "label": "Скотч и изолента",
+      "href": "/ru/collections/raskhodniki-i-instrumenty/sub-cinta-adhesiva-y-aislante"
+     }
+    ]
+   },
+   {
+    "label": "ПО ПРОБЛЕМЕ",
+    "href": "/ru/collections",
+    "kids": [
+     {
+      "label": "Прокол или износ шины",
+      "href": "/ru/collections/kolesa-pokryshki-i-kamery"
+     },
+     {
+      "label": "Не заряжается",
+      "href": "/ru/collections/zaryadnye-ustroystva"
+     },
+     {
+      "label": "Плохо тормозит",
+      "href": "/ru/collections/tormoza"
+     },
+     {
+      "label": "Не включается или выдаёт ошибку",
+      "href": "/ru/collections/elektronika-kontrollery-displei-kurki-gaza"
+     },
+     {
+      "label": "Быстро садится батарея",
+      "href": "/ru/collections/akkumulyatory-i-bms"
+     },
+     {
+      "label": "Люфт или шум",
+      "href": "/ru/collections/mekhanika-rulevaya-stoyka-skladnoy-mekhanizm-krepezh-krylya"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Зарядки",
+  "href": "/ru/collections/zaryadnye-ustroystva",
+  "groups": [
+   {
+    "label": "Базовые",
+    "href": "/ru/collections/zaryadnye-ustroystva/sub-cargador-basico",
+    "kids": []
+   },
+   {
+    "label": "Мощные",
+    "href": "/ru/collections/zaryadnye-ustroystva/sub-cargadores-alta-potencia",
+    "kids": []
+   },
+   {
+    "label": "Premium",
+    "href": "/ru/collections/zaryadnye-ustroystva/sub-cargadores-premium",
+    "kids": []
+   },
+   {
+    "label": "Адаптеры",
+    "href": "/ru/collections/zaryadnye-ustroystva/sub-adaptadores",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Аксессуары",
+  "href": "/ru/collections/aksessuary-shlemy-zamki-sumki-nasosy",
+  "groups": [
+   {
+    "label": "ШЛЕМЫ И СВЕТООТРАЖАЮЩИЕ ЖИЛЕТЫ",
+    "href": "/ru/collections/shlemy-i-svetootrazhayushchie-zhilety",
+    "kids": [
+     {
+      "label": "Шлемы",
+      "href": "/ru/collections/shlemy-i-svetootrazhayushchie-zhilety/sub-cascos"
+     },
+     {
+      "label": "Жилеты и светоотражатели",
+      "href": "/ru/collections/shlemy-i-svetootrazhayushchie-zhilety/sub-chalecos-y-reflectantes"
+     },
+     {
+      "label": "Защита",
+      "href": "/ru/collections/shlemy-i-svetootrazhayushchie-zhilety/sub-protecciones"
+     }
+    ]
+   },
+   {
+    "label": "СТИЛЬ",
+    "href": "/ru/collections/stil-personaliziruyte-svoy-samokat",
+    "kids": [
+     {
+      "label": "Красный",
+      "href": "/ru/collections/stil-krasnyy"
+     },
+     {
+      "label": "Синий",
+      "href": "/ru/collections/stil-siniy"
+     },
+     {
+      "label": "Серебристый",
+      "href": "/ru/collections/stil-serebristyy"
+     },
+     {
+      "label": "Жёлтый",
+      "href": "/ru/collections/stil-zheltyy"
+     },
+     {
+      "label": "Зелёный",
+      "href": "/ru/collections/stil-zelenyy"
+     },
+     {
+      "label": "Оранжевый",
+      "href": "/ru/collections/stil-oranzhevyy"
+     },
+     {
+      "label": "Белый",
+      "href": "/ru/collections/stil-belyy"
+     },
+     {
+      "label": "Фиолетовый",
+      "href": "/ru/collections/stil-fioletovyy"
+     },
+     {
+      "label": "Разноцветный",
+      "href": "/ru/collections/stil-raznotsvetnyy"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "label": "Электросамокаты",
+  "href": "/ru/collections/elektrosamokaty",
+  "groups": []
+ },
+ {
+  "label": "Электровелосипеды",
+  "href": "/ru/collections/elektrovelosipedy",
+  "groups": [
+   {
+    "label": "Fatbike",
+    "href": "/ru/collections/elektrovelosipedy/sub-fatbike",
+    "kids": []
+   },
+   {
+    "label": "Складной фэтбайк",
+    "href": "/ru/collections/elektrovelosipedy/sub-bicicletas-plegables",
+    "kids": []
+   },
+   {
+    "label": "Городские велосипеды",
+    "href": "/ru/collections/elektrovelosipedy/sub-bicicletas-urbanas",
+    "kids": []
+   },
+   {
+    "label": "Горные велосипеды",
+    "href": "/ru/collections/elektrovelosipedy/sub-bicicletas-de-montana",
+    "kids": []
+   },
+   {
+    "label": "Запчасти для электровелосипеда",
+    "href": "/ru/collections/zapchasti-dlya-elektrovelosipeda",
+    "kids": []
+   }
+  ]
+ },
+ {
+  "label": "Блог",
+  "href": "/ru/blogs/blog",
+  "groups": []
+ },
+ {
+  "label": "Ещё",
+  "href": null,
+  "groups": []
+ }
+]
