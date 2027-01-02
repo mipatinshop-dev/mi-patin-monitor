@@ -1,0 +1,21 @@
+## Alineación y espacios (20)
+- [ar 390px] /ar/: HTTP 404
+- [ar 390px] /ar/collections/cargadores: HTTP 404
+- [ar 390px] /ar/collections/bicicletas-electricas: HTTP 404
+- [ar 390px] /ar/collections/xiaomi-m365/tipo-ruedas: HTTP 404
+- [ar 390px] /ar/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi: HTTP 404
+- [ar 390px] /ar/products/cargador-xiaomi-mi3-36v-1-3a-salida-41v-original: HTTP 404
+- [ar 390px] /ar/search?q=casco: HTTP 404
+- [ar 390px] /ar/cart: HTTP 404
+- [ar 390px] /ar/blogs/blog/casco-luces-chaleco-patinete-electrico: HTTP 404
+- [ar 390px] /ar/pages/envios: HTTP 404
+- [ar 1280px] /ar/: HTTP 404
+- [ar 1280px] /ar/collections/cargadores: HTTP 404
+- [ar 1280px] /ar/collections/bicicletas-electricas: HTTP 404
+- [ar 1280px] /ar/collections/xiaomi-m365/tipo-ruedas: HTTP 404
+- [ar 1280px] /ar/products/cargador-36v-salida-42v-2a-conector-dc-8mm-para-xiaomi: HTTP 404
+- [ar 1280px] /ar/products/cargador-xiaomi-mi3-36v-1-3a-salida-41v-original: HTTP 404
+- [ar 1280px] /ar/search?q=casco: HTTP 404
+- [ar 1280px] /ar/cart: HTTP 404
+- [ar 1280px] /ar/blogs/blog/casco-luces-chaleco-patinete-electrico: HTTP 404
+- [ar 1280px] /ar/pages/envios: HTTP 404
