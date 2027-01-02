@@ -275,7 +275,8 @@ def check_model_types(locs):
         elif lab.casefold() not in hl:
             err("tipo", path, f"{where}: H1 «{h}» sin el tipo «{lab}»")
         parts = [x for x in re.split(r"\s+y\s+", mname.casefold()) if x]
-        if mname.casefold() not in hl and not (len(parts) > 1 and all(x in hl for x in parts)):
+        vbase = re.split(r"\s+versi[oó]n\b", mname.casefold())[0].strip()  # «versión» is translated inside the model name on some languages (ru «версия», cs «verze»)
+        if mname.casefold() not in hl and not (len(parts) > 1 and all(x in hl for x in parts)) and not (vbase != mname.casefold() and len(vbase) >= 6 and vbase in hl):
             err("modelo", path, f"{where}: H1 «{h}» sin el modelo «{mname}»")
         if hl == mname.casefold():
             err("solo", path, f"{where}: H1 = solo el modelo «{h}»")
