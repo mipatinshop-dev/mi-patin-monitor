@@ -58,6 +58,29 @@ def hubs(P, M):
         if want != got: out.append(('A', 'hub_tipo', h, f'tag tipo:{h} (no e-bike-only) = {len(want)}, collection = {len(got)}; missing e.g. {sorted(want - got)[:2]}, extra e.g. {sorted(got - want)[:2]}'))
     return out
 
+CONN_TYPES = ('Puerto de carga', 'Batería', 'Cable de conexión batería')
+_CF = [(re.compile(r'^DC\s*(\d)[.,](\d)\s*x\s*(\d)[.,](\d)\s*(mm)?$', re.I), lambda m: f'DC {m[1]},{m[2]}x{m[3]},{m[4]} mm'),
+       (re.compile(r'^(DC|GTC)\s*(\d+)\s*mm.*$', re.I), lambda m: f'{m[1].upper()} {m[2]} mm'),
+       (re.compile(r'^gx\s*(\d+)$', re.I), lambda m: f'GX{m[1]}')]
+def conn_norm(x):
+    x = re.sub(r'\s+', ' ', x).strip()
+    for rx, fn in _CF:
+        m = rx.match(x)
+        if m: return fn(m)
+    return x
+def conn_src(P):
+    """Kind A: eWheel's own connector (specs.connector) is known but the filter value mp_spec.conector is missing or lacks it: the product vanishes from the «Conector» filter (finding 102: CMM932 not under XT60, 15456 not under XT30).
+    Only runs when the export carries p['specs'] (dict key -> value); only valid connector words count (CONN), only chargers and CONN_TYPES."""
+    out = []
+    for p in P:
+        if not act(p) or 'specs' not in p or not (p['productType'].startswith('Cargador') or p['productType'] in CONN_TYPES): continue
+        want = {conn_norm(x) for x in (p['specs'].get('connector') or '').split(',') if x.strip()}
+        want = {x for x in want if CONN.match(x)}
+        mv = p['mp_spec'].get('conector') or '[]'
+        have = set(json.loads(mv) if mv.startswith('[') else [mv])
+        if want - have: out.append(('A', 'conn_src', p['handle'], f'specs.connector has {sorted(want - have)} that mp_spec.conector lacks ({sorted(have)})'))
+    return out
+
 def specs(P):
     out, seen = [], collections.defaultdict(lambda: collections.defaultdict(set))
     for p in P:
@@ -131,7 +154,7 @@ def model_members(P, C, M):
         miss = [p for p in P if act(p) and p['handle'] not in mem and ft in F[p['handle']]]
         if miss: out.append(('B', 'title_not_member', h, f'{len(miss)} active titles name «{t}» but are not in the page, e.g. {miss[0]["title"][:50]}'))
     return out
-def run(P, C, M): return smart(P, C, M) + hubs(P, M) + specs(P) + [r for r in models(P, C, M) if r[1] != 'model_missing'] + model_members(P, C, M)
+def run(P, C, M): return smart(P, C, M) + hubs(P, M) + specs(P) + conn_src(P) + [r for r in models(P, C, M) if r[1] != 'model_missing'] + model_members(P, C, M)
 
 def selftest():
     mk = lambda h, tags, st='ACTIVE', mp=None, title='x', typ='T': dict(handle=h, tags=tags, status=st, mp_spec=mp or {}, title=title, productType=typ)
@@ -150,7 +173,13 @@ def selftest():
     for k in ('smart_rule', 'hub_tipo', 'spec_junk', 'spec_dup', 'no_tipo_sub'): assert k in kinds, (k, kinds)
     gap = good + [mk('e', ['tipo:ruedas', 'sub:disco'])]
     assert any(r[1] == 'spec_gap' for r in specs(gap)) and not any(r[0] == 'A' for r in specs(gap) if r[1] == 'spec_gap')
-    print('selftest OK (bad fails on 5 kinds, good passes)')
+    cg = [dict(mk('x1', ['tipo:baterias-bms'], mp={'conector': '["JST", "XT30"]'}, typ='Batería'), specs={'connector': 'JST, XT30'}),
+          dict(mk('x2', [], mp={}, typ='Llave'), specs={'connector': 'Waterproof'}), dict(mk('x3', [], mp={'conector': '["XT60"]'}, typ='Cable de conexión batería'), specs={'connector': 'XT60'})]
+    assert not conn_src(cg), conn_src(cg)
+    cb = [dict(mk('y1', [], mp={}, typ='Cable de conexión batería'), specs={'connector': 'XT60'}), dict(mk('y2', [], mp={'conector': '["XT30"]'}, typ='Batería'), specs={'connector': 'JST, XT30'})]
+    assert len(conn_src(cb)) == 2 and all(r[0] == 'A' for r in conn_src(cb)), conn_src(cb)
+    assert not conn_src([mk('z', [], typ='Batería')])   # export without specs: skipped
+    print('selftest OK (bad fails on 5 kinds, good passes; conn_src bad/good)')
 
 def main():
     a = sys.argv[1:]
