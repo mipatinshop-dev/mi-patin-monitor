@@ -91,6 +91,14 @@ def compare(tags, bysku, ew_of):
     return A, C, nopage
 
 
+BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "baseline_A.json")
+
+
+def new_pairs(A, baseline):
+    """Pares «modelo|sku» de A que no estaban en la línea base aceptada (comparamos la lista, no el número)."""
+    return sorted(f"{m}|{s}" for m, v in A.items() for s in v if f"{m}|{s}" not in set(baseline))
+
+
 def selftest():
     prods = [{"title": "Neumático", "product_type": "Neumático", "variants": [{"sku": "T1"}], "tags": ["modelo:Cecotec Bongo Serie S+"]},
              {"title": "Cargador", "product_type": "Cargador básico", "variants": [{"sku": "C1"}], "tags": ["modelo:Cecotec Bongo Serie S", "modelo:VIKETORY Arenox"]},
@@ -107,6 +115,11 @@ def selftest():
     assert ew_pages("VIKETORY Arenox", bt, {}) == ["arenox"] and ew_pages("Zero 9", bt, {"zero-9": 1}) == ["zero-11"]
     assert ew_pages("Cecotec Outsider E-Volution 8", bt, {}) == ["ph"] and ew_pages("Xiaomi M365", bt, {"xiaomi-m365": 1}) == ["xiaomi-m365"]
     assert base("CMM087-IU") == "CMM087" and base("8643-86-FU") == "8643-86"
+    base0 = ["M1|S1", "M1|S2"]
+    assert new_pairs({"M1": ["S1", "S2"]}, base0) == []                      # bueno: igual que la línea base
+    assert new_pairs({"M1": ["S1"]}, base0) == []                            # bueno: un par resuelto
+    assert new_pairs({"M1": ["S1", "S3"]}, base0) == ["M1|S3"]               # malo: un par cambiado por otro, mismo número
+    assert new_pairs({"M2": ["S1"]}, base0) == ["M2|S1"]                     # malo: mismo sku, otro modelo
     print("selftest OK")
 
 
@@ -159,7 +172,13 @@ def main():
     open(os.path.join(out, "compat.md"), "w").write("\n".join(L) + "\n")
     json.dump({"A": A, "B": B, "C": C, "sin_pagina": nopage}, open(os.path.join(out, "compat.json"), "w"), ensure_ascii=False, indent=0)
     print("\n".join(L[:6 + len(A) + len(B) + 4]))
-    sys.exit(1 if A or B else 0)
+    base_a = json.load(open(BASELINE)) if os.path.exists(BASELINE) else []
+    new = new_pairs(A, base_a)
+    gone = sorted(set(base_a) - {f"{m}|{s}" for m, v in A.items() for s in v})
+    print(f"A: {sum(map(len, A.values()))} pares, nuevos frente a la línea base: {len(new)}, resueltos: {len(gone)}")
+    for x in new: print("NUEVO", x)
+    for x in gone: print("RESUELTO (quitar de baseline_A.json)", x)
+    sys.exit(1 if new or B else 0)
 
 
 if __name__ == "__main__":
