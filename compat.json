@@ -1,0 +1,1615 @@
+{
+"A": {
+"Kugoo S1 Pro": [
+"PKS008",
+"PKS009"
+],
+"Kukirin G2": [
+"EWM988"
+],
+"Kukirin G2 Pro": [
+"PKS028"
+],
+"Navee N65": [
+"EWF341"
+],
+"Ninebot F3 E": [
+"EWF173"
+],
+"Ninebot KickScooter MAX G2": [
+"EWF188"
+],
+"Ninebot MAX G3 E": [
+"EW5564"
+],
+"Ninebot Segway ZT3 Pro": [
+"62952",
+"81003",
+"82002",
+"82003",
+"82004",
+"82005",
+"82007",
+"82008",
+"82009",
+"82010",
+"82011",
+"CMM420",
+"CMM423",
+"CMM426",
+"CMM429",
+"CMM435",
+"EW5630",
+"EWF154",
+"EWF254",
+"EWF278",
+"EWF283",
+"EWF458",
+"EWF679",
+"EWF718",
+"EWF737",
+"EWF796",
+"EWF826",
+"EWF870",
+"EWF955",
+"EWF957",
+"EWF967",
+"EWM091",
+"EWM126",
+"EWM365",
+"EWM481",
+"EWM488",
+"EWM619",
+"EWM765",
+"EWM766",
+"EWM881",
+"EWM953",
+"FPC011",
+"FPF-003",
+"FPF-006"
+],
+"Ninebot ZT3 Pro EU": [
+"EWF254",
+"EWF278",
+"EWF283",
+"EWF717",
+"EWF796",
+"EWF808",
+"EWF826",
+"EWF957",
+"EWF966",
+"EWM126",
+"EWM364",
+"EWM365",
+"EWM481",
+"EWM488",
+"EWM619",
+"EWM765",
+"EWM766",
+"EWM881",
+"EWM952"
+],
+"VIKETORY Arenox": [
+"EWF218",
+"EWF229",
+"EWF250",
+"EWF268",
+"EWF269",
+"EWF353",
+"EWF406",
+"EWF481",
+"EWF515",
+"EWF518",
+"EWF524",
+"EWF538",
+"EWF591",
+"EWF608",
+"EWF614",
+"EWF616",
+"EWF618",
+"EWF632",
+"EWF639",
+"EWF648",
+"EWF700",
+"EWF703",
+"EWF777",
+"EWF783",
+"EWF850",
+"EWF852"
+],
+"VIKETORY Arenox +Plus": [
+"EWF133",
+"EWF269",
+"EWF276",
+"EWF353",
+"EWF404",
+"EWF406",
+"EWF416",
+"EWF481",
+"EWF515",
+"EWF518",
+"EWF526",
+"EWF534",
+"EWF608",
+"EWF614",
+"EWF616",
+"EWF620",
+"EWF632",
+"EWF639",
+"EWF648",
+"EWF652",
+"EWF700",
+"EWF703",
+"EWF782",
+"EWF783",
+"EWF943"
+],
+"VIKETORY Brave": [
+"EWF266",
+"EWF273",
+"EWF355",
+"EWF405",
+"EWF411",
+"EWF413",
+"EWF418",
+"EWF420",
+"EWF477",
+"EWF478",
+"EWF480",
+"EWF498",
+"EWF500",
+"EWF520",
+"EWF525",
+"EWF531",
+"EWF609",
+"EWF610",
+"EWF615",
+"EWF625",
+"EWF626",
+"EWF639",
+"EWF647",
+"EWF701",
+"EWF704",
+"EWF777",
+"EWF792",
+"EWF853",
+"EWF883"
+],
+"VIKETORY Commando": [
+"EW5460",
+"EWF249",
+"EWF480",
+"EWF514",
+"EWF520",
+"EWF522",
+"EWF528",
+"EWF532",
+"EWF537",
+"EWF611",
+"EWF635",
+"EWF639",
+"EWF640",
+"EWF648",
+"EWF683",
+"EWF701",
+"EWF704",
+"EWF777",
+"EWF853",
+"EWF880",
+"EWF881",
+"EWF940",
+"EWF946"
+],
+"VIKETORY Granit": [
+"EW5459",
+"EWF223",
+"EWF224",
+"EWF229",
+"EWF231",
+"EWF477",
+"EWF478",
+"EWF480",
+"EWF498",
+"EWF514",
+"EWF516",
+"EWF520",
+"EWF610",
+"EWF625",
+"EWF631",
+"EWF639",
+"EWF641",
+"EWF643",
+"EWF701",
+"EWF707",
+"EWF777",
+"EWF784",
+"EWF793",
+"EWF853",
+"EWF879",
+"EWF946"
+],
+"VIKETORY Lithor": [
+"EW5457",
+"EWF266",
+"EWF355",
+"EWF411",
+"EWF413",
+"EWF420",
+"EWF477",
+"EWF478",
+"EWF480",
+"EWF498",
+"EWF500",
+"EWF520",
+"EWF531",
+"EWF609",
+"EWF610",
+"EWF615",
+"EWF625",
+"EWF626",
+"EWF639",
+"EWF701",
+"EWF705",
+"EWF707",
+"EWF777",
+"EWF792",
+"EWF853",
+"EWF883"
+],
+"VIKETORY Navy": [
+"EW5460",
+"EWF249",
+"EWF480",
+"EWF514",
+"EWF519",
+"EWF520",
+"EWF522",
+"EWF528",
+"EWF532",
+"EWF537",
+"EWF611",
+"EWF635",
+"EWF639",
+"EWF640",
+"EWF648",
+"EWF683",
+"EWF701",
+"EWF777",
+"EWF853",
+"EWF880",
+"EWF881",
+"EWF940",
+"EWF946"
+],
+"VIKETORY Roktar": [
+"EWF137",
+"EWF228",
+"EWF229",
+"EWF232",
+"EWF270",
+"EWF272",
+"EWF356",
+"EWF407",
+"EWF412",
+"EWF481",
+"EWF612",
+"EWF618",
+"EWF619",
+"EWF627",
+"EWF648",
+"EWF702",
+"EWF709",
+"EWF779",
+"EWF783",
+"EWF789",
+"EWF852",
+"EWF878",
+"EWF881",
+"EWF882",
+"EWF942"
+],
+"VIKETORY Roktar +Plus": [
+"EWF408",
+"EWF529",
+"EWF535",
+"EWF622",
+"EWF627",
+"EWF646",
+"EWF648",
+"EWF878",
+"EWF884",
+"EWF941",
+"EWF945"
+],
+"VIKETORY Terram": [
+"EWF222",
+"EWF535",
+"EWF613",
+"EWF623",
+"EWF648",
+"EWF878"
+],
+"VIKETORY Ventix": [
+"EWF218",
+"EWF229",
+"EWF250",
+"EWF268",
+"EWF269",
+"EWF272",
+"EWF406",
+"EWF481",
+"EWF515",
+"EWF524",
+"EWF530",
+"EWF538",
+"EWF591",
+"EWF608",
+"EWF616",
+"EWF618",
+"EWF632",
+"EWF639",
+"EWF648",
+"EWF700",
+"EWF703",
+"EWF777",
+"EWF782",
+"EWF783",
+"EWF850",
+"EWF852",
+"EWF940"
+],
+"VIKETORY Ventix Plus": [
+"EWF133",
+"EWF269",
+"EWF272",
+"EWF276",
+"EWF404",
+"EWF406",
+"EWF416",
+"EWF481",
+"EWF515",
+"EWF526",
+"EWF530",
+"EWF534",
+"EWF608",
+"EWF616",
+"EWF620",
+"EWF632",
+"EWF639",
+"EWF648",
+"EWF652",
+"EWF700",
+"EWF703",
+"EWF782",
+"EWF783",
+"EWF940",
+"EWF943"
+],
+"VIKETORY Zhepir": [
+"EWF137",
+"EWF228",
+"EWF229",
+"EWF232",
+"EWF270",
+"EWF272",
+"EWF356",
+"EWF407",
+"EWF412",
+"EWF481",
+"EWF612",
+"EWF618",
+"EWF619",
+"EWF627",
+"EWF648",
+"EWF702",
+"EWF709",
+"EWF779",
+"EWF783",
+"EWF789",
+"EWF852",
+"EWF878",
+"EWF881",
+"EWF882",
+"EWF942"
+],
+"VIKETORY Zhepir +Plus": [
+"EWF352",
+"EWF408",
+"EWF529",
+"EWF535",
+"EWF622",
+"EWF627",
+"EWF646",
+"EWF648",
+"EWF878",
+"EWF884",
+"EWF941",
+"EWF945"
+],
+"Xiaomi Elite": [
+"EWF802"
+],
+"Xiaomi Mi 4": [
+"EWM623"
+],
+"Xiaomi Mi 4 Lite (2nd Generation)": [
+"EW5632",
+"EW5633",
+"EWF256",
+"EWF257",
+"EWF279",
+"EWF425",
+"EWF426",
+"EWF506",
+"EWF541",
+"EWF548",
+"EWF549",
+"EWF813",
+"EWM806",
+"EWM888"
+],
+"Xiaomi Mi 4 Pro Max": [
+"FMF-013"
+],
+"Xiaomi Mi 4 Pro Plus": [
+"EW5635",
+"EWM406",
+"FMF-013"
+],
+"Xiaomi Mi 5": [
+"EWF292"
+],
+"Xiaomi Mi 5 Max": [
+"EWF550",
+"EWF761",
+"EWF800"
+],
+"Xiaomi Mi 5 Plus": [
+"EWF761"
+],
+"Xiaomi Mi 5 Pro": [
+"EWF427",
+"EWF550",
+"EWF684",
+"EWF761",
+"EWF800"
+],
+"Xiaomi Mi4 Lite Gen2 (versión Italiana/alemana)": [
+"EW5682"
+],
+"Xiaomi Pro 2": [
+"68531"
+],
+"Zwheel E9T": [
+"EWM843"
+]
+},
+"B": {},
+"C": {
+"Aprilia E-SR2 Evo": [
+"23675",
+"39691",
+"58371",
+"81678",
+"BCC001",
+"EWM337",
+"EWM710"
+],
+"Beeper Cross FX1000": [
+"29544",
+"33631-2",
+"61897",
+"86595",
+"CMM113"
+],
+"Beeper Cross FX1100": [
+"29544",
+"33631-2",
+"61897",
+"86595",
+"CMM113"
+],
+"Brigmton BMi-365": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM350"
+],
+"Cecotec Bongo Serie A": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM350",
+"CMM441",
+"CMM442",
+"CMM443",
+"CMM444",
+"CMM445"
+],
+"Cecotec Bongo Serie A Connected": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM122",
+"CMM123",
+"CMM350",
+"CMM441",
+"CMM442",
+"CMM443",
+"CMM444",
+"CMM445"
+],
+"Cecotec Bongo Serie A+ Connected": [
+"11732",
+"16597",
+"17433",
+"18688-08",
+"19559",
+"24333",
+"24943",
+"26362",
+"29544",
+"29929",
+"31758",
+"32826",
+"33631-2",
+"34238",
+"37656",
+"38454",
+"41893",
+"41893-1",
+"44758",
+"48225",
+"54149",
+"55695",
+"56755",
+"58799",
+"59171",
+"59819",
+"61897",
+"63124-02",
+"67243",
+"68755",
+"71153",
+"78927",
+"81348",
+"8642-02",
+"8642-34",
+"8642-58",
+"8642-98",
+"86595",
+"91182",
+"93549-01",
+"93549-03",
+"94247",
+"94247-20",
+"95957",
+"95957-1-1",
+"BC-020",
+"CFK137",
+"CFK172",
+"CFK173",
+"CFK178",
+"CFK179",
+"CMM080",
+"CMM081",
+"CMM113",
+"CMM191",
+"CMM193",
+"CMM348",
+"CMM350",
+"CMM441",
+"CMM442",
+"CMM443",
+"CMM444",
+"CMM445",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM632",
+"CMM635",
+"EWF035",
+"EWF084",
+"EWF147",
+"EWF202",
+"EWM079",
+"EWM168",
+"EWM348",
+"EWM586",
+"EWM787",
+"EWM833",
+"EWM863",
+"EWM908",
+"RM-003",
+"RNC-002",
+"RNT-006",
+"RNT-009",
+"RNT-015",
+"RNT-016",
+"RRM-005",
+"RRM-007"
+],
+"Cecotec Bongo Serie Y65": [
+"EWM789"
+],
+"Cecotec Bongo Serie Z": [
+"23675",
+"39691",
+"58371",
+"81678",
+"BCC001",
+"EWM337",
+"EWM710"
+],
+"Cecotec Outsider E-Volution 8.5 Phoenix": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM122",
+"CMM123",
+"CMM350",
+"CMM441",
+"CMM442",
+"CMM443",
+"CMM444",
+"CMM445"
+],
+"Dualtron 3": [
+"BC-016"
+],
+"Dualtron Achilleus": [
+"BC-016"
+],
+"Dualtron Compact": [
+"BC-016"
+],
+"Dualtron Eagle Pro": [
+"BC-016"
+],
+"Dualtron Futecher Gun Pro": [
+"BC-016"
+],
+"Dualtron New": [
+"BC-016"
+],
+"Dualtron Raptor 2": [
+"BC-016"
+],
+"Dualtron Speedway 4": [
+"BC-016"
+],
+"Dualtron Speedway 5 Dual Motor": [
+"BC-016"
+],
+"Dualtron Spider 2": [
+"BC-016"
+],
+"Dualtron Thunder": [
+"BC-016"
+],
+"Dualtron Togo": [
+"55422",
+"BC-016"
+],
+"Dualtron Togo Limited": [
+"55422",
+"BC-016"
+],
+"Dualtron Ultra": [
+"BC-016"
+],
+"Dualtron Victor": [
+"BC-016"
+],
+"Ecoxtrem Bison": [
+"23675",
+"39691",
+"58371",
+"81678",
+"BC-016",
+"BCC001",
+"EWM337",
+"EWM710"
+],
+"Ecoxtrem G2 pro": [
+"39691",
+"58371",
+"81678",
+"EWM337",
+"EWM710"
+],
+"Ecoxtrem M41 Tank": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"Hitway H5": [
+"CMM122",
+"CMM123"
+],
+"Inokim OX": [
+"BC-001"
+],
+"Inokim OXO": [
+"BC-001"
+],
+"Joyor X5S": [
+"23675",
+"39691",
+"58371",
+"81678",
+"BCC001",
+"EWM337",
+"EWM710"
+],
+"Joyor Y10": [
+"23675",
+"39691",
+"58371",
+"81678",
+"BCC001",
+"EWM337",
+"EWM710"
+],
+"Joyor Y5S": [
+"23675",
+"39691",
+"58371",
+"81678",
+"BCC001",
+"EWM337",
+"EWM710"
+],
+"Kaabo GT": [
+"BC-001"
+],
+"Kaabo Mantis 10": [
+"BC-016"
+],
+"Kaabo Mantis 10 Plus": [
+"BC-001"
+],
+"Kaabo Mantis 10 Pro": [
+"BC-001"
+],
+"Kaabo Mantis K2000": [
+"BC-001"
+],
+"Kaabo Mantis Limited": [
+"BC-001"
+],
+"Kaabo Mantis Premium": [
+"BC-001"
+],
+"Kaabo Skywalker 10C Eco 1000": [
+"BC-001"
+],
+"Kaabo Skywalker 10H": [
+"CMM122",
+"CMM123"
+],
+"Kaabo Skywalker 10S": [
+"CMM122",
+"CMM123"
+],
+"Kaabo Wolf Warrior 11": [
+"BC-001"
+],
+"Kaabo Wolf Warrior X": [
+"BC-001"
+],
+"Kugoo M4": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"BC-016",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"Kugoo M4 Pro": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"Kukirin G2": [
+"8643-50",
+"8643-56",
+"8643-57",
+"CMM458",
+"CMM459",
+"CMM460",
+"CMM461",
+"CMM462",
+"EWM369",
+"EWM684",
+"EWM706",
+"EWM957"
+],
+"Kukirin G2 Master": [
+"39691",
+"58371",
+"81678",
+"BCC001",
+"EWM337",
+"EWM710"
+],
+"Kukirin G4 (2025)": [
+"8643-50",
+"8643-56",
+"8643-57",
+"CMM458",
+"CMM459",
+"CMM460",
+"CMM461",
+"CMM462",
+"EWM369",
+"EWM684",
+"EWM706",
+"EWM957"
+],
+"Kukirin M4": [
+"CMM122",
+"CMM123"
+],
+"Mobygum Neon": [
+"CMM122",
+"CMM123"
+],
+"Motus Scooty 10": [
+"CMM122",
+"CMM123"
+],
+"Motus Scooty 10 Lite": [
+"CMM441",
+"CMM442",
+"CMM443",
+"CMM444",
+"CMM445"
+],
+"Motus Scooty 8.5": [
+"CMM441",
+"CMM442",
+"CMM443",
+"CMM444",
+"CMM445"
+],
+"NIU KQi1": [
+"23675"
+],
+"NIU KQi2 Pro": [
+"23675",
+"BC-016"
+],
+"NIU KQi3": [
+"23675"
+],
+"Ninebot D18E": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Ninebot D28E": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Ninebot D38E": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Ninebot ES1": [
+"17433",
+"33631-2",
+"44758",
+"BC-020"
+],
+"Ninebot ES2": [
+"17433",
+"33631-2",
+"44758",
+"BC-020"
+],
+"Ninebot ES4": [
+"17433",
+"33631-2",
+"44758",
+"BC-020"
+],
+"Ninebot F2": [
+"17433",
+"33631-2",
+"44758",
+"61897",
+"BC-020"
+],
+"Ninebot F20": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"Ninebot F25": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"Ninebot F25E II": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450"
+],
+"Ninebot F30E": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450"
+],
+"Ninebot F40E": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450"
+],
+"Ninebot KickScooter MAX G2": [
+"17433",
+"24333",
+"29544",
+"33631-2",
+"44758",
+"86595",
+"BC-020",
+"CMM113",
+"CMM122",
+"CMM123",
+"CMM350"
+],
+"Ninebot MAX G30": [
+"CMM122",
+"CMM123"
+],
+"Ninebot MAX G30E II": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Ninebot MAX G30LE II": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Ninebot P100SE": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"Ninebot P65E": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"Ninebot ZT3 Pro EU": [
+"CMM122",
+"CMM123"
+],
+"Skateflash SK URBAN 2.0": [
+"17433",
+"29544",
+"61897",
+"86595",
+"CMM113"
+],
+"SmartGyro Crossover Dual": [
+"81678",
+"BCC001",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450"
+],
+"SmartGyro Crossover Dual Pro": [
+"81678",
+"BCC001",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450"
+],
+"SmartGyro K2": [
+"CMM122",
+"CMM123"
+],
+"SmartGyro Lobo": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM350"
+],
+"SmartGyro Rockway": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"SmartGyro Rockway (NO HOMOLOGADO)": [
+"81678",
+"BCC001",
+"CMM122",
+"CMM123"
+],
+"SmartGyro Rockway Pro V2.0": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"SmartGyro Rockway Pro V2.0 (NO HOMOLOGADO)": [
+"81678",
+"BCC001",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450"
+],
+"SmartGyro Rockway V2.0": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"SmartGyro Rockway V2.0 (NO HOMOLOGADO)": [
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450"
+],
+"SmartGyro SpeedWay": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"SmartGyro SpeedWay (NO HOMOLOGADO)": [
+"81678",
+"BCC001",
+"CMM122",
+"CMM123"
+],
+"SmartGyro SpeedWay PRO": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"SmartGyro SpeedWay PRO (NO HOMOLOGADO)": [
+"81678",
+"BCC001",
+"CMM122",
+"CMM123"
+],
+"SmartGyro SpeedWay PRO V2.0": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM122",
+"CMM123",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"SmartGyro SpeedWay PRO V2.0 (NO HOMOLOGADO)": [
+"81678",
+"BCC001",
+"CMM122",
+"CMM123"
+],
+"SmartGyro SpeedWay V3.0": [
+"CMM122",
+"CMM123"
+],
+"SmartGyro Xtreme Baggio": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM350"
+],
+"SmartGyro Z-One": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM350"
+],
+"SmartGyro Z-Pro": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM350"
+],
+"SmartGyro Ziro": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM350"
+],
+"Techlife X7 Lite": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"Urbanglide E-Cross pro S": [
+"BC-016"
+],
+"VMAX R40 raserati": [
+"CMM122",
+"CMM123"
+],
+"VMAX R93": [
+"CMM122",
+"CMM123"
+],
+"Wegoboard Barooder 1": [
+"17433",
+"29544",
+"61897",
+"86595",
+"CMM113"
+],
+"Wispeed X1050 Max": [
+"CMM441",
+"CMM442",
+"CMM443",
+"CMM444",
+"CMM445"
+],
+"Xiaomi 1S": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Xiaomi Elite": [
+"24333",
+"44758",
+"BC-020",
+"CMM350"
+],
+"Xiaomi Essential": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Xiaomi M365": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Xiaomi Mi 3": [
+"17433",
+"33631-2",
+"44758",
+"BC-020"
+],
+"Xiaomi Mi 3 Lite": [
+"CMM122",
+"CMM123"
+],
+"Xiaomi Mi 4 Lite (1st Gen)": [
+"CMM122",
+"CMM123"
+],
+"Xiaomi Mi 4 Pro (1st Gen)": [
+"16597",
+"17433",
+"24333",
+"33631-2",
+"61897",
+"86595",
+"CMM113",
+"CMM350"
+],
+"Xiaomi Mi 4 Pro (2nd Generation)": [
+"EWM837"
+],
+"Xiaomi Mi 4 Ultra": [
+"EWM837"
+],
+"Xiaomi Mi 5": [
+"EWM837"
+],
+"Xiaomi Mi 5 Plus": [
+"EWM837"
+],
+"Xiaomi Mi 5 Pro": [
+"EWM837"
+],
+"Xiaomi Mi 5 Pro Plus": [
+"EWM837"
+],
+"Xiaomi Pro": [
+"17433",
+"33631-2",
+"44758",
+"BC-020",
+"CMM122",
+"CMM123"
+],
+"Xiaomi Pro 2": [
+"17433",
+"29544",
+"33631-2",
+"86595",
+"CMM113"
+],
+"Zero 10X": [
+"BC-016"
+],
+"Zero 11": [
+"BC-016",
+"CTO134",
+"RCA-023"
+],
+"Zero 9": [
+"BC-016"
+],
+"Zwheel ZCougar": [
+"BC-016"
+],
+"Zwheel ZLion X": [
+"16597",
+"17433",
+"29544",
+"33631-2",
+"44758",
+"61897",
+"BC-020",
+"CMM350"
+],
+"Zwheel ZRino": [
+"BC-016"
+],
+"Zwheel ZRino DUO": [
+"BC-016"
+],
+"Zwheel ZRino DUO MAX": [
+"BC-016"
+],
+"Zwheel ZRino SE": [
+"BC-016"
+],
+"xiaomi Mi6": [
+"17433",
+"33631-2",
+"44758",
+"BC-020"
+],
+"xiaomi Mi6 max": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+],
+"xiaomi Mi6 pro": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728",
+"EWM837"
+],
+"xiaomi Mi6 ultra": [
+"54716-01",
+"54716-30",
+"54716-31",
+"8643-51",
+"8643-59",
+"CMM446",
+"CMM447",
+"CMM448",
+"CMM449",
+"CMM450",
+"CMM463",
+"CMM464",
+"CMM465",
+"CMM466",
+"EWM728"
+]
+},
+"sin_pagina": [
+"CP03 Sport",
+"Hikerboy Foxtrot 48V",
+"KQi2 Max",
+"KQi2 Sport",
+"Kukirin S8",
+"Ninebot E22/E25 E",
+"Ninebot GT1",
+"Ninebot MAX G2E",
+"Rockway C"
+]
+}
